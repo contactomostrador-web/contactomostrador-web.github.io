@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico gratis de tu negocio · Mostrador</title>
+<meta name="theme-color" content="#d63e29">
+<link rel="icon" type="image/png" href="icon-192.png">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, direct, for neighbourhood shop owners; warm and plain
+   IDEA the shop's awning and a till receipt: questions like lines on a ticket, the result printed as a receipt
+   PICTURE the result: a large score with five area bars, like a receipt total
+   COLOUR warm paper ground, tomato awning red, mustard accent, green/amber/red for states
+   TYPE Archivo 800 for figures and titles + Inter for text
+   LAYOUT one centred column (max 600px); intro, one question per screen, result */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#15120e);--card:light-dark(#ffffff,#211c16);--ink:light-dark(#1d1a16,#f3eee6);--mute:light-dark(#6b6258,#a99f92);--line:light-dark(#e7e0d3,#3a3229);--red:light-dark(#d63e29,#c9402c);--mus:#f2b632;--ok:light-dark(#2f8f5b,#4cb37b);--mid:light-dark(#c98a06,#f2b632);--bad:light-dark(#d63e29,#ef6a55)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.awn{background:var(--red);color:#fff;padding:20px max(5vw,16px) 26px;position:relative}
+.awn::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 10px 0,var(--red) 9px,transparent 10px) 0 0/20px 10px repeat-x}
+.awn .in{max-width:600px;margin:0 auto}
+.brand{font:800 18px/1 Archivo,sans-serif;letter-spacing:-.01em;opacity:.95}
+.prog{height:8px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;transition:width .3s}
+.step{font-size:14px;margin-top:6px;opacity:.92}
+main{max-width:600px;margin:0 auto;padding:30px 16px 48px}
+h1{font:800 clamp(32px,8vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font:800 clamp(24px,6vw,30px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h3{font:800 19px/1.2 Archivo,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.area{font-size:14px;font-weight:600;color:var(--red);margin-bottom:6px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 17px Inter,sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--mus)}
+.opt[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:700 18px Archivo,sans-serif;cursor:pointer;text-decoration:none;padding:0 16px;text-align:center}
+.btn.red{background:var(--red);color:#fff}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:16px;min-height:48px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.back{border:0;background:none;color:var(--mute);font:500 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0;margin-top:10px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.ticks{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--mus)}
+.receipt{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 18px 26px;position:relative;margin-bottom:22px}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,var(--card) 50%,transparent 50%) 0 0/14px 10px repeat-x,linear-gradient(225deg,var(--card) 50%,transparent 50%) 0 0/14px 10px repeat-x}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
+.score b{font:800 clamp(56px,16vw,84px)/1 Archivo,sans-serif;letter-spacing:-.03em}
+.score span{font-size:18px;color:var(--mute)}
+.lvl{display:inline-block;padding:4px 12px;border-radius:20px;font-weight:600;font-size:15px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:4px 10px;align-items:center;margin:10px 0}
+.bar .n{font-weight:600;font-size:15px;grid-column:1/-1}
+.bar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px}
+.bar .v{font:700 15px Archivo,sans-serif;text-align:right}
+.fix{border-left:4px solid var(--c);padding-left:14px;margin:0 0 18px}
+.fix .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.sol{color:var(--mute);font-size:15px;margin:4px 0 0}
+.sol b{color:var(--ink)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.fade{animation:fd .35s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header class="awn"><div class="in"><div class="brand"><a href="./" style="color:#fff;text-decoration:none">Mostrador</a> · Diagnóstico gratis</div><div id="pw"></div></div></header>
+<main id="main"></main>
+<script>
+{
+/* Datos de contacto donde llegan las consultas */
+const C0=window.MOSTRADOR||{};const CONTACT={mail:C0.mail||'',wa:C0.whatsapp||'',agenda:C0.agenda||'',app:C0.app||'https://contactomostrador-web.github.io/mostrador/'};
+
+const RUBROS=['Almacén','Verdulería','Pollería o carnicería','Minimarket o autoservicio','Kiosco','Otro'];
+const AREAS=[
+ {k:'caja',n:'Caja y cobros',bad:'No tenés claro cuánto entra por día ni si la caja cierra. Ahí se escapa plata sin que te des cuenta: errores de vuelto, faltantes, cobros de Mercado Pago que no se controlan.',sol:'Con Mostrador cargás cada venta en segundos, separada por efectivo, Mercado Pago o transferencia, y hacés un <b>cierre de caja de 2 minutos</b> que te dice si falta o sobra.'},
+ {k:'precios',n:'Precios y márgenes',bad:'Con la inflación, si no actualizás rápido y no sabés tu margen, es muy probable que estés vendiendo productos por debajo de lo que te cuesta reponerlos.',sol:'Tus productos con costo y margen, y <b>aumento de precios con un botón</b> cuando llega una lista nueva. Si querés, te los actualizamos nosotros.'},
+ {k:'stock',n:'Stock y merma',bad:'Quedarte sin lo que más se vende es venta perdida, y la mercadería que se tira sin anotar es ganancia que desaparece.',sol:'El stock <b>se descuenta solo con cada venta</b>, te avisa qué reponer y anotás la merma en un toque.'},
+ {k:'deudas',n:'Fiado y proveedores',bad:'El fiado sin control y las deudas con proveedores sin anotar hacen que no sepas cuánta plata es realmente tuya.',sol:'<b>Quién te debe y a quién le debés</b>, con fechas, aviso cuando un fiado pasa de 15 días y recordatorio por WhatsApp con un toque.'},
+ {k:'mes',n:'Ganancia del mes',bad:'Si a fin de mes no sabés si ganaste o perdiste, todas las decisiones se toman a ciegas.',sol:'Un <b>informe automático cada mes</b> con lo vendido, lo que te quedó, lo más vendido y qué conviene hacer.'}];
+const Q=[
+ {a:'caja',q:'¿Sabés cuánto vendiste al final de cada día?',o:[['Sí, exacto',2],['Más o menos',1],['No',0]]},
+ {a:'caja',q:'¿Contás la caja y la comparás con lo que vendiste?',o:[['Todos los días',2],['A veces',1],['Nunca',0]]},
+ {a:'caja',q:'¿Controlás lo que cobrás por Mercado Pago aparte del efectivo?',o:[['Sí, lo controlo todos los días',2],['Miro la app de vez en cuando',1],['No lo controlo',0]]},
+ {a:'precios',q:'Cuando un proveedor aumenta, ¿cuándo actualizás tus precios?',o:[['El mismo día',2],['Durante la semana',1],['Cuando me acuerdo',0]]},
+ {a:'precios',q:'¿Sabés cuánto ganás en cada producto que vendés?',o:[['En casi todos',2],['En algunos',1],['No',0]]},
+ {a:'precios',q:'¿Cómo ponés tus precios?',o:[['Costo más un margen que calculo',2],['Miro lo que cobran otros',1],['A ojo',0]]},
+ {a:'stock',q:'¿Te pasa quedarte sin productos que se venden mucho?',o:[['Casi nunca',2],['A veces',1],['Seguido',0]]},
+ {a:'stock',q:'¿Cuánta mercadería se te pierde o tenés que tirar?',o:[['Muy poca, y la anoto',2],['Algo, pero no la anoto',1],['Bastante',0]]},
+ {a:'stock',q:'¿Cada cuánto contás lo que tenés en el local?',o:[['Todas las semanas',2],['Una vez por mes',1],['Casi nunca',0]]},
+ {a:'deudas',q:'¿Fiás a tus clientes?',o:[['No fío',2],['Sí, lo tengo anotado y cobro bien',2],['Sí, más o menos ordenado',1],['Sí, en un cuaderno y me cuesta cobrar',0]]},
+ {a:'deudas',q:'¿Sabés cuánto le debés hoy a cada proveedor?',o:[['Sí',2],['Más o menos',1],['No',0]]},
+ {a:'mes',q:'A fin de mes, ¿sabés si ganaste o perdiste plata?',o:[['Sí, con números',2],['Tengo una idea',1],['No',0]]}];
+const TIPS={'Almacén':'En almacenes, el mayor riesgo suele estar en los aumentos de proveedores que no llegan al precio de góndola.','Verdulería':'En verdulerías, la merma suele ser el agujero más grande: anotarla una semana ya cambia cómo comprás.','Pollería o carnicería':'En pollerías y carnicerías, el precio por kilo y lo que se pierde en el despiece definen la ganancia real.','Minimarket o autoservicio':'En minimarkets, con muchos productos, conocer el margen de los más vendidos es lo primero.','Kiosco':'En kioscos los márgenes son chicos: un aumento sin trasladar se come la ganancia de varios días.'};
+
+let st={view:'intro',i:0,ans:{},rubro:'',otro:'',ciudad:'',gente:'',nombre:'',mail:'',tel:'',msg:''};
+try{const s=window.claude?.hot?.data;if(s&&s.view)st=s}catch(e){}
+try{window.claude?.hot?.snapshot?.(()=>st)}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=Q.length+1;
+
+function calc(){
+  const r={};AREAS.forEach(a=>r[a.k]={s:0,m:0});
+  Q.forEach((q,i)=>{r[q.a].m+=2;if(st.ans[i]!=null)r[q.a].s+=q.o[st.ans[i]][1]});
+  const per=AREAS.map(a=>({...a,p:Math.round(r[a.k].s/r[a.k].m*100)}));
+  const all=Math.round(per.reduce((x,a)=>x+r[a.k].s,0)/(Q.length*2)*100);
+  return {per,all};
+}
+const lvl=p=>p>=75?{t:'Bien',c:'var(--ok)'}:p>=45?{t:'Mejorable',c:'var(--mid)'}:{t:'Urgente',c:'var(--bad)'};
+const rubroTxt=()=>st.rubro==='Otro'?(st.otro.trim()||'Otro'):st.rubro;
+
+function progress(){
+  const pw=document.getElementById('pw');
+  if(st.view==='q'||st.view==='perfil'){const n=st.view==='perfil'?1:st.i+2;pw.innerHTML=`<div class="prog"><i style="width:${n/total*100}%"></i></div><div class="step">Paso ${n} de ${total}</div>`}
+  else pw.innerHTML='';
+}
+function intro(){return `<div class="fade"><h1>¿Dónde está perdiendo plata tu negocio?</h1>
+<p class="lead">Un diagnóstico gratis de 2 minutos para almacenes, verdulerías, pollerías, minimarkets y kioscos.</p>
+<ul class="ticks"><li>12 preguntas simples, de tocar una opción.</li><li>Te muestra qué tenés ordenado y dónde se te escapa la plata.</li><li>Para cada problema, cómo se resuelve.</li></ul>
+<button class="btn red" data-go="perfil">Empezar el diagnóstico</button><p class="note">No hace falta registrarse.</p></div>`}
+function perfil(){const ok=st.rubro&&(st.rubro!=='Otro'||st.otro.trim());
+  return `<div class="fade"><h2>Primero, contanos de tu negocio</h2><div class="area">Tu rubro</div>
+  <div class="opts">${RUBROS.map(r=>`<button class="opt" data-rubro="${esc(r)}" aria-pressed="${st.rubro===r}">${esc(r)}</button>`).join('')}</div>
+  ${st.rubro==='Otro'?`<label for="otro">¿Qué tipo de negocio?</label><input id="otro" value="${esc(st.otro)}" placeholder="Ej.: dietética, panadería">`:''}
+  <div class="row2"><div><label for="ciudad">Ciudad</label><input id="ciudad" value="${esc(st.ciudad)}" placeholder="Ej.: Santa Fe"></div>
+  <div><label for="gente">¿Cuántos trabajan?</label><input id="gente" value="${esc(st.gente)}" placeholder="Ej.: 2"></div></div>
+  <div style="margin-top:18px"><button class="btn red" id="next" aria-disabled="${!ok}">Seguir</button></div>
+  <button class="back" data-go="intro">Volver</button></div>`}
+function pregunta(){const q=Q[st.i],a=AREAS.find(x=>x.k===q.a);
+  return `<div class="fade"><div class="area">${a.n}</div><h2>${q.q}</h2>
+  <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-ans="${j}" aria-pressed="${st.ans[st.i]===j}">${o[0]}</button>`).join('')}</div>
+  <button class="back" data-back="1">Volver</button></div>`}
+function resultado(){
+  const {per,all}=calc(),L=lvl(all),low=per.filter(a=>a.p<75).sort((a,b)=>a.p-b.p),good=per.filter(a=>a.p>=75);
+  const head=all>=75?'Tu negocio está bastante ordenado':all>=45?'Tu negocio tiene puntos flojos que te cuestan plata':'Es probable que estés perdiendo plata sin saberlo';
+  const tip=TIPS[st.rubro];
+  return `<div class="fade"><h2>${head}</h2><p class="lead">${esc(rubroTxt())}${st.ciudad.trim()?' en '+esc(st.ciudad.trim()):''}</p>
+  <div class="receipt"><div class="score"><b>${all}</b><span>de 100 puntos</span><div style="flex-basis:100%"><span class="lvl" style="color:${L.c};background:color-mix(in srgb,${L.c} 16%,transparent)">${L.t}</span></div></div>
+  ${per.map(a=>{const l=lvl(a.p);return `<div class="bar"><span class="n">${a.n}</span><div class="t"><i style="width:${Math.max(a.p,3)}%;background:${l.c}"></i></div><span class="v">${a.p}</span></div>`}).join('')}</div>
+  ${low.length?`<h3>Lo que conviene resolver primero</h3><p class="note" style="margin:0 0 14px">Ordenado de lo más urgente a lo menos.</p>
+  ${low.map(a=>{const l=lvl(a.p);return `<div class="fix" style="--c:${l.c}"><div class="h"><h3>${a.n}</h3><span class="tag">${l.t}</span></div><p>${a.bad}</p><p class="sol">Cómo lo resolvemos: ${a.sol}</p></div>`}).join('')}`:''}
+  ${good.length?`<div class="card"><h3>Lo que ya tenés bien</h3><p style="margin:0">${good.map(a=>a.n).join(', ')}. Bien ahí: es la base para ordenar lo demás.</p></div>`:''}
+  ${tip?`<div class="card" style="border-left:4px solid var(--mus)"><p style="margin:0">${tip}</p></div>`:''}
+  <div class="card" id="contacto"><h2>¿Te ayudamos a ordenarlo?</h2>
+  <p>Te mostramos cómo se resuelve en tu negocio y, si te sirve, <b>te lo dejamos funcionando 14 días gratis</b>, con tus productos cargados por nosotros.</p>
+  <div class="row2"><div><label for="nombre">Tu nombre</label><input id="nombre" value="${esc(st.nombre)}" autocomplete="name"></div><div><label for="tel">Tu WhatsApp</label><input id="tel" inputmode="tel" value="${esc(st.tel)}" placeholder="342 555-0000"></div></div>
+  <label for="msg">¿Algo que quieras contarnos? (opcional)</label><textarea id="msg" placeholder="Ej.: me cuesta saber cuánto gano y los precios me quedan atrasados.">${esc(st.msg)}</textarea>
+  <div style="display:grid;gap:10px;margin-top:16px">
+  ${CONTACT.wa?'<a class="btn red" id="swa" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>':''}
+  ${CONTACT.agenda?`<a class="btn ${CONTACT.wa?'sec':'red'}" id="sag" href="${esc(CONTACT.agenda)}" target="_blank" rel="noopener">Agendá una consulta gratis de 15 minutos</a>`:''}
+  ${CONTACT.mail?`<a class="btn ${CONTACT.wa||CONTACT.agenda?'sec':'red'}" id="smail" href="#">Enviar por mail</a>`:''}
+  <a class="btn sec" href="${esc(CONTACT.app)}">Probar la app 14 días gratis</a></div>
+  <p class="note" id="cnote">Se abre WhatsApp con tu resultado ya escrito: solo tocás enviar. Te respondemos en el día.</p></div>
+  <button class="back" data-go="intro" data-reset="1">Hacer el diagnóstico de nuevo</button></div>`}
+
+function body(){const {per,all}=calc();
+  return `Hola, hice el diagnóstico de mi negocio.\n\nNombre: ${st.nombre.trim()}\n${st.tel.trim()?'WhatsApp: '+st.tel.trim():''}\nRubro: ${rubroTxt()}${st.ciudad.trim()?'\nCiudad: '+st.ciudad.trim():''}${st.gente.trim()?'\nTrabajan: '+st.gente.trim():''}\n\nResultado: ${all}/100\n${per.map(a=>`- ${a.n}: ${a.p}/100 (${lvl(a.p).t})`).join('\n')}\n\nConsulta:\n${st.msg.trim()||'(sin consulta)'}`}
+function links(){
+  const sm=document.getElementById('smail'),sw=document.getElementById('swa');
+  const ok=!!st.nombre.trim();const b=body();
+  if(sw){sw.setAttribute('aria-disabled',!ok);sw.href=`https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(b)}`}
+  if(sm){sm.setAttribute('aria-disabled',!ok);sm.href=`mailto:${CONTACT.mail}?subject=${encodeURIComponent('Consulta por el diagnóstico – '+rubroTxt())}&body=${encodeURIComponent(b)}`}
+}
+const V={intro,perfil,q:pregunta,resultado};
+let leadSent=false;
+function render(){if(st.view==='resultado'&&!leadSent){leadSent=true;try{window.mostradorEvento('Lead',{content_name:'diagnostico'})}catch(e){}}progress();const m=document.getElementById('main');m.innerHTML=V[st.view]();links();window.scrollTo(0,0)}
+
+document.getElementById('main').addEventListener('click',async e=>{
+  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(d.go){if(d.reset)st={view:'intro',i:0,ans:{},rubro:'',otro:'',ciudad:'',gente:'',nombre:'',mail:'',tel:'',msg:''};st.view=d.go;render();return}
+  if(d.rubro){st.rubro=d.rubro;render();return}
+  if(b.id==='next'){if(b.getAttribute('aria-disabled')==='true')return;st.view='q';st.i=0;render();return}
+  if(d.ans!=null){st.ans[st.i]=+d.ans;b.setAttribute('aria-pressed','true');setTimeout(()=>{if(st.i<Q.length-1){st.i++;st.view='q'}else st.view='resultado';render()},180);return}
+  if(d.back){if(st.i>0)st.i--;else st.view='perfil';render();return}
+    if((b.id==='smail'||b.id==='swa')&&b.getAttribute('aria-disabled')==='true'){e.preventDefault();document.getElementById('nombre').focus();return}
+  if(b.id==='swa'||b.id==='sag'||b.id==='smail'){try{window.mostradorEvento('Contact',{method:b.id})}catch(e){}}
+});
+document.getElementById('main').addEventListener('input',e=>{const t=e.target;
+  if(['otro','ciudad','gente','nombre','mail','tel','msg'].includes(t.id)){st[t.id]=t.value;
+    if(t.id==='otro'){const n=document.getElementById('next');n.setAttribute('aria-disabled',!t.value.trim())}
+    links()}});
+render();
+}
+</script>
+</body>
+</html>

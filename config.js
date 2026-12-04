@@ -5,9 +5,9 @@
    ============================================================= */
 window.MOSTRADOR = {
   // WhatsApp con código de país, sin + ni espacios. Ej.: 5493425551234
-  whatsapp: '',
+  whatsapp: '5493425046154',
   // Mail de contacto. Ej.: contacto.mostrador@gmail.com
-  mail: '',
+  mail: 'gonzacarballogonza@gmail.com',
   // Link para agendar la consulta de 15 minutos (Google Calendar o Calendly)
   agenda: '',
   // Número del píxel de Meta (Administrador de eventos). Ej.: 123456789012345

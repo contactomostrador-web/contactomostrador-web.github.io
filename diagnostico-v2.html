@@ -124,7 +124,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
    precioNormal: precio de lista. precioDiag: precio especial por hacer el diagnóstico.
    link: checkout de Impultienda (si está vacío, el botón abre WhatsApp).
    cupos: comercios con precio de lanzamiento (tiene que ser real: cuando se llenan, se sube el precio). */
-const OFERTA=Object.assign({nombre:'Mostrador',precioNormal:39900,precioDiag:19900,link:'',cupos:100},(window.MOSTRADOR||{}).oferta||{});
+const OFERTA=Object.assign({nombre:'Mostrador',precioNormal:19900,precioDiag:10000,link:'',cupos:100},(window.MOSTRADOR||{}).oferta||{});
 const C0=window.MOSTRADOR||{};const WA=C0.whatsapp||'5493425046154';
 const ev=(n,p)=>{try{window.mostradorEvento&&window.mostradorEvento(n,p||{})}catch(e){}};
 const $=n=>'$ '+Math.round(n).toLocaleString('es-AR');
@@ -191,21 +191,21 @@ function vRes(){const a=st.a;const rub=a.rubro?.v&&a.rubro.v!=='Otro'?a.rubro.v.
  <h2 style="margin:4px 0 6px">Desbloqueaste el precio de diagnóstico: <span style="color:var(--red)">${OFF}% OFF</span></h2></div>
  ${fs.length?`<p style="text-align:center;margin:0;color:var(--mute)">Tu ${esc(rub)} pierde plata en:</p><div class="chips">${fs.slice(0,4).map(k=>`<span>${SOL[k][0]} ${SOL[k][1]}</span>`).join('')}</div>`:''}
  <div class="offer"><span class="sticker">Solo desde el diagnóstico</span>
-  <p class="mute" style="margin:0">${esc(OFERTA.nombre)} para tu ${esc(rub)} · pago único</p>
+  <p class="mute" style="margin:0">App ${esc(OFERTA.nombre)} + video explicativo · pago único</p>
   <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 2px"><span class="price">${$(OFERTA.precioDiag)}</span><s class="mute" style="font:700 22px Archivo">${$(OFERTA.precioNormal)}</s></div>
   <p class="mute" style="margin:0 0 4px">Precio de lanzamiento para los primeros ${OFERTA.cupos} comercios.</p>
-  <ul class="ticks">${(fs.length?fs:['deudas','precios','caja']).slice(0,4).map(k=>`<li><span>${SHORT[k]}</span></li>`).join('')}<li><span>Te lo cargamos nosotros con una foto de tu lista</span></li><li><span>Ayuda por WhatsApp cuando la necesites</span></li></ul>
+  <ul class="ticks">${(fs.length?fs:['deudas','precios','caja']).slice(0,4).map(k=>`<li><span>${SHORT[k]}</span></li>`).join('')}<li><span>Video paso a paso: cómo cargar tus productos y usar la app</span></li><li><span>Pagás una sola vez. Sin cuotas ni abonos</span></li></ul>
   ${buyBtn}
   <a class="btn ghost" id="wa2" style="color:#fff;border-color:#4a443d" href="#" target="_blank" rel="noopener">Tengo una pregunta</a>
   <p class="mute" style="font-size:13px;margin:12px 0 0;text-align:center">No incluye facturación electrónica (ARCA).</p></div>
  ${top?`<div class="card"><h3>Cómo lo resuelve Mostrador</h3><p style="margin:0 0 10px">Ordenado por lo que más urge en tu ${esc(rub)}:</p>
  ${fs.slice(0,4).map((k,i)=>`<div class="leak"><span class="n">${i+1}</span><div><b>${SOL[k][0]} ${SOL[k][1]}</b><br><span style="color:var(--mute);font-size:15px">${SOL[k][2]}</span></div></div>`).join('')}</div>`:''}
  <div class="faq"><h3>Preguntas que siempre nos hacen</h3>
- <details><summary>"No sé usar estas cosas"</summary><p style="margin:8px 0 0">Te lo dejamos cargado y funcionando. Si sabés mandar un WhatsApp, sabés usar Mostrador.</p></details>
- <details><summary>"No tengo tiempo para cargar productos"</summary><p style="margin:8px 0 0">No cargás nada: nos mandás una foto de la lista o la libreta y lo hacemos nosotros.</p></details>
+ <details><summary>"No sé usar estas cosas"</summary><p style="margin:8px 0 0">Viene con un video que te muestra paso a paso cómo cargar todo y cómo se usa. Si sabés mandar un WhatsApp, sabés usar Mostrador.</p></details>
+ <details><summary>"No tengo tiempo para cargar productos"</summary><p style="margin:8px 0 0">En el video te mostramos cómo cargarlos rápido. Y si preferís no hacerlo vos, después de comprar podés sumar que te hagamos toda la carga.</p></details>
  <details><summary>"¿Hace factura electrónica?"</summary><p style="margin:8px 0 0">No. Mostrador <b>no incluye facturación</b> (no emite facturas de ARCA). Es para controlar ventas, fiado, precios y caja. Si facturás, seguís haciéndolo como hasta ahora.</p></details>
  <details><summary>"¿Y si se corta internet?"</summary><p style="margin:8px 0 0">Anda igual y se sincroniza cuando vuelve.</p></details>
- <details><summary>"¿Pago todos los meses?"</summary><p style="margin:8px 0 0">No. Es un pago único.</p></details></div>
+ <details><summary>"¿Pago todos los meses?"</summary><p style="margin:8px 0 0">No. Pagás ${$(OFERTA.precioDiag)} una sola vez y la app es tuya.</p></details></div>
  <a class="btn" id="buy2" href="#">Quiero Mostrador a ${$(OFERTA.precioDiag)} →</a>
  <button class="btn ghost" data-reset>Hacer el diagnóstico de nuevo</button></div>`}
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>¿Cuánta plata se te escapa por mes? · Diagnóstico gratis · Mostrador</title>
+<title>Diagnóstico gratis de tu negocio · Mostrador</title>
 <meta name="description" content="Calculá en 2 minutos cuánta plata se le escapa a tu almacén, verdulería o kiosco por fiado, precios atrasados y caja. Gratis.">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,6 +105,14 @@ input{width:100%;font:16px Inter;padding:13px;border-radius:12px;border:1px soli
 @keyframes fd{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.fade{animation:none}*{transition:none!important}}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+[hidden]{display:none!important}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 18px}.chips span{background:#fdecea;color:var(--red);border:1px solid #f3c2ba;border-radius:20px;padding:5px 12px;font-weight:700;font-size:14px}
+.unlock{text-align:center;margin-bottom:4px}
+.conf{font-size:54px;line-height:1;animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.leak{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.leak .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:800 14px/28px Archivo;text-align:center}
+.offer .ticks li{color:#fff}
 </style>
 </head>
 <body>
@@ -112,165 +120,118 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <main id="main"></main>
 <script>
 {
-/* ======== OFERTA: Gonzalo, cuando tengas el checkout de Impultienda, completá esto ========
-   precio: número en pesos (ej. 39900). link: URL del checkout. Si precio queda en null,
-   el botón principal abre WhatsApp con el resultado ya escrito. */
-const OFERTA=Object.assign({nombre:'Mostrador',precio:null,precioAntes:null,link:''},(window.MOSTRADOR||{}).oferta||{});
+/* ======== OFERTA: Gonzalo, revisá estos valores ========
+   precioNormal: precio de lista. precioDiag: precio especial por hacer el diagnóstico.
+   link: checkout de Impultienda (si está vacío, el botón abre WhatsApp).
+   cupos: comercios con precio de lanzamiento (tiene que ser real: cuando se llenan, se sube el precio). */
+const OFERTA=Object.assign({nombre:'Mostrador',precioNormal:39900,precioDiag:19900,link:'',cupos:100},(window.MOSTRADOR||{}).oferta||{});
 const C0=window.MOSTRADOR||{};const WA=C0.whatsapp||'5493425046154';
 const ev=(n,p)=>{try{window.mostradorEvento&&window.mostradorEvento(n,p||{})}catch(e){}};
-
-const SECS=['Tu negocio','Fiado','Precios','Caja','Vos'];
 const $=n=>'$ '+Math.round(n).toLocaleString('es-AR');
-const k=n=>Math.round(n/1000)*1000;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OFF=Math.round((1-OFERTA.precioDiag/OFERTA.precioNormal)*100);
 
-/* Preguntas (q) y pantallas intermedias (i). v = valor que usa el cálculo. */
+/* 6 preguntas + 1 pantalla. bad = esta respuesta es una fuga (k = qué fuga) */
 const F=[
- {t:'q',id:'rubro',s:0,g2:1,q:'¿Qué negocio tenés?',why:'Cada rubro pierde plata por lugares distintos.',o:[['🛒','Almacén'],['🥬','Verdulería'],['🍗','Pollería o carnicería'],['🏪','Minimarket'],['🍬','Kiosco'],['🧀','Fiambrería'],['🍞','Panadería'],['✏️','Otro']].map(([e,t])=>({e,t,v:t}))},
- {t:'q',id:'ventas',s:0,q:'En un día normal, ¿cuánto vendés más o menos?',why:'🔒 Solo lo usamos para hacer la cuenta. No se guarda en ningún lado.',o:[{e:'💵',t:'Menos de $ 150.000',v:100000},{e:'💵',t:'$ 150.000 a $ 400.000',v:275000},{e:'💰',t:'$ 400.000 a $ 800.000',v:600000},{e:'🤑',t:'Más de $ 800.000',v:1000000},{e:'🤷',t:'No sé bien',v:250000,flag:1}]},
- {t:'q',id:'anota',s:0,q:'Hoy, ¿dónde anotás las ventas y el fiado?',o:[{e:'📒',t:'En una libreta o cuaderno',v:.04},{e:'🧠',t:'En la cabeza, me acuerdo',v:.08},{e:'📊',t:'En Excel o en una app',v:.015},{e:'🙈',t:'Casi no anoto nada',v:.1}]},
- {t:'i',id:'i1',s:0,r:a=>`<span class="sticker">Dato de mostrador</span><h2>${a.anota?.v>=.04?'La libreta aguanta todo… menos el paso del tiempo.':'Bien que anotes. Ahora veamos dónde se escapa igual.'}</h2>
-  <div class="libreta">Carlos ......... 4.200<br><s>Marta ........ 2.100</s><br>Carlos ......... 4.200 ??<br>El de la moto .. 6.500<br><span style="color:#d63e29">¿pagó? 🤔</span></div>
-  <p class="lead">Tachones, nombres que no se entienden y cuentas que no se sabe si se pagaron. Ahí empieza a irse la plata.</p><p><b>Vamos al primero: el fiado.</b></p>`},
- {t:'q',id:'fia',s:1,q:'¿Fiás?',o:[{e:'📝',t:'Sí, a muchos clientes',v:.15},{e:'🤝',t:'Sí, a algunos de confianza',v:.06},{e:'🚫',t:'No fío',v:0}]},
- {t:'q',id:'deben',s:1,show:a=>a.fia?.v>0,q:'¿Cuántos clientes te deben ahora mismo?',o:[{e:'👤',t:'De 1 a 10',v:1},{e:'👥',t:'De 10 a 30',v:1.1},{e:'👨‍👩‍👧‍👦',t:'Más de 30',v:1.25},{e:'😬',t:'Ni idea, la verdad',v:1.25,flag:1}]},
- {t:'q',id:'pague',s:1,show:a=>a.fia?.v>0,q:'¿Te pasó que un cliente te dijo "ya te pagué" y no tenías cómo demostrar lo contrario?',o:[{e:'😤',t:'Sí, me pasa seguido',v:.03},{e:'😕',t:'Alguna vez',v:.01},{e:'🙂',t:'Nunca',v:0}]},
- {t:'q',id:'viejas',s:1,show:a=>a.fia?.v>0,q:'¿Tenés deudas de hace más de un mes que ya das por perdidas?',o:[{e:'💀',t:'Sí, varias',v:.03},{e:'😐',t:'Alguna',v:.01},{e:'✅',t:'No, cobro todo',v:0}]},
- {t:'i',id:'i2',s:1,show:a=>a.fia?.v>0,r:a=>`<span class="sticker">Lo que no tiene fecha, no se cobra</span><h2>Cuanto más vieja la deuda, más incómodo es reclamarla. Y el cliente lo sabe.</h2>
-  <p class="lead">Con la fecha y el detalle a mano, cobrar deja de ser una pelea: le mandás la cuenta por WhatsApp y listo.</p>
-  <div class="wa"><div class="msg">Hola Carlos 👋 Te paso el detalle de tu cuenta en ${esc(a.rubro?.v&&a.rubro.v!=='Otro'?'la '+a.rubro.v.toLowerCase():'el negocio')}:<br>• 21/11 · $ 4.200<br>• 28/11 · $ 4.200<br><b>Total: $ 8.400 (hace 18 días)</b><small>10:42 ✓✓</small></div></div><p class="ej">Ejemplo de mensaje que arma Mostrador con un toque</p>`},
- {t:'q',id:'aum',s:2,q:'Llega la lista nueva con aumento. ¿Cuándo cambiás los precios?',o:[{e:'⚡',t:'El mismo día',v:0},{e:'📆',t:'En 2 o 3 días',v:3},{e:'🐢',t:'En una semana o más',v:8},{e:'🏷️',t:'De a poco, cuando puedo',v:12}]},
- {t:'q',id:'prod',s:2,q:'¿Cuántos productos tenés que remarcar?',o:[{e:'📦',t:'Menos de 200',v:150},{e:'📦📦',t:'Entre 200 y 500',v:350},{e:'🏬',t:'Más de 500',v:700},{e:'🤯',t:'Ni los conté',v:400}]},
- {t:'q',id:'margen',s:2,q:'¿Sabés cuánto ganás en cada producto?',o:[{e:'🎯',t:'Sí, en casi todos',v:0},{e:'🤏',t:'En algunos',v:.005},{e:'❓',t:'No, la verdad',v:.01}]},
- {t:'i',id:'i3',s:2,r:a=>{const m=a.ventas.v*26,d=a.aum.v;const p=k(m*.025*Math.max(d,1)/30);
-  return d===0?`<span class="sticker">Sos de los rápidos ⚡</span><h2>Cambiás precios el mismo día. Pero ¿cuánto te lleva?</h2><p class="lead">Remarcar ${a.prod.v>=350?'cientos de':'todos los'} productos a mano son horas de mostrador. Con Mostrador aumentás un proveedor entero <b>con un botón</b>, y si te equivocás, tocás <b>Deshacer</b>.</p>`
-  :`<span class="sticker">La cuenta que nadie hace</span><h2>Mientras el precio viejo sigue en la góndola, cada venta sale con el margen recortado.</h2>
-  <div class="card" style="text-align:center"><div style="color:var(--mute);font-size:14px">Con lo que vendés, ${d} días de atraso son unos</div><div class="big">${$(p)}</div><div style="color:var(--mute);font-size:14px">que se van en cada ronda de aumentos</div></div>
-  <p class="lead">Con Mostrador aumentás todo un proveedor <b>con un botón</b>, el mismo día que llega la lista.</p>`}},
- {t:'q',id:'caja',s:3,q:'Al cerrar el día, ¿la caja te cierra?',o:[{e:'💯',t:'Siempre, al peso',v:0},{e:'🤨',t:'A veces falta y no sé por qué',v:.004},{e:'🙈',t:'No la controlo',v:.008}]},
- {t:'q',id:'mp',s:3,q:'Lo que entra por Mercado Pago y transferencia, ¿lo controlás aparte?',o:[{e:'📲',t:'Sí, todos los días',v:0},{e:'👀',t:'Miro la app de vez en cuando',v:.0015},{e:'🌀',t:'Lo mezclo todo',v:.003}]},
- {t:'q',id:'gan',s:3,q:'Si hoy te pregunto cuánto ganaste este mes, ¿qué me decís?',o:[{e:'📈',t:'Te digo el número',v:0},{e:'🤔',t:'Tengo una idea',v:1},{e:'😶',t:'Ni idea',v:2}]},
- {t:'q',id:'horas',s:4,q:'¿Cuántas horas por semana se te van en anotar, sumar con la calculadora y remarcar?',o:[{e:'⏱️',t:'Menos de 2',v:1.5},{e:'⏳',t:'Entre 2 y 5',v:3.5},{e:'🥵',t:'Más de 5',v:7}]},
- {t:'q',id:'pesa',s:4,multi:1,q:'¿Qué es lo que más te pesa hoy?',why:'Elegí todas las que quieras.',o:[{e:'📒',t:'Perseguir a los que me deben',v:'deudas'},{e:'🏷️',t:'Cambiar precios a mano',v:'precios'},{e:'💸',t:'No saber cuánto gano',v:'ganancia'},{e:'🧮',t:'Cerrar la caja',v:'caja'},{e:'🧠',t:'Depender de mi memoria',v:'memoria'},{e:'🔒',t:'No poder dejar a nadie en el mostrador',v:'delegar'}]},
- {t:'q',id:'wa',s:4,q:'¿Usás WhatsApp todos los días?',o:[{e:'💬',t:'Sí, todo el día',v:2},{e:'👍',t:'Sí, lo básico',v:1},{e:'😅',t:'Poco, no me llevo bien con el celu',v:0}]},
- {t:'i',id:'i4',s:4,r:a=>`<span class="sticker">Tranqui</span><h2>${a.wa.v>0?'Si usás WhatsApp, podés usar Mostrador.':'No hace falta ser bueno con el celu.'}</h2>
-  <p class="lead">Y no tenés que cargar nada vos:</p><ul class="ticks"><li>Nos mandás una foto de la lista de precios o de la libreta.</li><li>Te dejamos todo cargado y funcionando.</li><li>Te ayudamos por WhatsApp cuando lo necesites.</li></ul><p class="hand">Vos solo vendés.</p>`},
- {t:'q',id:'meta',s:4,q:'Si en 30 días tuvieras todo esto ordenado, ¿qué es lo que más te gustaría?',o:[{e:'📊',t:'Saber cuánto gano de verdad',v:'saber cuánto ganás de verdad'},{e:'💵',t:'Cobrar todo el fiado',v:'cobrar todo el fiado'},{e:'🏖️',t:'Tener más tiempo libre',v:'tener más tiempo libre'},{e:'👩‍💼',t:'Poder dejar a alguien tranquilo en el mostrador',v:'dejar a alguien en el mostrador sin preocuparte'}]}
+ {t:'q',id:'rubro',g2:1,q:'¿Qué negocio tenés?',o:[['🛒','Almacén'],['🥬','Verdulería'],['🍗','Pollería o carnicería'],['🏪','Minimarket'],['🍬','Kiosco'],['🧀','Fiambrería'],['🍞','Panadería'],['✏️','Otro']].map(([e,t])=>({e,t,v:t}))},
+ {t:'q',id:'fia',q:'¿Fiás?',o:[{e:'📝',t:'Sí, a muchos clientes',v:2,bad:'deudas'},{e:'🤝',t:'Sí, a algunos de confianza',v:1,bad:'deudas'},{e:'🚫',t:'No fío',v:0}]},
+ {t:'q',id:'pague',show:a=>a.fia?.v>0,q:'¿Te pasó que un cliente te dijo "ya te pagué" y no tenías cómo demostrar lo contrario?',o:[{e:'😤',t:'Sí, me pasa seguido',bad:'deudas'},{e:'😕',t:'Alguna vez',bad:'deudas'},{e:'🙂',t:'Nunca'}]},
+ {t:'i',id:'i1',show:a=>a.fia?.v>0,r:a=>`<span class="sticker">Lo que no tiene fecha, no se cobra</span><h2>Con la fecha y el detalle a mano, cobrar deja de ser una pelea.</h2>
+  <div class="wa"><div class="msg">Hola Carlos 👋 Te paso el detalle de tu cuenta:<br>• 21/11 · $ 4.200<br>• 28/11 · $ 4.200<br><b>Total: $ 8.400 (hace 18 días)</b><small>10:42 ✓✓</small></div></div><p class="ej">Ejemplo del mensaje que manda Mostrador con un toque</p>`},
+ {t:'q',id:'aum',q:'Llega la lista con aumento. ¿Cuándo cambiás los precios?',o:[{e:'⚡',t:'El mismo día'},{e:'📆',t:'En 2 o 3 días',bad:'precios'},{e:'🐢',t:'En una semana o más',bad:'precios'},{e:'🏷️',t:'De a poco, cuando puedo',bad:'precios'}]},
+ {t:'q',id:'caja',q:'Al cerrar el día, ¿sabés cuánto vendiste y si la caja cierra?',o:[{e:'💯',t:'Sí, al peso'},{e:'🤨',t:'Más o menos',bad:'caja'},{e:'🙈',t:'No, la verdad',bad:'caja'}]},
+ {t:'q',id:'pesa',multi:1,q:'¿Qué es lo que más te pesa hoy?',why:'Elegí todas las que quieras.',o:[{e:'📒',t:'Perseguir a los que me deben',v:'deudas'},{e:'🏷️',t:'Cambiar precios a mano',v:'precios'},{e:'💸',t:'No saber cuánto gano',v:'ganancia'},{e:'🧮',t:'Cerrar la caja',v:'caja'},{e:'🧠',t:'Depender de mi memoria y la libreta',v:'memoria'},{e:'🔒',t:'No poder dejar a nadie en el mostrador',v:'delegar'}]}
 ];
+const SOL={deudas:['📒','Fiado','Cada cliente con su cuenta y sus fechas. Le mandás el detalle por WhatsApp con un toque. Se terminó el "ya te pagué".'],
+ precios:['🏷️','Precios','Llega la lista: aumentás todo el proveedor con un botón. Si te equivocás, Deshacer.'],
+ caja:['🧮','Caja','Cada venta separada por efectivo, Mercado Pago o fiado. Cerrás la caja en 2 minutos.'],
+ ganancia:['📊','Ganancia','Informe del mes automático: lo vendido, lo que te quedó y lo más vendido.'],
+ memoria:['🧠','Libreta','Todo anotado en el celular, aunque se corte internet.'],
+ delegar:['👩‍💼','Empleada','Vende ella y vos ves las ventas en vivo desde tu celular.']};
 
-let st={v:'intro',i:0,a:{},hist:[],nombre:''};
+const SHORT={deudas:'Fiado con fechas y cobro por WhatsApp',precios:'Aumento de precios con un botón',caja:'Caja del día en 2 minutos',ganancia:'Informe de ganancia del mes',memoria:'Todo en el celular, anda sin internet',delegar:'Usuario para tu empleada'};
+let st={v:'intro',i:0,a:{},hist:[]};
 const visible=i=>!F[i].show||F[i].show(st.a);
 const nextIdx=i=>{let j=i+1;while(j<F.length&&!visible(j))j++;return j};
+const total=()=>F.filter((f,i)=>f.t==='q'&&visible(i)).length;
+const done=()=>F.slice(0,st.i).filter((f,i)=>f.t==='q'&&visible(i)).length;
 
-function calc(){const a=st.a,m=a.ventas.v*26;
-  const fiado=a.fia.v>0?m*a.fia.v*((a.anota?.v||.04)+(a.pague?.v||0)+(a.viejas?.v||0))*(a.deben?.v||1):0;
-  const precios=m*.025*(a.aum.v/30)+m*(a.margen.v||0);
-  const caja=m*(a.caja.v+a.mp.v);
-  const L=[{k:'deudas',n:'Fiado que no vuelve',d:'Deudas sin fecha, olvidadas o "ya te pagué"',p:fiado},
-   {k:'precios',n:'Precios atrasados',d:`Ventas con el precio viejo${a.margen.v?' y productos sin margen claro':''}`,p:precios},
-   {k:'caja',n:'Diferencias de caja',d:'Faltantes y cobros digitales sin controlar',p:caja}].filter(x=>x.p>=500).sort((x,y)=>y.p-x.p);
-  const tot=L.reduce((s,x)=>s+x.p,0);
-  return {L,tot,lo:k(tot*.75),hi:k(tot*1.25),hs:Math.round(a.horas.v*4.3),m};}
-
-const SOL={deudas:['Fiado que no vuelve','Cada cliente con su cuenta, fechas y pagos. Te avisa cuando un fiado pasa los 15 días y le mandás el detalle por WhatsApp con un toque. Se terminó el "ya te pagué".'],
- precios:['Precios atrasados','Llega la lista: aumentás todo el proveedor con un botón y la góndola queda al día. Si te equivocás, Deshacer.'],
- caja:['Diferencias de caja','Cada venta separada por efectivo, Mercado Pago, transferencia o fiado. Cerrás la caja en 2 minutos y sabés si falta o sobra.'],
- ganancia:['No saber cuánto ganás','Informe del mes automático: lo vendido, lo que te quedó y lo más vendido.'],
- memoria:['Depender de tu memoria','Todo queda anotado en el celular, aunque se corte internet.'],
- delegar:['No poder delegar','Usuario para tu empleada: vende ella y vos ves las ventas en vivo desde tu celular.']};
+function fugas(){const s=[];F.forEach(f=>{const a=st.a[f.id];if(!a)return;(Array.isArray(a)?a:[a]).forEach(x=>{const k=typeof x==='string'?x:x.bad;if(k&&!s.includes(k))s.push(k)})});
+  const order=['deudas','precios','caja','ganancia','memoria','delegar'];return s.sort((a,b)=>order.indexOf(a)-order.indexOf(b))}
 
 function segs(){const el=document.getElementById('segs');if(st.v!=='q'){el.hidden=true;return}el.hidden=false;
-  const cur=F[st.i].s;const inSec=F.map((x,i)=>i).filter(i=>F[i].s===cur);const pos=inSec.indexOf(st.i)+1;
-  el.innerHTML=SECS.map((n,i)=>`<div><i><b style="width:${i<cur?100:i===cur?Math.round(pos/inSec.length*100):0}%"></b></i>${n}</div>`).join('')}
+  const p=Math.round((done()+1)/total()*100);el.style.gridTemplateColumns='1fr';
+  el.innerHTML=`<div><i><b style="width:${Math.min(p,100)}%"></b></i>${F[st.i].t==='i'?'¡Vas bárbaro!':`Pregunta ${done()+1} de ${total()}`}</div>`}
 
 function vQ(){const f=F[st.i];
   if(f.t==='i')return `<div class="fade">${f.r(st.a)}<button class="btn" data-next>Seguir →</button></div>`;
-  const sel=st.a[f.id];
-  const isOn=(o)=>f.multi?(sel||[]).includes(o.v):sel&&sel.t===o.t;
+  const sel=st.a[f.id];const on=o=>f.multi?(sel||[]).includes(o.v):sel&&sel.t===o.t;
   return `<div class="fade"><h2>${f.q}</h2>${f.why?`<p class="why">${f.why}</p>`:''}
-  <div class="opts ${f.g2?'g2':''}">${f.o.map((o,j)=>`<button class="opt" data-o="${j}" aria-pressed="${isOn(o)}"><span class="e">${o.e}</span><span>${o.t}</span>${f.multi?'<span class="chk">✓</span>':''}</button>`).join('')}</div>
-  ${f.multi?`<button class="btn" data-next aria-disabled="${!(sel&&sel.length)}">Seguir →</button>`:''}</div>`}
+  <div class="opts ${f.g2?'g2':''}">${f.o.map((o,j)=>`<button class="opt" data-o="${j}" aria-pressed="${on(o)}"><span class="e">${o.e}</span><span>${o.t}</span>${f.multi?'<span class="chk">✓</span>':''}</button>`).join('')}</div>
+  ${f.multi?`<button class="btn" data-next aria-disabled="${!(sel&&sel.length)}">Ver mi resultado →</button>`:''}</div>`}
 
-function vIntro(){return `<div class="fade" style="text-align:center"><span class="sticker">Gratis · 2 minutos</span>
- <h1>¿Cuánta plata se te escapa por mes sin que te des cuenta?</h1>
- <p class="lead">Respondé tocando opciones y te calculamos, en pesos, cuánto se te va en <b>fiado, precios atrasados y caja</b>. Con un plan para frenarlo.</p>
+function vIntro(){return `<div class="fade" style="text-align:center"><span class="sticker">Gratis · 1 minuto</span>
+ <h1>¿Por dónde se le escapa la plata a tu negocio?</h1>
+ <p class="lead">6 preguntas de tocar una opción. Al final te mostramos <b>qué arreglar primero</b> y desbloqueás un <b>precio especial</b> para ordenarlo.</p>
  <div class="libreta" style="text-align:left;max-width:340px;margin:20px auto">Fiado Carlos ....... ¿?<br>Aumento Arcor ..... <s>lunes</s> ¿?<br>Caja hoy .......... falta $?</div>
- <button class="btn" data-start>Calcular mi plata perdida →</button>
- <div class="trust"><span>✓ Sin registrarte</span><span>✓ Para almacenes, verdulerías y kioscos</span><span>✓ Resultado al instante</span></div></div>`}
+ <button class="btn" data-start>Empezar →</button>
+ <div class="trust"><span>✓ Sin registrarte</span><span>✓ Para almacenes, verdulerías y kioscos</span></div></div>`}
 
 function vLoad(){return `<div class="load fade"><div class="ring"><svg width="120" height="120"><circle cx="60" cy="60" r="52" stroke="#e7e0d3" stroke-width="10" fill="none"/><circle id="arc" cx="60" cy="60" r="52" stroke="#d63e29" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"/></svg><b id="pct">0%</b></div>
- <h2>Haciendo las cuentas de tu ${esc((st.a.rubro?.v||'negocio').toLowerCase())}…</h2>
- <ul class="steps">${['Revisando tu fiado','Calculando los precios atrasados','Mirando tu caja','Armando tu plan'].map(s=>`<li><i>✓</i>${s}</li>`).join('')}</ul></div>`}
-
-function loadAnim(){let p=0;const lis=[...document.querySelectorAll('.steps li')];const t=setInterval(()=>{p+=2;
+ <h2>Armando tu diagnóstico…</h2><ul class="steps">${['Revisando tus respuestas','Buscando las fugas','Desbloqueando tu precio'].map(s=>`<li><i>✓</i>${s}</li>`).join('')}</ul></div>`}
+function loadAnim(){let p=0;const lis=[...document.querySelectorAll('.steps li')];const t=setInterval(()=>{p+=4;
   const a=document.getElementById('arc'),b=document.getElementById('pct');if(!a){clearInterval(t);return}
-  a.style.strokeDashoffset=327-327*p/100;b.textContent=p+'%';lis.forEach((l,i)=>{if(p>=(i+1)*24)l.classList.add('on')});
-  if(p>=100){clearInterval(t);setTimeout(()=>{st.v='res';render()},350)}},70)}
+  a.style.strokeDashoffset=327-327*p/100;b.textContent=p+'%';lis.forEach((l,i)=>{if(p>=(i+1)*32)l.classList.add('on')});
+  if(p>=100){clearInterval(t);setTimeout(()=>{st.v='res';render()},300)}},55)}
 
-function vRes(){const a=st.a,R=calc();const rub=a.rubro?.v&&a.rubro.v!=='Otro'?a.rubro.v:'negocio';
-  const top=R.L[0];const pesa=(a.pesa||[]).filter(x=>SOL[x]);
-  const ordenado=R.tot<15000;
-  const roi=OFERTA.precio&&R.tot>0?Math.max(1,Math.ceil(OFERTA.precio/(R.tot/30))):null;
+function vRes(){const a=st.a;const rub=a.rubro?.v&&a.rubro.v!=='Otro'?a.rubro.v.toLowerCase():'negocio';const fs=fugas();const top=fs[0];
+  const buyBtn=OFERTA.link?`<a class="btn" id="buy" href="${esc(OFERTA.link)}">Quiero Mostrador a ${$(OFERTA.precioDiag)} →</a>`:`<a class="btn" id="buy" href="#" target="_blank" rel="noopener">Quiero Mostrador a ${$(OFERTA.precioDiag)} →</a>`;
   return `<div class="fade">
- <p class="hand" style="margin:0">Tu diagnóstico · ${esc(rub)}</p>
- ${ordenado?`<h2>Tenés el negocio bastante ordenado 👏</h2><p class="lead">No vemos grandes fugas de plata. Lo que sí se te va son <b>${R.hs} horas por mes</b> anotando, sumando y remarcando a mano.</p>`
- :`<h2 style="margin-top:6px">Se te escapan entre</h2><div class="big" id="cnt" data-lo="${R.lo}" data-hi="${R.hi}">${$(R.lo)} y ${$(R.hi)}</div><p style="font:800 22px Archivo;margin:6px 0 4px">por mes.</p>
- <p class="lead">Son unos <b>${$(k((R.lo+R.hi)/2*12))} al año</b>. Y además se te van <b>${R.hs} horas por mes</b> anotando y sumando a mano.</p>
- <div class="ticket"><div class="hd">TICKET DE FUGAS · MENSUAL</div>
- ${R.L.map(x=>`<div class="ln"><span>${x.n}<small>${x.d}</small></span><b>${$(k(x.p))}</b></div>`).join('')}
- <div class="tot"><span>Total estimado</span><span style="color:var(--red)">${$(k(R.tot))}</span></div>
- <details><summary>¿Cómo lo calculamos?</summary><p style="margin-top:8px">Es una estimación con supuestos conservadores, no un número exacto. Tomamos tus ventas de un día × 26 días (${$(R.m)} por mes). Fiado: la parte que fiás según tu respuesta, y una pérdida de entre 1,5 % y 16 % de lo fiado según cómo lo anotás, si te pasa el "ya te pagué" y si tenés deudas viejas. Precios: aumentos de proveedores de 2,5 % por mes durante los días que tardás en remarcar${a.margen.v?', más un margen perdido en productos que no sabés cuánto te dejan':''}. Caja: entre 0,15 % y 1,1 % de las ventas según cómo la controlás. El rango va de −25 % a +25 % del total.</p></details></div>
- <div class="card"><h3>Hoy vs. con todo ordenado</h3><div class="bars"><div><i style="height:100%;background:var(--red)"></i>Hoy<br><b>${$(k(R.tot))}</b> perdidos</div><div><i id="b2" style="height:100%;background:var(--ok)"></i>Con Mostrador<br><b>la mayor parte</b> recuperada</div></div><p class="note" style="margin:0">Cuánto recuperás depende de que lo uses todos los días. Lo que no se anota, no se cobra.</p></div>
- ${top?`<div class="fuga"><p class="hand" style="margin:0">Tu mayor fuga</p><h3>${SOL[top.k][0]}: ${$(k(top.p))} por mes</h3><p style="margin:0">${SOL[top.k][1]}</p></div>`:''}`}
- ${pesa.length?`<div class="card"><h3>Lo que nos dijiste que te pesa</h3>${pesa.map(x=>`<p style="margin:10px 0 0"><b>${SOL[x][0]} →</b> ${SOL[x][1]}</p>`).join('')}</div>`:''}
- <h2 style="margin-top:26px">Tu plan para ${esc(a.meta?.v||'ordenar el negocio')}</h2>
- <ol class="plan"><li><div><b>Nos mandás una foto</b> de la lista de precios o de la libreta por WhatsApp.</div></li><li><div><b>Te lo dejamos cargado y funcionando</b> en tu celular. Vos no cargás nada.</div></li><li><div><b>Vos solo vendés.</b> ${top?SOL[top.k][0]+' resuelto desde el primer día, ':''}y a fin de mes sabés cuánto ganaste.</div></li></ol>
- <div class="offer"><span class="sticker">Para tu ${esc(rub.toLowerCase())}</span>
-  <h2 style="color:#fff">Frená la fuga con ${esc(OFERTA.nombre)}</h2>
-  ${OFERTA.precio?`<p class="mute" style="margin:0">Pago único${OFERTA.precioAntes?` · <s>${$(OFERTA.precioAntes)}</s>`:''}</p><div class="price">${$(OFERTA.precio)}</div>${roi&&!ordenado?`<p class="mute" style="margin-top:8px">Con lo que hoy se te escapa, se paga en <b style="color:#fff">${roi} ${roi===1?'día':'días'}</b>.</p>`:''}`:''}
-  <ul class="ticks"><li>Fiado con fechas y cobro por WhatsApp</li><li>Aumento de precios con un botón</li><li>Caja del día en 2 minutos</li><li>Informe de ganancia del mes</li><li>Te lo cargamos nosotros y te ayudamos por WhatsApp</li><li>Anda sin internet</li></ul><p class="mute" style="font-size:13px;margin:0">No incluye facturación electrónica (ARCA).</p>
-  ${OFERTA.precio&&OFERTA.link?`<a class="btn" id="buy" href="${esc(OFERTA.link)}">Quiero frenar la fuga →</a><a class="btn ghost" id="wa2" style="color:#fff;border-color:#4a443d" href="#" target="_blank" rel="noopener">Tengo una pregunta</a>`
-  :`<label for="nom" style="color:#c9c0b4">Tu nombre</label><input id="nom" value="${esc(st.nombre)}" autocomplete="name" placeholder="Ej.: Marta">
-  <a class="btn" id="wa1" href="#" target="_blank" rel="noopener" aria-disabled="${!st.nombre.trim()}">Quiero frenar la fuga →</a><p class="note" style="color:#c9c0b4">Se abre WhatsApp con tu diagnóstico ya escrito. Solo tocás enviar.</p>`}
- </div>
+ <div class="unlock"><div class="conf">🎉</div><p class="hand" style="margin:0">¡Diagnóstico completo!</p>
+ <h2 style="margin:4px 0 6px">Desbloqueaste el precio de diagnóstico: <span style="color:var(--red)">${OFF}% OFF</span></h2></div>
+ ${fs.length?`<p style="text-align:center;margin:0;color:var(--mute)">Tu ${esc(rub)} pierde plata en:</p><div class="chips">${fs.slice(0,4).map(k=>`<span>${SOL[k][0]} ${SOL[k][1]}</span>`).join('')}</div>`:''}
+ <div class="offer"><span class="sticker">Solo desde el diagnóstico</span>
+  <p class="mute" style="margin:0">${esc(OFERTA.nombre)} para tu ${esc(rub)} · pago único</p>
+  <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 2px"><span class="price">${$(OFERTA.precioDiag)}</span><s class="mute" style="font:700 22px Archivo">${$(OFERTA.precioNormal)}</s></div>
+  <p class="mute" style="margin:0 0 4px">Precio de lanzamiento para los primeros ${OFERTA.cupos} comercios.</p>
+  <ul class="ticks">${(fs.length?fs:['deudas','precios','caja']).slice(0,4).map(k=>`<li><span>${SHORT[k]}</span></li>`).join('')}<li><span>Te lo cargamos nosotros con una foto de tu lista</span></li><li><span>Ayuda por WhatsApp cuando la necesites</span></li></ul>
+  ${buyBtn}
+  <a class="btn ghost" id="wa2" style="color:#fff;border-color:#4a443d" href="#" target="_blank" rel="noopener">Tengo una pregunta</a>
+  <p class="mute" style="font-size:13px;margin:12px 0 0;text-align:center">No incluye facturación electrónica (ARCA).</p></div>
+ ${top?`<div class="card"><h3>Cómo lo resuelve Mostrador</h3><p style="margin:0 0 10px">Ordenado por lo que más urge en tu ${esc(rub)}:</p>
+ ${fs.slice(0,4).map((k,i)=>`<div class="leak"><span class="n">${i+1}</span><div><b>${SOL[k][0]} ${SOL[k][1]}</b><br><span style="color:var(--mute);font-size:15px">${SOL[k][2]}</span></div></div>`).join('')}</div>`:''}
  <div class="faq"><h3>Preguntas que siempre nos hacen</h3>
  <details><summary>"No sé usar estas cosas"</summary><p style="margin:8px 0 0">Te lo dejamos cargado y funcionando. Si sabés mandar un WhatsApp, sabés usar Mostrador.</p></details>
  <details><summary>"No tengo tiempo para cargar productos"</summary><p style="margin:8px 0 0">No cargás nada: nos mandás una foto de la lista o la libreta y lo hacemos nosotros.</p></details>
+ <details><summary>"¿Hace factura electrónica?"</summary><p style="margin:8px 0 0">No. Mostrador <b>no incluye facturación</b> (no emite facturas de ARCA). Es para controlar ventas, fiado, precios y caja. Si facturás, seguís haciéndolo como hasta ahora.</p></details>
  <details><summary>"¿Y si se corta internet?"</summary><p style="margin:8px 0 0">Anda igual y se sincroniza cuando vuelve.</p></details>
- <details><summary>"¿Hace factura electrónica?"</summary><p style="margin:8px 0 0">No. Mostrador <b>no incluye facturación</b> (no emite facturas de ARCA). Es para controlar ventas, fiado, precios y caja. Si facturás, seguís haciéndolo como hasta ahora, con tu sistema o desde ARCA.</p></details>
- <details><summary>"¿Mis datos quedan seguros?"</summary><p style="margin:8px 0 0">Tus ventas y tu fiado los ves solo vos (y tu empleada si le das acceso).</p></details></div>
+ <details><summary>"¿Pago todos los meses?"</summary><p style="margin:8px 0 0">No. Es un pago único.</p></details></div>
+ <a class="btn" id="buy2" href="#">Quiero Mostrador a ${$(OFERTA.precioDiag)} →</a>
  <button class="btn ghost" data-reset>Hacer el diagnóstico de nuevo</button></div>`}
 
-function msg(){const a=st.a,R=calc();return `Hola! Soy ${st.nombre.trim()||'—'}. Hice el diagnóstico de Mostrador.\n\nNegocio: ${a.rubro?.v}\nSe me escapan entre ${$(R.lo)} y ${$(R.hi)} por mes\n${R.L.map(x=>`- ${x.n}: ${$(k(x.p))}`).join('\n')}\nHoras por mes a mano: ${R.hs}\nLo que más me pesa: ${(a.pesa||[]).map(x=>SOL[x]?.[0]).filter(Boolean).join(', ')||'—'}\n\nQuiero frenar la fuga. ¿Cómo sigo?`}
-function links(){const u=`https://wa.me/${WA}?text=${encodeURIComponent(msg())}`;['wa1','wa2'].forEach(id=>{const e=document.getElementById(id);if(e)e.href=u});
-  const w=document.getElementById('wa1');if(w)w.setAttribute('aria-disabled',!st.nombre.trim())}
-
-function countUp(){const el=document.getElementById('cnt');if(!el)return;const lo=+el.dataset.lo,hi=+el.dataset.hi;let t=0;
-  const id=setInterval(()=>{t+=.04;const e=Math.min(1,t),f=1-Math.pow(1-e,3);el.innerHTML=`<span style="white-space:nowrap">${$(k(lo*f))}</span> <span style="font-size:.5em;color:var(--ink)">y</span> <span style="white-space:nowrap">${$(k(hi*f))}</span>`;if(e>=1)clearInterval(id)},30);
-  setTimeout(()=>{const b=document.getElementById('b2');if(b)b.style.height='22%'},600)}
+function msg(compra){const a=st.a;return `Hola! Hice el diagnóstico de Mostrador.\nNegocio: ${a.rubro?.v}\nMe pesa: ${fugas().map(k=>SOL[k][1]).join(', ')||'—'}\n\n${compra?`Quiero Mostrador con el precio de diagnóstico (${$(OFERTA.precioDiag)}). ¿Cómo pago?`:'Tengo una pregunta:'}`}
+function links(){const w=c=>`https://wa.me/${WA}?text=${encodeURIComponent(msg(c))}`;
+  const b=document.getElementById('buy');if(b&&!OFERTA.link)b.href=w(true);
+  const q=document.getElementById('wa2');if(q)q.href=w(false);
+  const b2=document.getElementById('buy2');if(b2){b2.href=OFERTA.link||w(true);if(!OFERTA.link){b2.target='_blank';b2.rel='noopener'}}}
 
 let lead=false;
-function render(){const m=document.getElementById('main');const vb=document.getElementById('volver');
-  vb.hidden=!(st.v==='q');
-  m.innerHTML=st.v==='intro'?vIntro():st.v==='q'?vQ():st.v==='load'?vLoad():vRes();
-  segs();window.scrollTo(0,0);
+function render(){const m=document.getElementById('main');document.getElementById('volver').hidden=st.v!=='q';
+  m.innerHTML=st.v==='intro'?vIntro():st.v==='q'?vQ():st.v==='load'?vLoad():vRes();segs();window.scrollTo(0,0);
   if(st.v==='load')loadAnim();
-  if(st.v==='res'){links();countUp();if(!lead){lead=true;ev('Lead',{content_name:'diagnostico_v2',value:calc().tot,currency:'ARS'})}}}
-
-function advance(){st.hist.push(st.i);const j=nextIdx(st.i);if(j>=F.length){st.v='load'}else st.i=j;render()}
+  if(st.v==='res'){links();if(!lead){lead=true;ev('Lead',{content_name:'diagnostico_v2'})}}}
+function advance(){st.hist.push(st.i);const j=nextIdx(st.i);if(j>=F.length)st.v='load';else st.i=j;render()}
 
 document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
   if(d.start!=null){st.v='q';st.i=0;st.hist=[];ev('StartDiagnostico');render();return}
-  if(d.reset!=null){st={v:'intro',i:0,a:{},hist:[],nombre:''};render();return}
+  if(d.reset!=null){st={v:'intro',i:0,a:{},hist:[]};render();return}
   if(d.next!=null){if(b.getAttribute('aria-disabled')==='true')return;advance();return}
   if(d.o!=null){const f=F[st.i],o=f.o[+d.o];
     if(f.multi){const s=new Set(st.a[f.id]||[]);s.has(o.v)?s.delete(o.v):s.add(o.v);st.a[f.id]=[...s];b.setAttribute('aria-pressed',s.has(o.v));const n=document.querySelector('[data-next]');n&&n.setAttribute('aria-disabled',!s.size);return}
-    st.a[f.id]=o;b.setAttribute('aria-pressed','true');setTimeout(advance,220);return}
-  if(b.id==='wa1'&&b.getAttribute('aria-disabled')==='true'){e.preventDefault();document.getElementById('nom').focus();return}
-  if(b.id==='wa1'||b.id==='wa2')ev('Contact',{method:'whatsapp_diagnostico'});
-  if(b.id==='buy')ev('InitiateCheckout',{value:OFERTA.precio,currency:'ARS'});
+    st.a[f.id]=o;b.setAttribute('aria-pressed','true');setTimeout(advance,200);return}
+  if(b.id==='buy'||b.id==='buy2')ev('InitiateCheckout',{value:OFERTA.precioDiag,currency:'ARS'});
+  if(b.id==='wa2')ev('Contact',{method:'whatsapp_diagnostico'});
 });
-document.getElementById('main').addEventListener('input',e=>{if(e.target.id==='nom'){st.nombre=e.target.value;links()}});
 document.getElementById('volver').addEventListener('click',()=>{if(st.hist.length){st.i=st.hist.pop();render()}else{st.v='intro';render()}});
 render();
 }

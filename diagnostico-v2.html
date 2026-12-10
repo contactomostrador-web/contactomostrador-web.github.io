@@ -195,6 +195,7 @@ function vRes(){const a=st.a;const rub=a.rubro?.v&&a.rubro.v!=='Otro'?a.rubro.v.
   <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 2px"><span class="price">${$(OFERTA.precioDiag)}</span><s class="mute" style="font:700 22px Archivo">${$(OFERTA.precioNormal)}</s></div>
   <p class="mute" style="margin:0 0 4px">Precio de lanzamiento para los primeros ${OFERTA.cupos} comercios.</p>
   <ul class="ticks">${(fs.length?fs:['deudas','precios','caja']).slice(0,4).map(k=>`<li><span>${SHORT[k]}</span></li>`).join('')}<li><span>Video paso a paso: cómo cargar tus productos y usar la app</span></li><li><span>Pagás una sola vez. Sin cuotas ni abonos</span></li></ul>
+  <div style="display:flex;gap:10px;align-items:center;background:rgba(76,179,123,.16);color:#bff0d2;border-radius:12px;padding:10px 12px;margin:0 0 6px;font-size:14px;line-height:1.4"><span style="font-size:24px">🛡️</span><span><b style="color:#fff">Garantía de 7 días.</b> Si no te sirve, te devolvemos la plata.</span></div>
   ${buyBtn}
   <a class="btn ghost" id="wa2" style="color:#fff;border-color:#4a443d" href="#" target="_blank" rel="noopener">Tengo una pregunta</a>
   <p class="mute" style="font-size:13px;margin:12px 0 0;text-align:center">No incluye facturación electrónica (ARCA).</p></div>
@@ -205,6 +206,7 @@ function vRes(){const a=st.a;const rub=a.rubro?.v&&a.rubro.v!=='Otro'?a.rubro.v.
  <details><summary>"No tengo tiempo para cargar productos"</summary><p style="margin:8px 0 0">En el video te mostramos cómo cargarlos rápido. Y si preferís no hacerlo vos, después de comprar podés sumar que te hagamos toda la carga.</p></details>
  <details><summary>"¿Hace factura electrónica?"</summary><p style="margin:8px 0 0">No. Mostrador <b>no incluye facturación</b> (no emite facturas de ARCA). Es para controlar ventas, fiado, precios y caja. Si facturás, seguís haciéndolo como hasta ahora.</p></details>
  <details><summary>"¿Y si se corta internet?"</summary><p style="margin:8px 0 0">Anda igual y se sincroniza cuando vuelve.</p></details>
+ <details><summary>"¿Y si no me sirve?"</summary><p style="margin:8px 0 0">Tenés 7 días de garantía: si Mostrador no te sirve, nos escribís por WhatsApp y te devolvemos la plata.</p></details>
  <details><summary>"¿Pago todos los meses?"</summary><p style="margin:8px 0 0">No. Pagás ${$(OFERTA.precioDiag)} una sola vez y la app es tuya.</p></details></div>
  <a class="btn" id="buy2" href="#">Quiero Mostrador a ${$(OFERTA.precioDiag)} →</a>
  <button class="btn ghost" data-reset>Hacer el diagnóstico de nuevo</button></div>`}

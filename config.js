@@ -13,8 +13,11 @@ window.MOSTRADOR = {
   // Número del píxel de Meta (Administrador de eventos). Ej.: 123456789012345
   pixel: '1285956800615193',
   // Dónde está la app
-  app: 'https://contactomostrador-web.github.io/mostrador/'
+  app: 'https://contactomostrador-web.github.io/mostrador/',
+  // Oferta: el botón de compra del diagnóstico va al checkout de Impultienda
+  oferta: { precioNormal: 19990, precioDiag: 9990, link: 'https://mostrador.impultienda.ar/o/mostrador-pago-unico' }
 };
+
 
 /* Píxel de Meta: se activa solo si completaste el número de arriba */
 (function () {
@@ -29,3 +32,4 @@ window.MOSTRADOR = {
   fbq('init', id); fbq('track', 'PageView');
   window.mostradorEvento = function (nombre, datos) { try { fbq('track', nombre, datos || {}) } catch (e) {} };
 })();
+

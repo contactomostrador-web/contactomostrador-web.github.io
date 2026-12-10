@@ -124,7 +124,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
    precioNormal: precio de lista. precioDiag: precio especial por hacer el diagnóstico.
    link: checkout de Impultienda (si está vacío, el botón abre WhatsApp).
    cupos: comercios con precio de lanzamiento (tiene que ser real: cuando se llenan, se sube el precio). */
-const OFERTA=Object.assign({nombre:'Mostrador',precioNormal:19900,precioDiag:10000,link:'',cupos:100},(window.MOSTRADOR||{}).oferta||{});
+const OFERTA=Object.assign({nombre:'Mostrador',precioNormal:19990,precioDiag:9990,link:'',cupos:100},(window.MOSTRADOR||{}).oferta||{});
 const C0=window.MOSTRADOR||{};const WA=C0.whatsapp||'5493425046154';
 const ev=(n,p)=>{try{window.mostradorEvento&&window.mostradorEvento(n,p||{})}catch(e){}};
 const $=n=>'$ '+Math.round(n).toLocaleString('es-AR');

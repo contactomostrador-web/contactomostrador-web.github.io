@@ -11,7 +11,7 @@ window.MOSTRADOR = {
   // Link para agendar la consulta de 15 minutos (Google Calendar o Calendly)
   agenda: '',
   // Número del píxel de Meta (Administrador de eventos). Ej.: 123456789012345
-  pixel: '1285956800615193',
+  pixel: '1160516376840467',
   // Dónde está la app
   app: 'https://contactomostrador-web.github.io/mostrador/',
   // Oferta: el botón de compra del diagnóstico va al checkout de Impultienda

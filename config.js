@@ -33,3 +33,7 @@ window.MOSTRADOR = {
   window.mostradorEvento = function (nombre, datos) { try { fbq('track', nombre, datos || {}) } catch (e) {} };
 })();
 
+
+
+/* UTM: guarda de que anuncio vino la visita y la pasa al diagnostico y al checkout */
+(function(){var KEY='mostrador_utm';try{var K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid'],s=new URLSearchParams(location.search),d={};K.forEach(function(k){if(s.get(k))d[k]=s.get(k)});if(Object.keys(d).length)localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}function add(a){try{var h=a.getAttribute('href')||'';if(!/diagnostico|impultienda/.test(h))return;var d=JSON.parse(localStorage.getItem(KEY)||'{}');if(!Object.keys(d).length)return;var u=new URL(h,location.href);Object.keys(d).forEach(function(k){if(!u.searchParams.has(k))u.searchParams.set(k,d[k])});a.setAttribute('href',u.toString())}catch(e){}}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a');if(a)add(a)},true)})();

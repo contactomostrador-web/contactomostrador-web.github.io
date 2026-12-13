@@ -197,7 +197,7 @@ function vRes(){const a=st.a;const rub=a.rubro?.v&&a.rubro.v!=='Otro'?a.rubro.v.
   <ul class="ticks">${(fs.length?fs:['deudas','precios','caja']).slice(0,4).map(k=>`<li><span>${SHORT[k]}</span></li>`).join('')}<li><span>Video paso a paso: cómo cargar tus productos y usar la app</span></li><li><span>Pagás una sola vez. Sin cuotas ni abonos</span></li></ul>
   <div style="display:flex;gap:10px;align-items:center;background:rgba(76,179,123,.16);color:#bff0d2;border-radius:12px;padding:10px 12px;margin:0 0 6px;font-size:14px;line-height:1.4"><span style="font-size:24px">🛡️</span><span><b style="color:#fff">Garantía de 7 días.</b> Si no te sirve, te devolvemos la plata.</span></div>
   ${buyBtn}
-  <a class="btn ghost" id="wa2" style="color:#fff;border-color:#4a443d" href="#" target="_blank" rel="noopener">Tengo una pregunta</a>
+  <a class="btn" id="wa2" style="background:#25d366;color:#0b2e17" href="#" target="_blank" rel="noopener">💬 Recibí tu diagnóstico por WhatsApp</a>
   <p class="mute" style="font-size:13px;margin:12px 0 0;text-align:center">No incluye facturación electrónica (ARCA).</p></div>
  ${top?`<div class="card"><h3>Cómo lo resuelve Mostrador</h3><p style="margin:0 0 10px">Ordenado por lo que más urge en tu ${esc(rub)}:</p>
  ${fs.slice(0,4).map((k,i)=>`<div class="leak"><span class="n">${i+1}</span><div><b>${SOL[k][0]} ${SOL[k][1]}</b><br><span style="color:var(--mute);font-size:15px">${SOL[k][2]}</span></div></div>`).join('')}</div>`:''}
@@ -211,7 +211,7 @@ function vRes(){const a=st.a;const rub=a.rubro?.v&&a.rubro.v!=='Otro'?a.rubro.v.
  <a class="btn" id="buy2" href="#">Quiero Mostrador a ${$(OFERTA.precioDiag)} →</a>
  <button class="btn ghost" data-reset>Hacer el diagnóstico de nuevo</button></div>`}
 
-function msg(compra){const a=st.a;return `Hola! Hice el diagnóstico de Mostrador.\nNegocio: ${a.rubro?.v}\nMe pesa: ${fugas().map(k=>SOL[k][1]).join(', ')||'—'}\n\n${compra?`Quiero Mostrador con el precio de diagnóstico (${$(OFERTA.precioDiag)}). ¿Cómo pago?`:'Tengo una pregunta:'}`}
+function msg(compra){const a=st.a;return `Hola! Hice el diagnóstico de Mostrador.\nNegocio: ${a.rubro?.v}\nMe pesa: ${fugas().map(k=>SOL[k][1]).join(', ')||'—'}\n\n${compra?`Quiero Mostrador con el precio de diagnóstico (${$(OFERTA.precioDiag)}). ¿Cómo pago?`:'¿Me mandan mi diagnóstico y cómo funciona Mostrador?'}`}
 function links(){const w=c=>`https://wa.me/${WA}?text=${encodeURIComponent(msg(c))}`;
   const b=document.getElementById('buy');if(b&&!OFERTA.link)b.href=w(true);
   const q=document.getElementById('wa2');if(q)q.href=w(false);

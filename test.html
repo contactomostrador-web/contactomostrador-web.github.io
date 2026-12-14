@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué te dejó tu familia? · Test de 1 minuto</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--fondo:#faf7f2;--tinta:#2b2622;--gris:#6b625a;--terra:#a8492b;--terra2:#f4e3da;--salvia:#4f6b57;--salvia2:#e7efe8;--oro:#c4943b;--linea:#e4dbcf}
+body{margin:0;background:var(--fondo);font:16px/1.5 Inter,system-ui,sans-serif;color:var(--tinta)}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 110px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0 0 10px;line-height:1.15}
+h1{font-size:30px}h2{font-size:24px}
+.pant{display:none}.pant.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.barra{height:6px;background:var(--linea);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.barra i{display:block;height:100%;background:var(--terra);transition:width .3s}
+.paso{font-size:13px;color:var(--gris);margin-bottom:16px}
+.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--linea);border-radius:14px;padding:15px 16px;margin:0 0 10px;font:500 16px Inter;color:var(--tinta);cursor:pointer}
+.op span.e{font-size:24px}
+.op.sel{border-color:var(--terra);background:var(--terra2)}
+.btn{display:block;width:100%;text-align:center;background:var(--terra);color:#fff;border:0;border-radius:14px;padding:17px;font:700 17px Inter;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.4}
+.btn.verde{background:var(--salvia)}
+.chico{font-size:13px;color:var(--gris)}
+.img{width:100%;border-radius:18px;display:block}
+.carta{background:#fffdf8;border:1px solid var(--linea);border-radius:14px;padding:22px;font:600 27px/1.25 Caveat;color:#5a3a2a;box-shadow:0 6px 20px rgba(60,40,20,.08);transform:rotate(-1deg);margin:18px 0}
+.tag{display:inline-block;background:var(--terra2);color:var(--terra);border-radius:99px;padding:7px 13px;font:600 14px Inter;margin:0 6px 8px 0}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px;margin:16px 0}
+.precio s{color:var(--gris);font-size:18px}.precio b{font:700 40px Fraunces;color:var(--terra)}
+.check{list-style:none;padding:0;margin:10px 0}.check li{padding:6px 0 6px 28px;position:relative}
+.check li:before{content:"✓";position:absolute;left:0;color:var(--salvia);font-weight:700}
+.garantia{background:var(--salvia2);border-radius:14px;padding:14px 16px;font-size:14px;margin:14px 0}
+details{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;margin:8px 0}
+summary{font-weight:600;cursor:pointer}
+.fijo{position:fixed;left:0;right:0;bottom:0;padding:12px 18px;background:rgba(250,247,242,.96);border-top:1px solid var(--linea);display:none}
+.fijo.on{display:block}.fijo .btn{max-width:484px;margin:0 auto}
+.aviso{font-size:12px;color:var(--gris);text-align:center;margin-top:22px}
+.fiesta{text-align:center;font-size:44px;margin:8px 0}
+</style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1160516376840467');fbq('track','PageView');</script>
+</head>
+<body>
+<div class="wrap">
+
+<!-- INICIO -->
+<section class="pant on" id="p0">
+  <img class="img" src="img/nona-mate.jpg" alt="La Nona con un mate">
+  <h1 style="margin-top:18px">¿Qué te dejó tu familia?</h1>
+  <p>Un test de 1 minuto para reconocer los patrones que aprendiste en casa: con mamá, con papá, con la plata y en la pareja.</p>
+  <p class="chico">6 preguntas · sin registrarte · es opcional: al final te decimos por qué capítulo empezar</p>
+  <button class="btn" onclick="empezar()">Empezar el test</button>
+  <p style="text-align:center;margin:14px 0 0"><a href="index.html#oferta" style="color:var(--terra);font-weight:600">¿Ya la querés? Comprá la guía directo a $ 7.990 →</a></p>
+  <p class="aviso">Contenido de autoconocimiento. No es un diagnóstico ni reemplaza la atención psicológica.</p>
+</section>
+
+<!-- PREGUNTAS (se arman por script) -->
+<section class="pant" id="pq">
+  <div class="barra"><i id="bar"></i></div>
+  <div class="paso" id="paso"></div>
+  <h2 id="tq"></h2>
+  <p class="chico" id="sq"></p>
+  <div id="ops"></div>
+  <button class="btn" id="seguir" style="display:none" onclick="siguiente()">Seguir</button>
+</section>
+
+<!-- INTERMEDIA -->
+<section class="pant" id="pm">
+  <p class="chico" style="text-align:center">Antes de ver tu resultado, la Nona te dejó algo:</p>
+  <div class="carta">"No es culpa tuya lo que te tocó. Pero sí es tuyo lo que hacés con eso."<br><span style="font-size:22px">— la Nona</span></div>
+  <button class="btn" onclick="resultado()">Ver mi resultado</button>
+</section>
+
+<!-- RESULTADO -->
+<section class="pant" id="pr">
+  <div class="fiesta">🎉</div>
+  <h2 style="text-align:center">¡Listo! Desbloqueaste el precio de lanzamiento</h2>
+  <div class="caja precio" style="text-align:center">
+    <div class="chico">Guía "Lo que heredaste" + audio de la Nona + 2 bonos</div>
+    <div><s>$ <span id="lista"></span></s> &nbsp;<b>$ <span id="precio"></span></b></div>
+    <div class="chico">Pago único, sin suscripción y sin dejar tu tarjeta guardada</div>
+    <div class="chico" id="fin" style="margin:8px 0 12px;color:var(--terra);font-weight:600"></div>
+    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi guía</a>
+  </div>
+  <h2>Lo que apareció en tus respuestas</h2>
+  <div id="tags"></div>
+  <p class="chico">Son patrones frecuentes en muchas familias, no etiquetas sobre vos. En la guía hay un capítulo y ejercicios para cada uno.</p>
+  <div class="caja">
+    <h2 style="font-size:20px">Qué te llevás</h2>
+    <img class="img" src="img/que-incluye-cuadrada.png" alt="Todo lo que recibís" style="margin:6px auto 12px">
+    <ul class="check">
+      <li><b>Guía de 34 páginas</b> con 10 capítulos: lo que se hereda, tu árbol (genograma), el apego, los roles en la familia, mamá, papá, la plata, los límites y las fiestas.</li>
+      <li><b>14 ejercicios y 4 autoevaluaciones</b> para hacer con tu cuaderno.</li>
+      <li><b>Audio de la Nona</b> que te guía en el primer ejercicio.</li>
+      <li><b>Bono 1:</b> Cartas que no vas a mandar.</li>
+      <li><b>Bono 2:</b> Plan de 21 días para imprimir.</li>
+      <li>Basada en autores reales (Bowlby, Bowen, McGoldrick, Gibson, Pennebaker), con las fuentes al final.</li>
+    </ul>
+    <div class="garantia"><b>Garantía de 7 días.</b> Si la guía no es para vos, nos escribís y te devolvemos la plata. Sin vueltas.</div>
+    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi guía por $ <span class="p2"></span></a>
+  </div>
+  <h2 style="font-size:20px">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo la recibo?</summary>Apenas pagás te llega por mail el link para descargar el PDF y el audio. La podés leer en el celular o imprimir.</details>
+  <details><summary>¿Es una terapia?</summary>No. Es material de autoconocimiento con información y ejercicios. No reemplaza la atención psicológica. Al final de la guía hay una página sobre cuándo y dónde pedir ayuda profesional.</details>
+  <details><summary>¿Quién es la Nona?</summary>Es un personaje narrador: una abuela que te acompaña con cariño. Los contenidos se basan en autores y estudios reales, que están citados en la guía.</details>
+  <details><summary>¿Hay que pagar todos los meses?</summary>No. Es un pago único, sin suscripción.</details>
+  <details><summary>¿Y si no me sirve?</summary>Tenés 7 días de garantía: te devolvemos el 100 %.</details>
+  <p class="aviso">Contenido de autoconocimiento. No es un diagnóstico ni reemplaza la atención psicológica o médica.</p>
+</section>
+
+</div>
+<div class="fijo" id="fijo"><a class="btn comprar" href="#" onclick="return comprar()">Quiero mi guía por $ <span class="p2"></span></a></div>
+
+<script>
+const OFERTA={precio:'7.990',lista:'14.990',fin:new Date('2026-12-31T23:59:59-03:00'),link:'https://mostrador.impultienda.ar/o/mostrador-pago-unico',whatsapp:'',mensaje:'Hola! Hice el test de "Lo que heredaste" y quiero la guía.'};
+const PREG=[
+ {t:'¿Con quién te criaste?',o:[['👨‍👩‍👧','Con mamá y papá'],['👩','Sobre todo con mamá'],['👨','Sobre todo con papá'],['👵','Con mis abuelos'],['🏠','Con otras personas']]},
+ {t:'Cuando eras chica o chico, ¿te sentías escuchado/a en tu casa?',o:[['😊','Casi siempre'],['😐','A veces'],['😶','Casi nunca']]},
+ {t:'¿Te pasa repetir en la pareja cosas que viste en tus papás?',o:[['🔁','Seguido'],['🤔','A veces'],['🙅','No me pasa']]},
+ {t:'Con la plata, ¿qué frase se escuchaba en tu casa?',o:[['💸','"La plata no alcanza"'],['😒','"Los ricos son malos"'],['💪','"Hay que sacrificarse"'],['🤐','De plata no se hablaba'],['➖','Ninguna de esas']]},
+ {t:'¿Te cuesta poner límites o decir que no?',o:[['😣','Mucho'],['😕','A veces'],['🙂','No tanto']]},
+ {t:'¿Qué te gustaría soltar?',s:'Podés elegir varias',m:true,o:[['💔','Culpa con mamá'],['😠','Bronca o distancia con papá'],['💰','Miedo con la plata'],['🔁','Repetir el mismo tipo de pareja'],['🫥','Sentir que nunca alcanza'],['🧭','No sé por dónde empezar']]}
+];
+let i=0,R=[];
+const $=id=>document.getElementById(id);
+function ev(n){try{if(window.fbq){['Lead','InitiateCheckout','Contact'].includes(n)?fbq('track',n):fbq('trackCustom',n)}}catch(_){}}
+function ver(id){document.querySelectorAll('.pant').forEach(p=>p.classList.remove('on'));$(id).classList.add('on');scrollTo(0,0)}
+function empezar(){ev('StartDiagnostico');$('fijo').classList.remove('on');i=0;R=[];pintar();ver('pq')}
+function pintar(){const q=PREG[i];$('bar').style.width=((i)/PREG.length*100+8)+'%';$('paso').textContent='Pregunta '+(i+1)+' de '+PREG.length;$('tq').textContent=q.t;$('sq').textContent=q.s||'';
+ $('ops').innerHTML='';R[i]=q.m?[]:null;
+ q.o.forEach((o,k)=>{const b=document.createElement('button');b.className='op';b.innerHTML='<span class="e">'+o[0]+'</span>'+o[1];
+  b.onclick=()=>{if(q.m){b.classList.toggle('sel');const a=R[i];a.includes(k)?a.splice(a.indexOf(k),1):a.push(k);$('seguir').disabled=!a.length}else{R[i]=k;b.classList.add('sel');setTimeout(siguiente,220)}};$('ops').appendChild(b)});
+ $('seguir').style.display=q.m?'block':'none';$('seguir').disabled=true}
+function siguiente(){i++;if(i<PREG.length)pintar();else{ev('Lead');ver('pm')}}
+function resultado(){
+ const T=[];
+ if(R[1]>0)T.push('Aprendiste a no molestar');
+ if(R[2]<2)T.push('Parejas que se repiten');
+ if(R[3]===0)T.push('La plata que nunca alcanza');
+ if(R[3]===1)T.push('Culpa cuando entra plata');
+ if(R[3]===2)T.push('El sacrificio como norma');
+ if(R[3]===3)T.push('De plata no se habla');
+ if(R[4]<2)T.push('Te hacés cargo de todos');
+ const M=['Un vínculo con mamá para revisar','Un vínculo con papá para revisar','Miedos heredados con la plata','Parejas que se repiten','La exigencia de siempre dar más','Ganas de empezar a mirar tu historia'];
+ (R[5]||[]).forEach(k=>{if(!T.includes(M[k]))T.push(M[k])});
+ $('tags').innerHTML=T.slice(0,6).map(t=>'<span class="tag">'+t+'</span>').join('');
+ $('precio').textContent=OFERTA.precio;$('lista').textContent=OFERTA.lista;document.querySelectorAll('.p2').forEach(e=>e.textContent=OFERTA.precio);
+ ver('pr');$('fijo').classList.add('on');reloj()}
+function reloj(){const r=OFERTA.fin-Date.now();if(r<=0){$('precio').textContent=OFERTA.lista;$('lista').parentNode.style.display='none';document.querySelectorAll('.p2').forEach(e=>e.textContent=OFERTA.lista);$('fin').textContent='';return}
+ const z=n=>String(n).padStart(2,'0');$('fin').textContent='El precio de lanzamiento termina en '+Math.floor(r/864e5)+'d '+z(Math.floor(r/36e5)%24)+':'+z(Math.floor(r/6e4)%60)+':'+z(Math.floor(r/1e3)%60);setTimeout(reloj,1000)}
+function comprar(){ev('InitiateCheckout');
+ if(OFERTA.link){location.href=OFERTA.link}else{ev('Contact');open('https://wa.me/'+OFERTA.whatsapp+'?text='+encodeURIComponent(OFERTA.mensaje),'_blank')}
+ return false}
+</script>
+</body>
+</html>

@@ -52,7 +52,7 @@ summary{font-weight:600;cursor:pointer}
   <p>Un test de 1 minuto para reconocer los patrones que aprendiste en casa: con mamá, con papá, con la plata y en la pareja.</p>
   <p class="chico">6 preguntas · sin registrarte · es opcional: al final te decimos por qué capítulo empezar</p>
   <button class="btn" onclick="empezar()">Empezar el test</button>
-  <p style="text-align:center;margin:14px 0 0"><a href="index.html#oferta" style="color:var(--terra);font-weight:600">¿Ya la querés? Comprá la guía directo a $ 7.990 →</a></p>
+  <p style="text-align:center;margin:14px 0 0"><a href="index.html#oferta" style="color:var(--terra);font-weight:600">¿Ya lo querés? Comprá el kit directo a $ 7.990 →</a></p>
   <p class="aviso">Contenido de autoconocimiento. No es un diagnóstico ni reemplaza la atención psicológica.</p>
 </section>
 
@@ -78,30 +78,31 @@ summary{font-weight:600;cursor:pointer}
   <div class="fiesta">🎉</div>
   <h2 style="text-align:center">¡Listo! Desbloqueaste el precio de lanzamiento</h2>
   <div class="caja precio" style="text-align:center">
-    <div class="chico">Guía "Lo que heredaste" + 2 bonos</div>
+    <div class="chico">Kit "Lo que heredaste": guía + 3 cuadernos + 30 días con la Nona + 2 imprimibles</div>
     <div><s>$ <span id="lista"></span></s> &nbsp;<b>$ <span id="precio"></span></b></div>
     <div class="chico">Pago único, sin suscripción y sin dejar tu tarjeta guardada</div>
     <div class="chico" id="fin" style="margin:8px 0 12px;color:var(--terra);font-weight:600"></div>
-    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi guía</a>
+    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi kit</a>
   </div>
   <h2>Lo que apareció en tus respuestas</h2>
   <div id="tags"></div>
-  <p class="chico">Son patrones frecuentes en muchas familias, no etiquetas sobre vos. En la guía hay un capítulo y ejercicios para cada uno.</p>
+  <p class="chico">Son patrones frecuentes en muchas familias, no etiquetas sobre vos. En el kit hay un capítulo y ejercicios para cada uno.</p>
   <div class="caja">
     <h2 style="font-size:20px">Qué te llevás</h2>
-    <img class="img" src="img/que-incluye-cuadrada.png" alt="Todo lo que recibís" style="margin:6px auto 12px">
+    <img class="img" src="img/kit-mockup-crema.jpg" alt="Los 7 materiales del kit" style="margin:6px auto 12px">
     <ul class="check">
       <li><b>Guía de 34 páginas</b> con 10 capítulos: lo que se hereda, tu árbol (genograma), el apego, los roles en la familia, mamá, papá, la plata, los límites y las fiestas.</li>
       <li><b>14 ejercicios y 4 autoevaluaciones</b> para hacer con tu cuaderno.</li>
-      <li><b>Bono 1:</b> Cartas que no vas a mandar.</li>
-      <li><b>Bono 2:</b> Plan de 21 días para imprimir.</li>
+      <li><b>3 cuadernos de trabajo:</b> Mamá, Papá y El niño que fuiste.</li>
+      <li><b>30 días con la Nona:</b> una consigna de 10 minutos por día.</li>
+      <li><b>2 imprimibles:</b> Cartas que no vas a mandar y Plan de 21 días.</li>
       <li>Basada en autores reales (Bowlby, Bowen, McGoldrick, Gibson, Pennebaker), con las fuentes al final.</li>
     </ul>
-    <div class="garantia"><b>Garantía de 7 días.</b> Si la guía no es para vos, nos escribís y te devolvemos la plata. Sin vueltas.</div>
-    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi guía por $ <span class="p2"></span></a>
+    <div class="garantia"><b>Garantía de 7 días.</b> Si el kit no es para vos, nos escribís y te devolvemos la plata. Sin vueltas.</div>
+    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi kit por $ <span class="p2"></span></a>
   </div>
   <h2 style="font-size:20px">Preguntas frecuentes</h2>
-  <details><summary>¿Cómo la recibo?</summary>Apenas pagás te llega por mail el link para descargar la guía en PDF. La podés leer en el celular o imprimir.</details>
+  <details><summary>¿Cómo lo recibo?</summary>Apenas pagás te llega por mail el link para descargar el kit: un solo PDF con índice. Lo podés leer en el celular o imprimir.</details>
   <details><summary>¿Es una terapia?</summary>No. Es material de autoconocimiento con información y ejercicios. No reemplaza la atención psicológica. Al final de la guía hay una página sobre cuándo y dónde pedir ayuda profesional.</details>
   <details><summary>¿Quién es la Nona?</summary>Es un personaje narrador: una abuela que te acompaña con cariño. Los contenidos se basan en autores y estudios reales, que están citados en la guía.</details>
   <details><summary>¿Hay que pagar todos los meses?</summary>No. Es un pago único, sin suscripción.</details>
@@ -110,10 +111,10 @@ summary{font-weight:600;cursor:pointer}
 </section>
 
 </div>
-<div class="fijo" id="fijo"><a class="btn comprar" href="#" onclick="return comprar()">Quiero mi guía por $ <span class="p2"></span></a></div>
+<div class="fijo" id="fijo"><a class="btn comprar" href="#" onclick="return comprar()">Quiero mi kit por $ <span class="p2"></span></a></div>
 
 <script>
-const OFERTA={precio:'7.990',lista:'14.990',fin:new Date('2026-12-31T23:59:59-03:00'),link:'https://mundodigitallibros.impultienda.ar/o/mostrador-pago-unico',whatsapp:'',mensaje:'Hola! Hice el test de "Lo que heredaste" y quiero la guía.'};
+const OFERTA={precio:'7.990',lista:'14.990',fin:new Date('2026-12-31T23:59:59-03:00'),link:'https://mundodigitallibros.impultienda.ar/o/mostrador-pago-unico',whatsapp:'',mensaje:'Hola! Hice el test de "Lo que heredaste" y quiero el kit.'};
 const PREG=[
  {t:'¿Con quién te criaste?',o:[['👨‍👩‍👧','Con mamá y papá'],['👩','Sobre todo con mamá'],['👨','Sobre todo con papá'],['👵','Con mis abuelos'],['🏠','Con otras personas']]},
  {t:'Cuando eras chica o chico, ¿te sentías escuchado/a en tu casa?',o:[['😊','Casi siempre'],['😐','A veces'],['😶','Casi nunca']]},
@@ -150,7 +151,7 @@ function resultado(){
 function reloj(){const r=OFERTA.fin-Date.now();if(r<=0){$('precio').textContent=OFERTA.lista;$('lista').parentNode.style.display='none';document.querySelectorAll('.p2').forEach(e=>e.textContent=OFERTA.lista);$('fin').textContent='';return}
  const z=n=>String(n).padStart(2,'0');$('fin').textContent='El precio de lanzamiento termina en '+Math.floor(r/864e5)+'d '+z(Math.floor(r/36e5)%24)+':'+z(Math.floor(r/6e4)%60)+':'+z(Math.floor(r/1e3)%60);setTimeout(reloj,1000)}
 function comprar(){ev('InitiateCheckout');
- if(OFERTA.link){location.href=OFERTA.link}else{ev('Contact');open('https://wa.me/'+OFERTA.whatsapp+'?text='+encodeURIComponent(OFERTA.mensaje),'_blank')}
+ if(OFERTA.link){location.href=OFERTA.link+(OFERTA.link.includes('?')?location.search.replace('?','&'):location.search)}else{ev('Contact');open('https://wa.me/'+OFERTA.whatsapp+'?text='+encodeURIComponent(OFERTA.mensaje),'_blank')}
  return false}
 </script>
 </body>

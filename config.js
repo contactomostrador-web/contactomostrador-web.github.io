@@ -15,7 +15,7 @@ window.MOSTRADOR = {
   // Dónde está la app
   app: 'https://contactomostrador-web.github.io/mostrador/',
   // Oferta: el botón de compra del diagnóstico va al checkout de Impultienda
-  oferta: { precioNormal: 19990, precioDiag: 9990, link: 'https://mostrador.impultienda.ar/o/mostrador-pago-unico' }
+  oferta: { precioNormal: 19990, precioDiag: 9990, link: 'https://mundodigitallibros.impultienda.ar/o/mostrador-pago-unico' }
 };
 
 

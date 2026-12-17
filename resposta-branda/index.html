@@ -245,7 +245,7 @@ footer p{margin-bottom:10px}
 </head>
 <body>
 
-<div class="topbar"><span data-sin-promo>⚡ ACESSO IMEDIATO · 🛡️ GARANTIA 7 DIAS · PAGAMENTO ÚNICO</span><span data-promo hidden>🎁 SEU DESCONTO DE BOAS-VINDAS TERMINA EM <span data-reloj>15:00</span></span></div>
+<div class="topbar"><span data-sin-promo>⚡ ACESSO IMEDIATO · 🛡️ GARANTIA 7 DIAS · PAGAMENTO ÚNICO</span><span data-promo hidden>🎁 SEU DESCONTO DE BOAS-VINDAS TERMINA EM <span data-reloj>10:00</span></span></div>
 
 <!-- 1. HERO -->
 <header class="hero">
@@ -424,14 +424,14 @@ footer p{margin-bottom:10px}
         <li><span>Garantia de 7 dias</span><span>INCLUÍDA</span></li>
       </ul>
       <div class="precio">
-        <div class="promo-tag" data-promo hidden>⏱ Desconto de boas-vindas · termina em <span data-reloj>15:00</span></div>
+        <div class="promo-tag" data-promo hidden>⏱ Desconto de boas-vindas · termina em <span data-reloj>10:00</span></div>
         <div class="unico">Hoje, tudo junto, num pagamento único de:</div>
         <div class="antes" data-promo hidden>De <s data-normal>R$ 49,90</s> por</div>
         <div class="hoy" data-precio>R$ 49,90</div>
         <div class="unico" data-pago>Sem assinatura e sem mensalidade</div>
       </div>
       <a class="btn cta" data-pos="oferta" href="#oferta">Quero o livro agora</a>
-      <p class="promo-nota" data-promo hidden>O desconto vale por <span data-min>15</span> minutos a partir da sua primeira visita. Depois, o preço desta página volta a <span data-normal>R$ 49,90</span>.</p>
+      <p class="promo-nota" data-promo hidden>O desconto vale por <span data-min>10</span> minutos a partir da sua primeira visita. Depois, o preço desta página volta a <span data-normal>R$ 49,90</span>.</p>
       <p class="promo-nota" data-promo-fin hidden>O desconto de boas-vindas terminou. O preço desta página agora é <span data-normal>R$ 49,90</span>.</p>
       <p class="seguro">🔒 Compra 100% segura · Acesso imediato (PDF) por e-mail assim que o pagamento é aprovado · Pagamento único</p>
     </div>
@@ -483,7 +483,7 @@ footer p{margin-bottom:10px}
     <details><summary>Quais são as formas de pagamento?</summary><p data-formas>Ao tocar no botão, você vai para a página de pagamento, onde aparecem todas as formas disponíveis antes de confirmar.</p></details>
     <details><summary>É seguro pagar aqui?</summary><p>Sim. O pagamento é processado numa plataforma externa, com conexão criptografada. Nós nunca vemos nem guardamos os dados do seu cartão.</p></details>
     <details><summary>É pagamento único ou assinatura?</summary><p>Pagamento único de <span data-precio>R$ 49,90</span>. Sem mensalidade e sem renovação automática.</p></details>
-    <details data-promo-faq hidden><summary>O desconto de 15 minutos é de verdade?</summary><p>Sim. Ele começa na sua primeira visita a esta página e vale por <span data-min>15</span> minutos. Quando o tempo acaba, o preço volta a <span data-normal>R$ 49,90</span> e o desconto não aparece de novo neste aparelho.</p></details>
+    <details data-promo-faq hidden><summary>O desconto de 10 minutos é de verdade?</summary><p>Sim. Ele começa na sua primeira visita a esta página e vale por <span data-min>10</span> minutos. Quando o tempo acaba, o preço volta a <span data-normal>R$ 49,90</span> e o desconto não aparece de novo neste aparelho.</p></details>
     <details><summary>Posso compartilhar com a minha família?</summary><p>Com a família próxima, claro. O que não é permitido é revender ou distribuir publicamente.</p></details>
     <details><summary>E se eu não gostar? Como peço o reembolso?</summary><p>Responda o e-mail de confirmação da compra em até 7 dias e devolvemos 100%. Sem explicações e sem formulário, e você fica com o material.</p></details>
   </div>
@@ -510,7 +510,7 @@ footer p{margin-bottom:10px}
 </footer>
 
 <div class="fija" id="fija">
-  <div class="p"><small data-sin-promo>Livro + 7 bônus</small><small data-promo hidden>Desconto termina em <span data-reloj>15:00</span></small><b data-precio>R$ 49,90</b></div>
+  <div class="p"><small data-sin-promo>Livro + 7 bônus</small><small data-promo hidden>Desconto termina em <span data-reloj>10:00</span></small><b data-precio>R$ 49,90</b></div>
   <a class="btn cta" data-pos="barra" href="#oferta">Quero</a>
 </div>
 
@@ -525,7 +525,7 @@ const OFERTA = {
      Si hay link normal, el descuento necesita su propio link (embudo a precio fijo R$ 37,90);
      si falta, el descuento no se muestra, para no prometer un precio que el checkout no cobra.
      Al link del descuento se le agrega &ate=<hora de fin> para que el reloj del checkout siga la misma cuenta. */
-  promo: { precio: 'R$ 37,90', minutos: 15, link: 'https://arespostabranda.impultienda.ar/o/boas-vindas' },
+  promo: { precio: 'R$ 37,90', minutos: 10, link: 'https://arespostabranda.impultienda.ar/o/boas-vindas' },
   pix: false,           // true cuando esté confirmado que el checkout cobra con Pix
   pixel: '1866859754558293',            // ID del píxel de Meta para Brasil
   /* Testimonios: SOLO reales, con permiso por escrito de cada persona. Nunca inventados ni copiados.

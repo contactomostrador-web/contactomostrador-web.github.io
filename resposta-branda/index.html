@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Resposta Branda · Devocional de 40 dias + 7 bônus</title>
+<meta name="description" content="40 dias para guardar as palavras, colocar limites sem culpa e dar valor ao que você sabe fazer. Livro em PDF + 7 bônus, pagamento único.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<!--
+  Versión de prueba (proceso-lanzamiento.md): estructura espejo de la landing del referente,
+  con textos, imágenes y colores propios (los del libro).
+  Afuera a propósito: cuenta regresiva, estrellas, «6.214 lectores», reseñas, valores de los bonos
+  y «este precio no vuelve». Precio, link, Pix y píxel se cambian solo en OFERTA (abajo de todo).
+-->
+<style>
+:root{
+  --verde:#1F3A35; --verde-osc:#132624; --verde-med:#2C4F48;
+  --oro:#B08D57; --oro-claro:#E6C88F;
+  --cta:#E9B44C; --cta-osc:#D69A2D; --cta-txt:#1B1608;
+  --papel:#FBF7EF; --tinta:#1E1E1C; --gris:#5B5B57; --borde:#ECE4D3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--tinta);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+.serif{font-family:"EB Garamond",Georgia,serif}
+b,strong{font-weight:800}
+
+/* barra superior: datos verdaderos, sin contador */
+.topbar{background:var(--verde-osc);color:var(--oro-claro);font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-align:center;padding:9px 12px}
+.topbar.promo{background:var(--cta);color:var(--cta-txt)}
+[data-reloj]{font-weight:900;font-variant-numeric:tabular-nums}
+
+/* botón */
+.btn{display:block;width:100%;max-width:440px;margin:0 auto;text-align:center;text-decoration:none;
+  background:linear-gradient(180deg,var(--cta),var(--cta-osc));color:var(--cta-txt);font-weight:900;font-size:16px;
+  letter-spacing:.03em;text-transform:uppercase;padding:18px 22px;border-radius:50px;
+  box-shadow:0 10px 30px rgba(233,180,76,.45);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-nota{text-align:center;font-size:12.5px;color:var(--gris);margin-top:12px}
+.dark .btn-nota,.hero .btn-nota{color:rgba(255,255,255,.7)}
+
+/* etiquetas de sección */
+.pill{display:inline-block;background:var(--verde);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:50px}
+.dark .pill{background:var(--oro);color:var(--verde-osc)}
+h2{font-size:25px;line-height:1.2;font-weight:900;color:var(--verde-osc);margin:14px 0 10px;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--oro)}
+.dark h2{color:#fff}
+.dark h2 em{color:var(--oro-claro)}
+.sub{color:var(--gris);font-size:15.5px}
+.dark .sub{color:rgba(255,255,255,.78)}
+.cab{text-align:center;margin-bottom:26px}
+
+section{padding:54px 0}
+.lite{background:var(--papel)}
+.dark{background:var(--verde);color:#fff}
+
+/* HERO */
+.hero{background:radial-gradient(ellipse at 50% 0%,#2E5249 0%,var(--verde) 45%,var(--verde-osc) 100%);color:#fff;padding:30px 0 40px;text-align:center;overflow:hidden}
+.kicker{display:inline-block;border:1px solid rgba(230,200,143,.5);color:var(--oro-claro);font-size:11.5px;font-weight:800;letter-spacing:.12em;padding:7px 14px;border-radius:50px;text-transform:uppercase}
+.hero h1{font-size:28px;line-height:1.15;font-weight:900;margin:16px 0 18px;letter-spacing:-.015em}
+.hero h1 span{color:var(--oro-claro)}
+.chips{overflow:hidden;margin:0 -20px 22px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.chips-in{display:flex;gap:8px;width:max-content;animation:correr 38s linear infinite}
+.chip{white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600;padding:8px 13px;border-radius:50px}
+@keyframes correr{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.chips-in{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+.abanico{position:relative;height:300px;margin:6px auto 22px;max-width:400px}
+.abanico img{position:absolute;bottom:0;width:128px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.abanico .t{width:176px;left:50%;transform:translateX(-50%);z-index:5;bottom:6px;border-radius:5px}
+.abanico .l1{left:-2%;transform:rotate(-14deg);z-index:3;bottom:14px}
+.abanico .r1{right:-2%;transform:rotate(14deg);z-index:3;bottom:14px}
+.abanico .l2{left:12%;transform:rotate(-7deg);z-index:4;bottom:40px;width:122px}
+.abanico .r2{right:12%;transform:rotate(7deg);z-index:4;bottom:40px;width:122px}
+.hero p.lead{font-size:16px;color:rgba(255,255,255,.88);margin:0 auto 22px;max-width:520px}
+.hero p.lead b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.stats b{display:block;font-size:17px;white-space:nowrap;font-weight:900;color:#fff}
+.stats span{font-size:12px;color:rgba(255,255,255,.7)}
+
+/* dolores */
+.dolor{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:18px 18px 18px 56px;position:relative;margin-bottom:12px;box-shadow:0 4px 16px rgba(31,58,53,.06)}
+.dolor:before{content:"✕";position:absolute;left:16px;top:17px;width:26px;height:26px;border-radius:50%;background:#B5473A;color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
+.dolor h3{font-size:16.5px;font-weight:800;margin-bottom:5px;color:var(--verde-osc)}
+.dolor p{font-size:14.5px;color:var(--gris)}
+.cierre-dolor{text-align:center;font-weight:700;color:var(--verde);margin:22px 0}
+
+/* pasos del método */
+.paso{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px;margin-bottom:12px}
+.paso .n{width:32px;height:32px;border-radius:50%;background:var(--verde);color:var(--oro-claro);font-weight:900;display:inline-grid;place-items:center;margin-right:10px;vertical-align:middle}
+.paso h3{display:inline;font-size:17px;font-weight:800;vertical-align:middle;color:var(--verde-osc)}
+.paso .etapa{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--oro);text-transform:uppercase;margin:12px 0 4px}
+.paso p{font-size:14.5px;color:var(--gris)}
+.resultado{background:var(--verde);color:#fff;border-radius:18px;padding:22px;margin-top:16px}
+.resultado small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--oro-claro);margin-bottom:8px}
+.resultado p{font-size:17px;line-height:1.45}
+
+/* logros */
+.logro{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:16px;padding:18px;margin-bottom:12px;display:flex;gap:14px}
+.logro .n{font-size:22px;font-weight:900;color:var(--oro-claro);line-height:1.1}
+.logro p{font-size:15px;color:rgba(255,255,255,.85)}
+.logro p b{color:#fff}
+
+/* bloque emocional */
+.emo{background:var(--verde-osc);color:#fff;border-radius:22px;padding:28px 22px;margin-top:22px}
+.emo h3{font-size:21px;line-height:1.25;font-weight:900;margin-bottom:14px}
+.emo p{color:rgba(255,255,255,.82);font-size:15.5px;margin-bottom:12px}
+.emo .dialogo{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:20px;color:var(--oro-claro);border-left:3px solid var(--oro);padding-left:14px;margin:18px 0}
+.emo .remate{color:#fff;font-weight:700}
+
+/* qué recibís */
+.libro{background:#fff;border:1px solid var(--borde);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(31,58,53,.08)}
+.libro .foto{background:radial-gradient(ellipse at 50% 40%,#E9E0CC,#D9CDB2);padding:26px 0}
+.libro .foto img{width:58%;max-width:240px;margin:0 auto;border-radius:4px;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.libro .txt{padding:22px}
+.libro h3{font-family:"EB Garamond",Georgia,serif;font-size:27px;font-weight:600;color:var(--verde);margin:10px 0 12px}
+.check{list-style:none}
+.check li{position:relative;padding:9px 0 9px 28px;border-bottom:1px solid #F1ECE1;font-size:14.5px}
+.check li:last-child{border:0}
+.check li:before{content:"✓";position:absolute;left:2px;top:8px;color:var(--oro);font-weight:900}
+
+/* páginas reales */
+.carrusel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 16px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.carrusel figure{flex:0 0 72%;max-width:300px;scroll-snap-align:center}
+.carrusel img{border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);border:1px solid var(--borde)}
+.carrusel figcaption{font-size:12.5px;color:var(--gris);text-align:center;margin-top:8px}
+.desliza{text-align:center;font-size:12.5px;color:var(--gris)}
+
+/* bonos */
+.nao-acaba{text-align:center;margin-bottom:24px}
+.nao-acaba .flecha{font-size:26px;color:var(--oro-claro)}
+.nao-acaba p{font-size:18px;font-weight:800}
+.nao-acaba .grande{font-family:"EB Garamond",Georgia,serif;font-size:34px;font-weight:600;color:var(--oro-claro);line-height:1.1;margin-top:6px}
+.bono{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin-bottom:16px}
+.bono .portada{background:rgba(0,0,0,.18);padding:22px 0}
+.bono .portada img{width:46%;max-width:190px;margin:0 auto;border-radius:3px;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.bono .txt{padding:18px 20px 20px}
+.tag{display:inline-block;background:var(--cta);color:var(--cta-txt);font-size:11px;font-weight:900;letter-spacing:.08em;padding:5px 11px;border-radius:50px;text-transform:uppercase}
+.bono h3{font-size:19px;font-weight:900;margin:10px 0 6px;line-height:1.25}
+.bono p{font-size:14.5px;color:rgba(255,255,255,.8)}
+.bono .inc{font-size:12.5px;font-weight:800;color:var(--oro-claro);margin-top:10px;letter-spacing:.04em}
+
+/* frases del libro (en el lugar de las reseñas del referente) */
+.frases{display:grid;gap:12px}
+.frase{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px 20px 18px;box-shadow:0 4px 16px rgba(31,58,53,.06)}
+.frase q{display:block;font-family:"EB Garamond",Georgia,serif;font-size:23px;line-height:1.22;color:var(--verde);font-weight:600}
+.frase .uso{font-size:14px;color:var(--gris);margin-top:10px}
+.frase .dia{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--oro);text-transform:uppercase;margin-top:12px}
+.nota-frases{text-align:center;font-size:12.5px;color:var(--gris);margin-top:16px}
+
+/* testimonios reales: escondido hasta que OFERTA.depoimentos tenga alguno */
+.deps{display:grid;gap:12px}
+.dep{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px}
+.dep p{font-size:15px;line-height:1.55}
+.dep .quien{font-weight:800;color:var(--verde-osc);margin-top:12px;font-size:14px}
+.dep .cortesia{font-size:12px;color:var(--gris);margin-top:4px}
+
+/* oferta */
+.oferta{background:#fff;border:2px solid var(--oro);border-radius:24px;padding:24px 20px;box-shadow:0 14px 40px rgba(31,58,53,.12)}
+.oferta .titulo{text-align:center;font-weight:800;font-size:17px;margin-bottom:6px}
+.oferta .todo{display:block;width:100%;border-radius:14px;margin:10px 0 16px}
+.oferta .mini{display:block;width:150px;margin:10px auto 16px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.items{list-style:none;border-top:1px solid var(--borde)}
+.items li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--borde);font-size:14px}
+.items li span:last-child{font-weight:800;color:var(--verde);white-space:nowrap;font-size:12.5px}
+.precio{text-align:center;margin:20px 0 6px}
+.precio .antes{color:var(--gris);font-size:16px;margin-top:4px}
+.precio .antes s{text-decoration-thickness:2px}
+.promo-tag{display:inline-block;background:#FBEBD0;color:#6B430A;font-size:13px;font-weight:700;padding:7px 14px;border-radius:50px;margin-bottom:12px}
+.promo-nota{font-size:12.5px;color:var(--gris);text-align:center;margin-top:12px}
+.precio .hoy{font-size:46px;font-weight:900;color:var(--verde-osc);letter-spacing:-.02em;line-height:1.05}
+.precio .unico{font-size:13.5px;color:var(--gris);font-weight:600}
+.seguro{font-size:12.5px;color:var(--gris);text-align:center;margin-top:14px}
+
+/* cómo recibís */
+.recibe{display:grid;gap:12px}
+.recibe div{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.recibe .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--verde);color:var(--oro-claro);font-weight:900;display:grid;place-items:center}
+.recibe h3{font-size:16px;font-weight:800;color:var(--verde-osc)}
+.recibe p{font-size:14.5px;color:var(--gris)}
+
+/* garantía */
+.garantia{text-align:center;border:2px dashed var(--oro);border-radius:24px;padding:28px 20px;background:#fff}
+.sello{width:118px;height:118px;border-radius:50%;margin:0 auto 14px;background:var(--verde);color:#fff;display:grid;place-items:center;border:4px solid var(--oro);box-shadow:0 8px 22px rgba(31,58,53,.25)}
+.sello b{display:block;font-size:40px;line-height:1;color:var(--oro-claro)}
+.sello span{font-size:11px;font-weight:800;letter-spacing:.12em}
+.garantia h3{font-size:20px;font-weight:900;color:var(--verde-osc);margin-bottom:8px}
+.garantia p{font-size:15px;color:var(--gris);margin-bottom:8px}
+.sellos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.sellos span{font-size:12.5px;font-weight:700;background:var(--papel);border-radius:10px;padding:9px 6px;color:var(--verde)}
+
+/* FAQ */
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;margin-bottom:10px}
+summary{list-style:none;cursor:pointer;padding:16px 44px 16px 16px;font-weight:700;font-size:15px;position:relative;color:var(--verde-osc)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:16px;top:12px;font-size:22px;font-weight:400;color:var(--oro)}
+details[open] summary:after{content:"–"}
+details p{padding:0 16px 16px;font-size:14.5px;color:var(--gris)}
+
+/* cierre */
+.final{background:radial-gradient(ellipse at 50% 0%,#2E5249,var(--verde-osc));color:#fff;text-align:center;padding:56px 0 46px}
+.final blockquote{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:27px;line-height:1.25;color:var(--oro-claro);margin-bottom:6px}
+.final cite{font-style:normal;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.65);text-transform:uppercase}
+.final h2{color:#fff;margin:22px 0 10px}
+.final p{color:rgba(255,255,255,.82);margin-bottom:24px}
+footer{background:var(--verde-osc);color:rgba(255,255,255,.6);font-size:11.5px;padding:26px 0 110px;text-align:center}
+footer p{margin-bottom:10px}
+
+/* barra fija (celular) */
+.fija{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--verde-osc);border-top:1px solid rgba(230,200,143,.25);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  transform:translateY(110%);transition:transform .25s}
+.fija.ver{transform:none}
+.fija .p small{display:block;font-size:11px;color:rgba(255,255,255,.65)}
+.fija .p b{font-size:19px;color:#fff;font-weight:900}
+.fija .btn{width:auto;margin:0;padding:13px 22px;font-size:14px;box-shadow:0 6px 18px rgba(233,180,76,.4)}
+
+@media (min-width:760px){
+  .hero h1{font-size:40px}
+  h2{font-size:32px}
+  .abanico{height:390px;max-width:520px}
+  .abanico .t{width:240px}
+  .abanico img{width:180px}
+  .abanico .l2,.abanico .r2{width:165px}
+  .recibe{grid-template-columns:repeat(3,1fr)}
+  .recibe div{flex-direction:column}
+  .recibe .n{width:34px}
+  .desliza{display:none}
+  .wrap.ancho{max-width:940px}
+  .bonos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .bonos .bono{margin:0}
+  .bonos .bono:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
+  .frases,.deps{grid-template-columns:1fr 1fr}
+  .carrusel{justify-content:center;overflow:visible}
+  .carrusel figure{flex:0 0 23%}
+  .fija{display:none}
+  footer{padding-bottom:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span data-sin-promo>⚡ ACESSO IMEDIATO · 🛡️ GARANTIA 7 DIAS · PAGAMENTO ÚNICO</span><span data-promo hidden>🎁 SEU DESCONTO DE BOAS-VINDAS TERMINA EM <span data-reloj>15:00</span></span></div>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Livro completo + 7 bônus</span>
+    <h1>Aprenda a acalmar a mente, colocar limites sem culpa e <span>dar valor ao que você sabe fazer</span></h1>
+    <div class="chips" aria-hidden="true"><div class="chips-in">
+      <span class="chip">🕊️ Pare de responder com raiva</span><span class="chip">🚧 Limites sem culpa</span><span class="chip">🙏 40 dias · 40 capítulos · 40 orações</span><span class="chip">👀 Enxergue o que ninguém vê</span><span class="chip">🏷️ Dê preço ao seu trabalho</span><span class="chip">📖 15 minutos por dia</span><span class="chip">⚡ Acesso imediato e para sempre</span>
+      <span class="chip">🕊️ Pare de responder com raiva</span><span class="chip">🚧 Limites sem culpa</span><span class="chip">🙏 40 dias · 40 capítulos · 40 orações</span><span class="chip">👀 Enxergue o que ninguém vê</span><span class="chip">🏷️ Dê preço ao seu trabalho</span><span class="chip">📖 15 minutos por dia</span><span class="chip">⚡ Acesso imediato e para sempre</span>
+    </div></div>
+    <div class="abanico" role="img" aria-label="O livro A Resposta Branda e os 7 bônus">
+      <img class="l1" src="img/b1.jpg" alt=""><img class="r1" src="img/b6.jpg" alt="">
+      <img class="l2" src="img/b5.jpg" alt=""><img class="r2" src="img/b7.jpg" alt="">
+      <img class="t" src="img/tapa.jpg" alt="Capa do livro A Resposta Branda">
+    </div>
+    <p class="lead"><b>A Resposta Branda</b> devolve a calma para você decidir com a cabeça fria, e os 7 bônus ajudam você a <b>enxergar o valor do que já sabe fazer</b>. Tudo junto, num pagamento só.</p>
+    <a class="btn cta" data-pos="hero" href="#oferta">Quero o livro + 7 bônus</a>
+    <p class="btn-nota">Acesso imediato (PDF) · Garantia de 7 dias · Pagamento único</p>
+    <div class="stats">
+      <div><b>130 páginas</b><span>O livro completo</span></div>
+      <div><b>40 dias</b><span>Um capítulo por dia</span></div>
+      <div><b>Para sempre</b><span>Pagamento único</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. PARA QUEM É -->
+<section class="lite">
+  <div class="wrap">
+    <div class="cab"><span class="pill">É para você se</span><h2>Você se reconhece em <em>alguma destas?</em></h2></div>
+    <div class="dolor"><h3>Você segura o dia inteiro e explode na hora errada</h3><p>Aguenta a irritação calada e, quando finalmente fala, sai no pior tom. Depois vem a culpa e um pedido de desculpas que você nem devia.</p></div>
+    <div class="dolor"><h3>Você faz tudo em casa e ninguém percebe</h3><p>A roupa, a comida, a lição das crianças, o remédio da mãe. Quando você pede um obrigado, dizem que está reclamando.</p></div>
+    <div class="dolor"><h3>Você resolve a vida de todo mundo de graça</h3><p>O bolo da festa, a costura da prima, a planilha do vizinho. Todo mundo pede, ninguém pergunta quanto custa, e você nunca teve coragem de dizer.</p></div>
+    <div class="dolor"><h3>Você começa com força e para na segunda semana</h3><p>Plano de leitura da Bíblia, caderno novo, promessa de janeiro. Aqui cada dia é curto de propósito, para você chegar ao fim.</p></div>
+    <p class="cierre-dolor">Se alguma dessas é a sua vida, este devocional foi escrito pensando em você.</p>
+    <a class="btn cta" data-pos="dolores" href="#oferta">Sim, sou eu</a>
+  </div>
+</section>
+
+<!-- 3. POR QUÉ FUNCIONA -->
+<section>
+  <div class="wrap">
+    <div class="cab"><span class="pill">Por que funciona</span><h2>Por que a <em>calma vem primeiro</em></h2>
+      <p class="sub">Porque a ordem importa. Ninguém decide bem com o sangue fervendo, e ninguém cobra o justo enquanto ainda pede desculpas por existir.</p></div>
+    <div class="paso"><span class="n">1</span><h3>Primeiro, você guarda a boca</h3><span class="etapa">Etapas 1 e 2 · dias 1 a 16</span><p>Um capítulo curto por dia para responder sem raiva e descobrir a força do silêncio.</p></div>
+    <div class="paso"><span class="n">2</span><h3>Depois, coloca limites e muda o olhar</h3><span class="etapa">Etapas 3 e 4 · dias 17 a 32</span><p>Dizer não sem culpa e enxergar, nas histórias de Rute, Lídia e da viúva do azeite, o valor do que já está nas suas mãos.</p></div>
+    <div class="paso"><span class="n">3</span><h3>Só então, dá valor ao que faz</h3><span class="etapa">Etapa 5 · dias 33 a 40</span><p>Dar preço ao seu trabalho, pedir o que é justo e não baixar o valor antes de ouvir a resposta.</p></div>
+    <div class="resultado"><small>O RESULTADO</small><p>Primeiro a calma. Depois o limite. Por último, o valor. <b>É nessa ordem que a mudança fica.</b></p></div>
+  </div>
+</section>
+
+<!-- 4. QUÉ VAS A LOGRAR -->
+<section class="dark">
+  <div class="wrap">
+    <div class="cab"><span class="pill">O que muda</span><h2>Como você vai perceber, <em>dia após dia</em></h2></div>
+    <div class="logro"><span class="n">01</span><p><b>Você vai esperar o segundo antes de responder.</b> E esse segundo muda o resto da conversa.</p></div>
+    <div class="logro"><span class="n">02</span><p><b>Você vai colocar um limite sem virar a vilã da história.</b> As frases já estão escritas, prontas para usar.</p></div>
+    <div class="logro"><span class="n">03</span><p><b>Você vai olhar para o que sabe fazer e enxergar valor</b> onde antes via só obrigação.</p></div>
+    <div class="logro"><span class="n">04</span><p><b>Você vai conseguir dizer um preço em voz alta</b> e esperar a resposta em silêncio, sem baixar antes.</p></div>
+    <div class="logro"><span class="n">05</span><p><b>Você vai chegar ao dia 40.</b> Capítulos curtos, uma oração por dia e um espaço para escrever ajudam você a não parar no meio.</p></div>
+    <div style="margin-top:24px"><a class="btn cta" data-pos="logros" href="#oferta">Quero começar hoje</a></div>
+  </div>
+</section>
+
+<!-- 5. BLOQUE EMOCIONAL -->
+<section class="lite">
+  <div class="wrap">
+    <div class="cab"><h2>A mulher que parece sempre calma <em>não nasceu assim</em></h2><p class="sub">Ela aprendeu a esperar antes de responder e a enxergar o que ninguém vê.</p></div>
+    <figure style="margin:0 0 22px"><img src="img/antes-depois.jpg" alt="Antes: ela serve todo mundo e come por último. Depois: senta à mesa e é servida também." style="width:100%;border-radius:14px;display:block"><figcaption style="font-size:12px;opacity:.6;margin-top:6px;text-align:center">Cena ilustrativa com personagens.</figcaption></figure>
+    <div class="emo">
+      <h3>Você cuida de todo mundo, e ninguém pergunta como você está</h3>
+      <p>Você serve o prato de todos e senta por último. Arruma a bagunça dos outros e ouve que exagera. Faz hora extra que ninguém paga.</p>
+      <p>E quando finalmente fala, a voz sai alta, e a briga fica sendo culpa sua.</p>
+      <p class="dialogo">— Você está diferente.<br>— Eu só parei de responder no calor.</p>
+      <p class="remate">A resposta branda não é ficar calada para sempre. É escolher a hora e as palavras.</p>
+    </div>
+    <div style="margin-top:24px"><a class="btn cta" data-pos="emocional" href="#oferta">Quero a resposta branda</a></div>
+  </div>
+</section>
+
+<!-- 6. QUÉ RECIBÍS -->
+<section>
+  <div class="wrap">
+    <div class="cab"><span class="pill">O que você recebe</span><h2>Tudo o que vem <em>no livro</em></h2></div>
+    <div class="libro">
+      <div class="foto"><img src="img/tapa.jpg" alt="Capa do livro A Resposta Branda" loading="lazy"></div>
+      <div class="txt">
+        <span class="pill">Seu livro</span>
+        <h3>A Resposta Branda</h3>
+        <ul class="check">
+          <li>40 dias em 5 etapas, um capítulo curto por dia</li>
+          <li>Em cada dia: versículo, história, reflexão, oração, a frase do dia e espaço para escrever</li>
+          <li>Como esperar o segundo antes de responder, para não dizer o que vai se arrepender depois</li>
+          <li>Como colocar um limite sem briga e sem culpa</li>
+          <li>O poder do silêncio: quando não responder é a melhor resposta</li>
+          <li>Rute, Lídia, a viúva do azeite e outras mulheres da Bíblia que começaram com pouco</li>
+          <li>Como dar preço ao que você faz e pedir o que é justo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PÁGINAS REALES -->
+<section class="lite">
+  <div class="wrap">
+    <div class="cab"><span class="pill">Conteúdo real</span><h2>Veja <em>por dentro</em></h2><p class="sub">Páginas reais do livro. Sem enrolação: cada dia cabe em 15 minutos de leitura.</p></div>
+    <div class="carrusel">
+      <figure><img src="img/pag-1.jpg" alt="Página do índice" loading="lazy"><figcaption>O índice dos 40 dias</figcaption></figure>
+      <figure><img src="img/pag-2.jpg" alt="Primeira página do Dia 1" loading="lazy"><figcaption>Dia 1: versículo e história</figcaption></figure>
+      <figure><img src="img/pag-3.jpg" alt="Reflexão, oração e frase do dia" loading="lazy"><figcaption>Reflexão, oração e a frase do dia</figcaption></figure>
+      <figure><img src="img/pag-4.jpg" alt="Página para escrever" loading="lazy"><figcaption>O seu espaço para escrever</figcaption></figure>
+    </div>
+    <p class="desliza">Deslize para ver mais →</p>
+  </div>
+</section>
+
+<!-- 8. BONOS -->
+<section class="dark">
+  <div class="wrap ancho">
+    <div class="nao-acaba"><div class="flecha">⬇</div><p>Mas não acaba aí...</p><p class="sub">Levando o livro hoje, você recebe também:</p><div class="grande">7 bônus exclusivos</div></div>
+    <div class="bonos">
+
+    <div class="bono"><div class="portada"><img src="img/b1.jpg" alt="Capa do bônus 1" loading="lazy"></div><div class="txt"><span class="tag">#1 · Bônus</span><h3>21 frases que desarmam uma briga</h3><p>O que dizer quando faltam com o respeito, sem responder com raiva. Frases curtas, com o porquê de cada uma e o que evitar.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
+    <div class="bono"><div class="portada"><img src="img/b2.jpg" alt="Capa do bônus 2" loading="lazy"></div><div class="txt"><span class="tag">#2 · Bônus</span><h3>Diário dos 40 dias</h3><p>Uma página por dia para escrever o que o silêncio te mostrou. É o que transforma a leitura em mudança de verdade.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
+    <div class="bono"><div class="portada"><img src="img/b3.jpg" alt="Capa do bônus 3" loading="lazy"></div><div class="txt"><span class="tag">#3 · Bônus</span><h3>Cobre o que é justo</h3><p>Como dar preço ao seu trabalho, pedir um aumento e não baixar o valor antes da resposta. Sem promessa de dinheiro: só o jeito certo de pedir.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
+    <div class="bono"><div class="portada"><img src="img/b4.jpg" alt="Capa do bônus 4" loading="lazy"></div><div class="txt"><span class="tag">#4 · Bônus</span><h3>30 cenas em que o silêncio vence</h3><p>Os momentos cara a cara mais difíceis: o almoço de família, o chefe, a sogra, o grupo de WhatsApp. E o que o silêncio faz em cada um.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
+    <div class="bono"><div class="portada"><img src="img/b5.jpg" alt="Capa do bônus 5" loading="lazy"></div><div class="txt"><span class="tag">#5 · Bônus</span><h3>40 orações para os dias de limite</h3><p>Uma para cada dia difícil, para ler em dois minutos, quando a força não aparece sozinha.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
+    <div class="bono"><div class="portada"><img src="img/b6.jpg" alt="Capa do bônus 6" loading="lazy"></div><div class="txt"><span class="tag">#6 · Bônus</span><h3>A linha sem culpa</h3><p>As frases exatas para colocar limites na família, no casamento e no trabalho, e o que dizer se insistirem.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
+    <div class="bono"><div class="portada"><img src="img/b7.jpg" alt="Capa do bônus 7" loading="lazy"></div><div class="txt"><span class="tag">#7 · Bônus</span><h3>Calma em 10 minutos</h3><p>O que fazer quando o sangue ferve, antes de entrar em casa. Sete passos e um cartão para levar na bolsa.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8b. TESTIMONIOS REALES (escondido: aparece solo si OFERTA.depoimentos tiene alguno) -->
+<section class="lite" id="depoimentos" hidden>
+  <div class="wrap ancho">
+    <div class="cab"><span class="pill">Quem já leu</span><h2>O que dizem <em>as leitoras</em></h2></div>
+    <div class="deps" data-deps></div>
+  </div>
+</section>
+
+<!-- 8c. FRASES DEL LIBRO (en el lugar de las reseñas del referente) -->
+<section>
+  <div class="wrap ancho">
+    <div class="cab"><span class="pill">Para usar na vida real</span><h2>O que você vai <em>levar do livro</em></h2>
+      <p class="sub">Cada dia termina com uma frase curta, para dizer na hora difícil. Estas são algumas delas.</p></div>
+    <div class="frases">
+      <div class="frase"><q>Deixa eu pensar e depois te respondo.</q><p class="uso">Para quando a vontade é responder na hora.</p><p class="dia">Dia 1 · O segundo antes da resposta</p></div>
+      <div class="frase"><q>Estou com raiva agora. Vamos conversar amanhã.</q><p class="uso">Para a briga que está começando.</p><p class="dia">Dia 4 · Irar-se sem pecar</p></div>
+      <div class="frase"><q>Eu te ajudo, mas não vou carregar por você.</q><p class="uso">Para quem sempre pede um pouco mais.</p><p class="dia">Dia 22 · Cada um com a sua carga</p></div>
+      <div class="frase"><q>Hoje eu descanso sem pedir desculpa.</q><p class="uso">Para o dia em que você não aguenta mais.</p><p class="dia">Dia 23 · Descansar não é pecado</p></div>
+      <div class="frase"><q>Eu tenho mais do que eu penso.</q><p class="uso">Para quando parece que você não tem nada.</p><p class="dia">Dia 28 · O que você tem em casa?</p></div>
+      <div class="frase"><q>Meu trabalho tem valor.</q><p class="uso">Para quando perguntam quanto custa.</p><p class="dia">Dia 33 · Digno é o trabalhador do seu salário</p></div>
+    </div>
+    <p class="nota-frases">Frases tiradas do próprio livro. São 40 ao todo, uma por dia.</p>
+  </div>
+</section>
+
+<!-- 9. OFERTA -->
+<section class="lite" id="oferta">
+  <div class="wrap">
+    <div class="cab"><h2>Leve hoje o <em>pacote completo</em></h2></div>
+    <div class="oferta">
+      <p class="titulo">A Resposta Branda + 7 bônus</p>
+      <img class="todo" src="img/todo-incluido.jpg" alt="O livro A Resposta Branda e os 7 bônus" loading="lazy">
+      <ul class="items">
+        <li><span>A Resposta Branda (livro, 130 páginas)</span><span>✓</span></li>
+        <li><span>Bônus 1 · 21 frases que desarmam uma briga</span><span>INCLUÍDO</span></li>
+        <li><span>Bônus 2 · Diário dos 40 dias</span><span>INCLUÍDO</span></li>
+        <li><span>Bônus 3 · Cobre o que é justo</span><span>INCLUÍDO</span></li>
+        <li><span>Bônus 4 · 30 cenas em que o silêncio vence</span><span>INCLUÍDO</span></li>
+        <li><span>Bônus 5 · 40 orações para os dias de limite</span><span>INCLUÍDO</span></li>
+        <li><span>Bônus 6 · A linha sem culpa</span><span>INCLUÍDO</span></li>
+        <li><span>Bônus 7 · Calma em 10 minutos</span><span>INCLUÍDO</span></li>
+        <li><span>Garantia de 7 dias</span><span>INCLUÍDA</span></li>
+      </ul>
+      <div class="precio">
+        <div class="promo-tag" data-promo hidden>⏱ Desconto de boas-vindas · termina em <span data-reloj>15:00</span></div>
+        <div class="unico">Hoje, tudo junto, num pagamento único de:</div>
+        <div class="antes" data-promo hidden>De <s data-normal>R$ 49,90</s> por</div>
+        <div class="hoy" data-precio>R$ 49,90</div>
+        <div class="unico" data-pago>Sem assinatura e sem mensalidade</div>
+      </div>
+      <a class="btn cta" data-pos="oferta" href="#oferta">Quero o livro agora</a>
+      <p class="promo-nota" data-promo hidden>O desconto vale por <span data-min>15</span> minutos a partir da sua primeira visita. Depois, o preço desta página volta a <span data-normal>R$ 49,90</span>.</p>
+      <p class="promo-nota" data-promo-fin hidden>O desconto de boas-vindas terminou. O preço desta página agora é <span data-normal>R$ 49,90</span>.</p>
+      <p class="seguro">🔒 Compra 100% segura · Acesso imediato (PDF) por e-mail assim que o pagamento é aprovado · Pagamento único</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CÓMO LO RECIBÍS -->
+<section>
+  <div class="wrap">
+    <div class="cab"><span class="pill">Simples e rápido</span><h2>Como você recebe, <em>em 3 passos</em></h2></div>
+    <div class="recibe">
+      <div><span class="n">1</span><span><h3>Você compra</h3><p>Toque no botão, preencha seus dados e pague com segurança.</p></span></div>
+      <div><span class="n">2</span><span><h3>Recebe por e-mail</h3><p>Em poucos minutos chegam o livro e os 7 bônus. Sem frete e sem espera.</p></span></div>
+      <div><span class="n">3</span><span><h3>Começa hoje</h3><p>Abra o Dia 1, leia o capítulo e faça a oração. Quinze minutos bastam.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. GARANTÍA -->
+<section class="lite">
+  <div class="wrap">
+    <div class="garantia">
+      <div class="sello"><div><b>7</b><span>DIAS</span></div></div>
+      <h3>Garantia de 7 dias, risco zero</h3>
+      <p>Leia, faça os primeiros dias e aplique o que puder. Se em até 7 dias você sentir que não é para você, é só responder o e-mail da compra.</p>
+      <p><b>Devolvemos 100% do valor</b>, e você fica com o material.</p>
+      <div class="sellos"><span>🔒 Compra segura</span><span>🛡️ Garantia de 7 dias</span><span>↩️ Reembolso sem burocracia</span><span>♾️ Acesso para sempre</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. PREGUNTAS FRECUENTES -->
+<section>
+  <div class="wrap">
+    <div class="cab"><h2>Perguntas <em>frequentes</em></h2></div>
+    <details><summary>O que exatamente vem no pacote?</summary><p>O livro A Resposta Branda em PDF, com 130 páginas, e os 7 bônus, também em PDF. Dá para ler no celular, no computador ou no tablet, e também para imprimir. O acesso é para sempre.</p></details>
+    <details><summary>É um produto físico ou digital?</summary><p>É 100% digital. Por isso não tem frete nem espera. Se você prefere papel, os arquivos estão prontos para imprimir.</p></details>
+    <details><summary>Como e quando eu recebo?</summary><p>Assim que o pagamento é aprovado, chega um e-mail com tudo. Normalmente leva poucos minutos, sem ninguém para combinar nada.</p></details>
+    <details><summary>Não recebi o e-mail. E agora?</summary><p>Procure nas pastas de spam, promoções e lixo eletrônico: quase sempre está lá. Se não estiver, responda o e-mail de confirmação do pagamento com o nome que você usou na compra, e reenviamos o quanto antes.</p></details>
+    <details><summary>Preciso ser evangélica ou católica?</summary><p>O livro é um devocional cristão: cada dia traz um versículo da Bíblia e uma oração. Serve para quem é evangélica, católica ou simplesmente quer se aproximar de Deus. Não segue a linha de nenhuma igreja.</p></details>
+    <details><summary>Quanto tempo eu preciso por dia?</summary><p>Uns 15 minutos. Cada dia tem um capítulo curto, pensado para caber numa rotina corrida.</p></details>
+    <details><summary>Preciso fazer os 40 dias seguidos?</summary><p>É o ideal, porque um dia apoia o outro. Mas se você perder um dia, sem culpa: continue de onde parou. O que estraga a jornada é desistir, não atrasar.</p></details>
+    <details><summary>Funciona se eu não tenho (nem quero ter) um negócio?</summary><p>Sim. A maior parte do livro é sobre manter a calma, colocar limites e responder bem, em casa, no trabalho ou na igreja. A última etapa ajuda você a dar valor ao que faz, inclusive para pedir o que é justo no emprego.</p></details>
+    <details><summary>É só para mulheres?</summary><p>Foi escrito pensando nas mulheres, e as histórias são de mulheres. Mas a calma, os limites e a oração servem para qualquer pessoa.</p></details>
+    <details><summary>Vocês vão me ensinar a ganhar dinheiro rápido?</summary><p>Não, e preferimos dizer isso com clareza. Aqui não tem fórmula de renda nem promessa de ganho. Tem um jeito de enxergar o valor do que você faz e de pedir o que é justo. O resultado depende de você e do seu contexto.</p></details>
+    <details><summary>Substitui psicólogo ou terapia?</summary><p>Não. É um material de desenvolvimento pessoal e espiritual, não um tratamento. Se você está passando por sofrimento constante, violência ou uma crise, procure ajuda profissional. O livro pode acompanhar esse processo, não substituí-lo.</p></details>
+    <details><summary>Por onde eu começo?</summary><p>Pelo Dia 1. Acalmar a cabeça é o que deixa você aproveitar todo o resto. Os bônus ficam à mão para os momentos em que você precisar.</p></details>
+    <details><summary>Os 7 bônus chegam junto com o livro?</summary><p>Sim, tudo no mesmo e-mail e sem custo extra. Você não precisa pedir nem preencher nada à parte.</p></details>
+    <details><summary>Quais são as formas de pagamento?</summary><p data-formas>Ao tocar no botão, você vai para a página de pagamento, onde aparecem todas as formas disponíveis antes de confirmar.</p></details>
+    <details><summary>É seguro pagar aqui?</summary><p>Sim. O pagamento é processado numa plataforma externa, com conexão criptografada. Nós nunca vemos nem guardamos os dados do seu cartão.</p></details>
+    <details><summary>É pagamento único ou assinatura?</summary><p>Pagamento único de <span data-precio>R$ 49,90</span>. Sem mensalidade e sem renovação automática.</p></details>
+    <details data-promo-faq hidden><summary>O desconto de 15 minutos é de verdade?</summary><p>Sim. Ele começa na sua primeira visita a esta página e vale por <span data-min>15</span> minutos. Quando o tempo acaba, o preço volta a <span data-normal>R$ 49,90</span> e o desconto não aparece de novo neste aparelho.</p></details>
+    <details><summary>Posso compartilhar com a minha família?</summary><p>Com a família próxima, claro. O que não é permitido é revender ou distribuir publicamente.</p></details>
+    <details><summary>E se eu não gostar? Como peço o reembolso?</summary><p>Responda o e-mail de confirmação da compra em até 7 dias e devolvemos 100%. Sem explicações e sem formulário, e você fica com o material.</p></details>
+  </div>
+</section>
+
+<!-- 13. CIERRE -->
+<section class="final">
+  <div class="wrap">
+    <blockquote>“A resposta branda desvia o furor.”</blockquote>
+    <cite>Provérbios 15:1</cite>
+    <h2>Comece pelo Dia 1, hoje</h2>
+    <p>O livro completo, os 7 bônus e a garantia de 7 dias, num pagamento único.</p>
+    <a class="btn cta" data-pos="final" href="#oferta">Quero o livro completo</a>
+    <p class="btn-nota" style="color:rgba(255,255,255,.7)">Compra 100% segura · Acesso imediato · Garantia de 7 dias</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 A Resposta Branda. Todos os direitos reservados.</p>
+    <p>Aviso importante: este material tem fins informativos, educativos e de desenvolvimento pessoal e espiritual. Não é aconselhamento financeiro, jurídico ou psicológico e não substitui o acompanhamento de um profissional de saúde mental. As histórias do livro são ilustrativas, com nomes fictícios. Os resultados dependem de cada pessoa e do seu contexto: este produto não garante renda nem resultados financeiros de nenhum tipo.</p>
+    <p>Se você está passando por violência, ligue 180 (Central de Atendimento à Mulher). Se precisa conversar, o CVV atende pelo 188, a qualquer hora.</p>
+  </div>
+</footer>
+
+<div class="fija" id="fija">
+  <div class="p"><small data-sin-promo>Livro + 7 bônus</small><small data-promo hidden>Desconto termina em <span data-reloj>15:00</span></small><b data-precio>R$ 49,90</b></div>
+  <a class="btn cta" data-pos="barra" href="#oferta">Quero</a>
+</div>
+
+<script>
+/* ===== Lo único que se cambia ===== */
+const OFERTA = {
+  precio: 'R$ 49,90',   // precio normal
+  link: 'https://arespostabranda.impultienda.ar/o/normal',             // checkout (embudo) al precio normal
+  /* Descuento de bienvenida que vence DE VERDAD: arranca en la primera visita de cada persona,
+     queda guardado en su navegador (recargar no lo reinicia) y al llegar a cero la página pasa
+     al precio normal y al link normal, y no vuelve. minutos: 0 lo apaga.
+     Si hay link normal, el descuento necesita su propio link (embudo a precio fijo R$ 37,90);
+     si falta, el descuento no se muestra, para no prometer un precio que el checkout no cobra.
+     Al link del descuento se le agrega &ate=<hora de fin> para que el reloj del checkout siga la misma cuenta. */
+  promo: { precio: 'R$ 37,90', minutos: 15, link: 'https://arespostabranda.impultienda.ar/o/boas-vindas' },
+  pix: false,           // true cuando esté confirmado que el checkout cobra con Pix
+  pixel: '1866859754558293',            // ID del píxel de Meta para Brasil
+  /* Testimonios: SOLO reales, con permiso por escrito de cada persona. Nunca inventados ni copiados.
+     Si la persona recibió el libro gratis para opinar, cortesia: true (hay que aclararlo).
+     Ej.: { texto: '...', nome: 'Ana P.', cidade: 'Recife', cortesia: true } */
+  depoimentos: []
+};
+/* ================================== */
+if (OFERTA.pix) {
+  document.querySelector('[data-pago]').textContent = 'Pix ou cartão · sem assinatura';
+  document.querySelector('[data-formas]').textContent = 'Pix e cartão. Ao tocar no botão, você vai para a página de pagamento, onde aparecem todas as formas disponíveis antes de confirmar.';
+}
+/* testimonios reales */
+if (OFERTA.depoimentos.length) {
+  const box = document.querySelector('[data-deps]');
+  OFERTA.depoimentos.forEach(d => {
+    const c = document.createElement('div'); c.className = 'dep';
+    const t = document.createElement('p'); t.textContent = '“' + d.texto + '”';
+    const q = document.createElement('p'); q.className = 'quien'; q.textContent = d.nome + (d.cidade ? ', ' + d.cidade : '');
+    c.append(t, q);
+    if (d.cortesia) { const k = document.createElement('p'); k.className = 'cortesia'; k.textContent = 'Recebeu o livro de cortesia para ler e dar a sua opinião sincera.'; c.append(k); }
+    box.append(c);
+  });
+  document.getElementById('depoimentos').hidden = false;
+}
+/* descuento de bienvenida de 15 minutos (vence de verdad) */
+const $$ = q => document.querySelectorAll(q);
+const ver = (q, si) => $$(q).forEach(e => e.hidden = !si);
+const P = OFERTA.promo;
+let fin = 0;
+if (P && P.minutos > 0 && (P.link || !OFERTA.link)) {
+  try {
+    const k = 'arb_desconto_inicio';
+    let t = parseInt(localStorage.getItem(k), 10);
+    if (!t) { t = Date.now(); localStorage.setItem(k, String(t)); }
+    if (parseInt(localStorage.getItem(k), 10) === t) fin = t + P.minutos * 60000;  // sin memoria no hay descuento
+  } catch (e) { fin = 0; }
+}
+$$('[data-normal]').forEach(e => e.textContent = OFERTA.precio);
+$$('[data-min]').forEach(e => e.textContent = P ? P.minutos : '');
+ver('[data-promo-faq]', fin > 0);
+/* los botones llevan las UTM del anuncio al checkout */
+const qs = location.search.replace(/^\?/, '');
+const armar = (l, extra) => { const q = [qs, extra].filter(Boolean).join('&'); return l + (q ? (l.includes('?') ? '&' : '?') + q : ''); };
+let activa = null;
+function pintar() {
+  const resta = fin - Date.now(), ahora = resta > 0;
+  if (ahora) {
+    const sg = Math.ceil(resta / 1000);
+    const txt = String(Math.floor(sg / 60)).padStart(2, '0') + ':' + String(sg % 60).padStart(2, '0');
+    $$('[data-reloj]').forEach(e => e.textContent = txt);
+  }
+  if (ahora === activa) return ahora;
+  activa = ahora;
+  $$('[data-precio]').forEach(e => e.textContent = ahora ? P.precio : OFERTA.precio);
+  ver('[data-promo]', ahora); ver('[data-sin-promo]', !ahora); ver('[data-promo-fin]', !ahora && fin > 0);
+  document.querySelector('.topbar').classList.toggle('promo', ahora);
+  const l = ahora ? P.link : OFERTA.link;
+  $$('a.cta').forEach(a => a.href = l ? armar(l, ahora ? 'ate=' + fin : '') : '#oferta');
+  return ahora;
+}
+pintar();
+if (activa) { const iv = setInterval(() => { if (!pintar()) clearInterval(iv); }, 1000); }
+$$('a.cta').forEach(a => a.addEventListener('click', () => { if (window.fbq) fbq('trackCustom', 'CliqueCTA', { posicao: a.dataset.pos, desconto: !!activa }); }));
+/* barra fija: aparece después del hero y se esconde sobre la oferta */
+const fija = document.getElementById('fija'), hero = document.querySelector('.hero'), oferta = document.getElementById('oferta');
+const vis = { hero: true, oferta: false };
+const io = new IntersectionObserver(es => { es.forEach(e => vis[e.target === hero ? 'hero' : 'oferta'] = e.isIntersecting);
+  fija.classList.toggle('ver', !vis.hero && !vis.oferta); });
+io.observe(hero); io.observe(oferta);
+/* píxel */
+if (OFERTA.pixel) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', OFERTA.pixel); fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_name: 'A Resposta Branda', value: parseFloat((activa ? P.precio : OFERTA.precio).replace(/[^\d,]/g, '').replace(',', '.')), currency: 'BRL' });
+}
+</script>
+</body>
+</html>

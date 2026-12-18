@@ -162,7 +162,7 @@ section{padding:54px 0}
 @media(max-width:360px){.rb-prova-social .rb-legenda{font-size:10px}}
 /* estilos locais apenas para a seção de depoimentos */
 .dep-aviso{font-size:12px;color:var(--gris);text-align:center;margin:-8px auto 16px;max-width:680px}
-.dep-grade{display:grid;grid-template-columns:1fr;gap:12px}
+.dep-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dep-card{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px;min-width:0;box-shadow:0 4px 14px rgba(31,58,53,.045)}
 .dep-card>p{font-size:15px;line-height:1.55;margin:10px 0 16px}
 .dep-estrelas{color:#d7a83c;letter-spacing:2px;font-size:15px}
@@ -171,7 +171,7 @@ section{padding:54px 0}
 .dep-perfil b,.dep-perfil span,.dep-perfil small{display:block}
 .dep-perfil b{font-size:14px;color:var(--verde-osc)}
 .dep-perfil span,.dep-perfil small{font-size:11px;color:var(--gris);margin-top:2px}
-@media(min-width:720px){.dep-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.dep-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* testimonios reales: escondido hasta que OFERTA.depoimentos tenga alguno */
 .deps{display:grid;gap:12px}
 .dep{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px}

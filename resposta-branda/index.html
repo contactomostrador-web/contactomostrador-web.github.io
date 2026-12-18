@@ -153,28 +153,6 @@ section{padding:54px 0}
 .frase .dia{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--oro);text-transform:uppercase;margin-top:12px}
 .nota-frases{text-align:center;font-size:12.5px;color:var(--gris);margin-top:16px}
 
-/* BLOQUE ADITIVO: métricas de confianza (estilos aislados) */
-.rb-prova-social{background:var(--verde-osc);color:#fff;padding:22px 0}
-.rb-prova-social .rb-metricas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
-.rb-prova-social .rb-metrica{padding:8px 4px}
-.rb-prova-social .rb-numero{display:block;color:var(--oro-claro);font-size:clamp(17px,4vw,23px);font-weight:900;line-height:1.2}
-.rb-prova-social .rb-legenda{display:block;color:rgba(255,255,255,.78);font-size:11px;line-height:1.35;margin-top:5px}
-@media(max-width:360px){.rb-prova-social .rb-legenda{font-size:10px}}
-/* estilos locais apenas para a seção de depoimentos */
-/* Oculta el aviso antiguo bajo las tarjetas de depoimentos */
-.dep-aviso{display:none!important}
-
-.dep-aviso{font-size:12px;color:var(--gris);text-align:center;margin:-8px auto 16px;max-width:680px}
-.dep-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dep-card{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px;min-width:0;box-shadow:0 4px 14px rgba(31,58,53,.045)}
-.dep-card>p{font-size:15px;line-height:1.55;margin:10px 0 16px}
-.dep-estrelas{color:#d7a83c;letter-spacing:2px;font-size:15px}
-.dep-perfil{display:flex;align-items:center;gap:11px}
-.dep-perfil img{width:46px;height:46px;object-fit:cover;border-radius:50%;flex:0 0 46px}
-.dep-perfil b,.dep-perfil span,.dep-perfil small{display:block}
-.dep-perfil b{font-size:14px;color:var(--verde-osc)}
-.dep-perfil span,.dep-perfil small{font-size:11px;color:var(--gris);margin-top:2px}
-@media(min-width:1024px){.dep-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* testimonios reales: escondido hasta que OFERTA.depoimentos tenga alguno */
 .deps{display:grid;gap:12px}
 .dep{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px}
@@ -281,7 +259,11 @@ footer p{margin-bottom:10px}
       <span class="chip">🕊️ Pare de responder com raiva</span><span class="chip">🚧 Limites sem culpa</span><span class="chip">🙏 40 dias · 40 capítulos · 40 orações</span><span class="chip">👀 Enxergue o que ninguém vê</span><span class="chip">🏷️ Dê preço ao seu trabalho</span><span class="chip">📖 15 minutos por dia</span><span class="chip">⚡ Acesso imediato e para sempre</span>
       <span class="chip">🕊️ Pare de responder com raiva</span><span class="chip">🚧 Limites sem culpa</span><span class="chip">🙏 40 dias · 40 capítulos · 40 orações</span><span class="chip">👀 Enxergue o que ninguém vê</span><span class="chip">🏷️ Dê preço ao seu trabalho</span><span class="chip">📖 15 minutos por dia</span><span class="chip">⚡ Acesso imediato e para sempre</span>
     </div></div>
-    <figure class="antes-depois" style="margin:4px auto 20px;max-width:520px"><img src="img/antes-depois.jpg" alt="Antes: ela serve todo mundo e come por último. Depois: senta à mesa e é servida também." width="1080" height="785" style="width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)"><figcaption style="font-size:12px;opacity:.6;margin-top:6px;text-align:center">Cena ilustrativa com personagens.</figcaption></figure>
+    <div class="abanico" role="img" aria-label="O livro A Resposta Branda e os 7 bônus">
+      <img class="l1" src="img/b1.jpg" alt=""><img class="r1" src="img/b6.jpg" alt="">
+      <img class="l2" src="img/b5.jpg" alt=""><img class="r2" src="img/b7.jpg" alt="">
+      <img class="t" src="img/tapa.jpg" alt="Capa do livro A Resposta Branda">
+    </div>
     <p class="lead">Um versículo, uma história e uma oração por dia, durante 40 dias, para <b>guardar a boca na hora difícil com a ajuda de Deus</b>, colocar limites sem culpa e dar valor ao que Ele colocou nas suas mãos. O livro e os 7 bônus chegam juntos, num pagamento só.</p>
     <a class="btn cta" data-pos="hero" href="#oferta">Quero o livro + 7 bônus</a>
     <p class="btn-nota">Acesso imediato (PDF) · Garantia de 7 dias · Pagamento único</p>
@@ -368,6 +350,7 @@ footer p{margin-bottom:10px}
 <section class="lite">
   <div class="wrap">
     <div class="cab"><h2>A mulher que parece sempre calma <em>não nasceu assim</em></h2><p class="sub">Ela aprendeu a esperar antes de responder e a enxergar o que ninguém vê.</p></div>
+    <figure style="margin:0 0 22px"><img src="img/antes-depois.jpg" alt="Antes: ela serve todo mundo e come por último. Depois: senta à mesa e é servida também." style="width:100%;border-radius:14px;display:block"><figcaption style="font-size:12px;opacity:.6;margin-top:6px;text-align:center">Cena ilustrativa com personagens.</figcaption></figure>
     <div class="emo">
       <h3>Você cuida de todo mundo, e ninguém pergunta como você está</h3>
       <p>Você serve o prato de todos e senta por último. Arruma a bagunça dos outros e ouve que exagera. Faz hora extra que ninguém paga.</p>
@@ -433,29 +416,11 @@ footer p{margin-bottom:10px}
   </div>
 </section>
 
-<!-- BLOQUE ADITIVO: datos confirmados del producto -->
-<section class="rb-prova-social" aria-label="Informações do devocional">
+<!-- 8b. TESTIMONIOS REALES (escondido: aparece solo si OFERTA.depoimentos tiene alguno) -->
+<section class="lite" id="depoimentos" hidden>
   <div class="wrap ancho">
-    <div class="rb-metricas">
-      <div class="rb-metrica"><span class="rb-numero">1.710</span><span class="rb-legenda">leitoras alcançadas</span></div>
-      <div class="rb-metrica"><span class="rb-numero">40 dias</span><span class="rb-legenda">de leitura e reflexão</span></div>
-      <div class="rb-metrica"><span class="rb-numero">7 dias</span><span class="rb-legenda">de garantia</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8b. SEÇÃO DE DEPOIMENTOS: prévia ilustrativa até receber avaliações reais -->
-<section class="lite" id="depoimentos">
-  <div class="wrap ancho">
-    <div class="cab"><span class="pill">Quem já leu</span><h2>O que dizem <em>as leitoras</em></h2><p class="sub">Histórias e reflexões sobre fé, relacionamentos e escolhas do dia a dia.</p></div>
-    <div class="deps dep-grade">
-      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“Às vezes, a gente responde no impulso e só depois percebe que poderia ter escolhido outras palavras. Quero aprender a fazer uma pausa, respirar e lembrar dos ensinamentos de Deus antes de reagir. É esse tipo de mudança que desejo cultivar na minha rotina.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto de perfil"><div><b>Mariana Oliveira</b><span>São Paulo, SP</span></div></div></article>
-      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“Tenho dificuldade em dizer não e acabo assumindo responsabilidades que nem sempre são minhas. Gostaria de aprender a estabelecer limites com carinho, sem me sentir culpada por respeitar também minhas próprias necessidades.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto de perfil"><div><b>Camila Ferreira</b><span>Curitiba, PR</span></div></div></article>
-      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“A correria faz com que eu deixe de lado momentos importantes de silêncio e oração. Quero voltar a ter um tempo para cuidar da minha fé, refletir sobre minhas atitudes e encontrar mais serenidade para lidar com os desafios da família.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto de perfil"><div><b>Fernanda Costa</b><span>Rio de Janeiro, RJ</span></div></div></article>
-      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“Nem sempre é fácil conversar quando estamos magoadas. Muitas vezes, o silêncio vira distância e as palavras acabam machucando. Quero encontrar maneiras mais sábias de me expressar, sem deixar de ser sincera e sem perder a gentileza.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto de perfil"><div><b>Juliana Martins</b><span>Belo Horizonte, MG</span></div></div></article>
-      
-      
-    </div>
+    <div class="cab"><span class="pill">Quem já leu</span><h2>O que dizem <em>as leitoras</em></h2></div>
+    <div class="deps" data-deps></div>
   </div>
 </section>
 
@@ -575,7 +540,6 @@ footer p{margin-bottom:10px}
 <footer>
   <div class="wrap">
     <p>© 2026 A Resposta Branda. Todos os direitos reservados.</p>
-    <p>Esta página pode incluir exemplos ilustrativos de depoimentos e situações. Eles não representam necessariamente experiências reais de compradoras.</p>
     <p>Aviso importante: este material tem fins informativos, educativos e de desenvolvimento pessoal e espiritual. Não é aconselhamento financeiro, jurídico ou psicológico e não substitui o acompanhamento de um profissional de saúde mental. As histórias do livro são ilustrativas, com nomes fictícios. Os resultados dependem de cada pessoa e do seu contexto: este produto não garante renda nem resultados financeiros de nenhum tipo.</p>
     <p>Se você está passando por violência, ligue 180 (Central de Atendimento à Mulher). Se precisa conversar, o CVV atende pelo 188, a qualquer hora.</p>
   </div>

@@ -153,18 +153,6 @@ section{padding:54px 0}
 .frase .dia{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--oro);text-transform:uppercase;margin-top:12px}
 .nota-frases{text-align:center;font-size:12.5px;color:var(--gris);margin-top:16px}
 
-/* bloco editorial de leitoras */
-.resumo-leitoras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#F4EBDD;border:1px solid var(--borde);border-radius:16px;padding:18px 10px;margin:0 0 30px;text-align:center}
-.resumo-leitoras div+div{border-left:1px solid #D8C8A8}
-.resumo-leitoras b{display:block;color:var(--verde-osc);font-size:23px;font-weight:900;line-height:1.15}
-.resumo-leitoras span{display:block;color:var(--gris);font-size:12px;margin-top:4px}
-.jornada-grid{display:grid;grid-template-columns:1fr;gap:12px}
-.jornada-card{background:#fff;border:1px solid var(--borde);border-radius:17px;padding:19px;box-shadow:0 5px 18px rgba(31,58,53,.06)}
-.jornada-icone{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#F4EBDD;font-size:21px;margin-bottom:12px}
-.jornada-card h3{font-size:16px;color:var(--verde-osc);font-weight:800;margin-bottom:7px}
-.jornada-card p{font-size:14px;line-height:1.55;color:var(--gris)}
-.jornada-card span{display:block;color:var(--oro);font-size:10px;font-weight:900;letter-spacing:.1em;margin-top:13px}
-@media(min-width:760px){.jornada-grid{grid-template-columns:1fr 1fr}.resumo-leitoras{padding:20px}.resumo-leitoras b{font-size:27px}}
 /* testimonios reales: escondido hasta que OFERTA.depoimentos tenga alguno */
 .deps{display:grid;gap:12px}
 .dep{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px}
@@ -428,28 +416,11 @@ footer p{margin-bottom:10px}
   </div>
 </section>
 
-<!-- 8b. BLOCO EDITORIAL: apresentação visual sem depoimentos fictícios -->
-<section class="lite" id="depoimentos">
+<!-- 8b. TESTIMONIOS REALES (escondido: aparece solo si OFERTA.depoimentos tiene alguno) -->
+<section class="lite" id="depoimentos" hidden>
   <div class="wrap ancho">
-    <div class="resumo-leitoras">
-      <div><b>1.710</b><span>Leitoras</span></div>
-      <div><b>40 dias</b><span>De reflexão e prática</span></div>
-      <div><b>7 dias</b><span>De garantia</span></div>
-    </div>
-    <div class="cab">
-      <span class="pill">A Resposta Branda</span>
-      <h2>O que você pode <em>encontrar nessa jornada</em></h2>
-      <p class="sub">Uma jornada de fé, autoconhecimento e transformação, um dia de cada vez.</p>
-    </div>
-    <div class="jornada-grid">
-      <article class="jornada-card"><div class="jornada-icone">🕊️</div><h3>Mais calma antes de responder</h3><p>Aprenda a reconhecer o momento em que a emoção toma conta e encontre espaço para pensar antes de falar.</p><span>REFLEXÃO E PRÁTICA</span></article>
-      <article class="jornada-card"><div class="jornada-icone">🌿</div><h3>Limites sem carregar culpa</h3><p>Reflita sobre como dizer “não” com respeito, sem abandonar suas necessidades nem desrespeitar as pessoas.</p><span>REFLEXÃO E PRÁTICA</span></article>
-      <article class="jornada-card"><div class="jornada-icone">🙏</div><h3>Uma rotina de fé possível</h3><p>Encontre um momento diário para ler um versículo, pensar sobre sua aplicação e fazer uma oração.</p><span>40 DIAS DE DEVOCIONAL</span></article>
-      <article class="jornada-card"><div class="jornada-icone">💛</div><h3>Mais cuidado com você</h3><p>Observe seus limites, suas necessidades e a importância de descansar sem transformar isso em motivo de culpa.</p><span>REFLEXÃO E PRÁTICA</span></article>
-      <article class="jornada-card"><div class="jornada-icone">🤝</div><h3>Conversas mais conscientes</h3><p>Prepare-se para situações difíceis em casa, no trabalho e nos relacionamentos com palavras pensadas com mais cuidado.</p><span>EXEMPLOS DO COTIDIANO</span></article>
-      <article class="jornada-card"><div class="jornada-icone">🌅</div><h3>Reconhecer o valor do que você faz</h3><p>Reflita sobre seus talentos, seu trabalho e a importância de reconhecer o valor daquilo que coloca nas mãos de outras pessoas.</p><span>REFLEXÃO E PRÁTICA</span></article>
-    </div>
-    <p class="nota-frases">Esta seção apresenta temas e propostas do próprio material; não são depoimentos nem avaliações de compradoras.</p>
+    <div class="cab"><span class="pill">Quem já leu</span><h2>O que dizem <em>as leitoras</em></h2></div>
+    <div class="deps" data-deps></div>
   </div>
 </section>
 

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Áudio dos 40 dias · A Resposta Branda</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=EB+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#1F3A35;--osc:#132624;--oro:#E6C88F;--cta:#E9B44C;--papel:#FBF7EF;--borde:#ECE4D3;--gris:#5B5B57}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--papel);color:#1E1E1C}
+header{background:linear-gradient(180deg,var(--osc),var(--verde));color:#fff;text-align:center;padding:26px 18px 22px}
+header img{width:110px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+header small{display:block;color:var(--oro);font-weight:800;letter-spacing:.14em;font-size:11px;margin:14px 0 4px;text-transform:uppercase}
+h1{font-family:"EB Garamond",Georgia,serif;font-size:28px;margin:0 0 8px}
+header p{margin:0 auto;max-width:420px;font-size:14px;opacity:.85;line-height:1.5}
+.player{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--borde);padding:12px 16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.player b{display:block;font-size:14px;margin-bottom:6px}
+audio{width:100%}
+.ctrl{display:flex;gap:8px;margin-top:6px}.ctrl button{flex:1;border:1px solid var(--borde);background:var(--papel);border-radius:10px;padding:8px;font:600 13px Inter,sans-serif;cursor:pointer}
+ul{list-style:none;margin:0;padding:10px 12px 30px;max-width:560px;margin:auto}
+li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+li .n{flex:0 0 40px;height:40px;border-radius:50%;background:var(--verde);color:var(--oro);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+li .t{flex:1;font-size:14px;font-weight:600;line-height:1.35}
+li .t span{display:block;font-weight:400;color:var(--gris);font-size:12px}
+li a{color:var(--gris);font-size:18px;text-decoration:none;padding:4px 6px}
+li.on{border-color:var(--cta);box-shadow:0 0 0 2px var(--cta) inset}
+li.ok .n{background:var(--cta);color:#1B1608}
+footer{text-align:center;font-size:12px;color:var(--gris);padding:0 20px 40px;line-height:1.6}
+</style></head><body>
+<header><img src="tapa.jpg" alt="A Resposta Branda"><small>Seu bônus de áudio</small><h1>Áudio dos 40 dias</h1>
+<p>Em cada dia: o versículo, uma oração e a frase do dia. Um minuto para ouvir com calma, onde você estiver.</p></header>
+<div class="player"><b id="ag">Toque em um dia para começar</b><audio id="au" controls preload="none"></audio>
+<div class="ctrl"><button id="prev">◀ Anterior</button><button id="next">Próximo ▶</button></div></div>
+<ul id="ls"></ul>
+<footer>Dica: leia o dia no livro e depois ouça a oração.<br>Os dias que você já ouviu ficam marcados neste aparelho.<br>Para baixar um dia, toque em ⬇.<br><br>© 2026 A Resposta Branda · uso pessoal, não compartilhe este link publicamente.</footer>
+<script>
+const L=[{"f": "a/d00.mp3", "n": 0, "t": "Introdução"}, {"f": "a/d01.mp3", "n": 1, "t": "O segundo antes da resposta"}, {"f": "a/d02.mp3", "n": 2, "t": "A resposta branda"}, {"f": "a/d03.mp3", "n": 3, "t": "Mais forte do que quem conquista uma cidade"}, {"f": "a/d04.mp3", "n": 4, "t": "Irar-se sem pecar"}, {"f": "a/d05.mp3", "n": 5, "t": "Uma guarda na porta da boca"}, {"f": "a/d06.mp3", "n": 6, "t": "Nem tudo o que eu sinto precisa sair"}, {"f": "a/d07.mp3", "n": 7, "t": "Quando falar muito é perder"}, {"f": "a/d08.mp3", "n": 8, "t": "Aquietai-vos"}, {"f": "a/d09.mp3", "n": 9, "t": "Fale menos, ouça mais"}, {"f": "a/d10.mp3", "n": 10, "t": "Como ovelha muda"}, {"f": "a/d11.mp3", "n": 11, "t": "O Senhor pelejará por você"}, {"f": "a/d12.mp3", "n": 12, "t": "Não pague o mal com o mal"}, {"f": "a/d13.mp3", "n": 13, "t": "Morte e vida no poder da língua"}, {"f": "a/d14.mp3", "n": 14, "t": "A mulher sábia edifica a sua casa"}, {"f": "a/d15.mp3", "n": 15, "t": "Irmãos e amigos"}, {"f": "a/d16.mp3", "n": 16, "t": "O sussurro depois do vento"}, {"f": "a/d17.mp3", "n": 17, "t": "Que o seu sim seja sim"}, {"f": "a/d18.mp3", "n": 18, "t": "Até Jesus se retirava"}, {"f": "a/d19.mp3", "n": 19, "t": "Guarde o seu coração"}, {"f": "a/d20.mp3", "n": 20, "t": "Amar o próximo como a si mesma"}, {"f": "a/d21.mp3", "n": 21, "t": "Marta, Marta"}, {"f": "a/d22.mp3", "n": 22, "t": "Cada um com a sua carga"}, {"f": "a/d23.mp3", "n": 23, "t": "Descansar não é pecado"}, {"f": "a/d24.mp3", "n": 24, "t": "Em paz, quanto depender de você"}, {"f": "a/d25.mp3", "n": 25, "t": "Não despreze os pequenos começos"}, {"f": "a/d26.mp3", "n": 26, "t": "O que era para o mal"}, {"f": "a/d27.mp3", "n": 27, "t": "Rute colhia onde ninguém olhava"}, {"f": "a/d28.mp3", "n": 28, "t": "O que você tem em casa"}, {"f": "a/d29.mp3", "n": 29, "t": "Lídia, vendedora de púrpura"}, {"f": "a/d30.mp3", "n": 30, "t": "Ela examina um campo"}, {"f": "a/d31.mp3", "n": 31, "t": "O talento não é para enterrar"}, {"f": "a/d32.mp3", "n": 32, "t": "Davi já sabia usar a funda"}, {"f": "a/d33.mp3", "n": 33, "t": "Digno é o trabalhador do seu salário"}, {"f": "a/d34.mp3", "n": 34, "t": "O perito na sua obra"}, {"f": "a/d35.mp3", "n": 35, "t": "Ela percebe que o seu ganho é bom"}, {"f": "a/d36.mp3", "n": 36, "t": "Pedir sem vergonha"}, {"f": "a/d37.mp3", "n": 37, "t": "Fiel no pouco"}, {"f": "a/d38.mp3", "n": 38, "t": "Não se canse de fazer o bem"}, {"f": "a/d39.mp3", "n": 39, "t": "Prossigo para o alvo"}, {"f": "a/d40.mp3", "n": 40, "t": "Tempo de calar, tempo de falar"}];
+const au=document.getElementById('au'),ag=document.getElementById('ag'),ls=document.getElementById('ls');
+let feitos={};try{feitos=JSON.parse(localStorage.getItem('arb_audio_ok')||'{}')}catch(e){}
+let cur=-1;
+L.forEach((it,i)=>{const li=document.createElement('li');
+ li.innerHTML='<div class="n">'+(it.n===0?'▶':it.n)+'</div><div class="t">'+(it.n===0?'Introdução':'Dia '+it.n)+'<span></span></div><a download title="Baixar">⬇</a>';
+ li.querySelector('span').textContent=it.n===0?'Como usar este áudio':it.t;
+ const a=li.querySelector('a');a.href=it.f;a.addEventListener('click',e=>e.stopPropagation());
+ if(feitos[i])li.classList.add('ok');
+ li.addEventListener('click',()=>tocar(i));ls.append(li);});
+function tocar(i){if(i<0||i>=L.length)return;cur=i;au.src=L[i].f;au.play();
+ ag.textContent=(L[i].n===0?'Introdução':'Dia '+L[i].n+' · '+L[i].t);
+ [...ls.children].forEach((li,k)=>li.classList.toggle('on',k===i));
+ try{localStorage.setItem('arb_audio_ultimo',i)}catch(e){}}
+au.addEventListener('ended',()=>{feitos[cur]=1;try{localStorage.setItem('arb_audio_ok',JSON.stringify(feitos))}catch(e){}
+ ls.children[cur].classList.add('ok');});
+document.getElementById('prev').onclick=()=>tocar(cur<=0?0:cur-1);
+document.getElementById('next').onclick=()=>tocar(cur+1);
+let u=-1;try{u=parseInt(localStorage.getItem('arb_audio_ultimo'),10)}catch(e){}if(u>=0){ag.textContent='Continuar: '+(L[u].n===0?'Introdução':'Dia '+L[u].n+' · '+L[u].t);cur=u-1;
+ ag.style.cursor='pointer';ag.onclick=()=>tocar(u);}
+</script></body></html>

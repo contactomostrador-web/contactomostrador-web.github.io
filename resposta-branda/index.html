@@ -153,6 +153,13 @@ section{padding:54px 0}
 .frase .dia{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--oro);text-transform:uppercase;margin-top:12px}
 .nota-frases{text-align:center;font-size:12.5px;color:var(--gris);margin-top:16px}
 
+/* BLOQUE ADITIVO: métricas de confianza (estilos aislados) */
+.rb-prova-social{background:var(--verde-osc);color:#fff;padding:22px 0}
+.rb-prova-social .rb-metricas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.rb-prova-social .rb-metrica{padding:8px 4px}
+.rb-prova-social .rb-numero{display:block;color:var(--oro-claro);font-size:clamp(17px,4vw,23px);font-weight:900;line-height:1.2}
+.rb-prova-social .rb-legenda{display:block;color:rgba(255,255,255,.78);font-size:11px;line-height:1.35;margin-top:5px}
+@media(max-width:360px){.rb-prova-social .rb-legenda{font-size:10px}}
 /* testimonios reales: escondido hasta que OFERTA.depoimentos tenga alguno */
 .deps{display:grid;gap:12px}
 .dep{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px}
@@ -412,6 +419,17 @@ footer p{margin-bottom:10px}
     <div class="bono"><div class="portada"><img src="img/b5.jpg" alt="Capa do bônus 5" loading="lazy"></div><div class="txt"><span class="tag">#5 · Bônus</span><h3>40 orações para os dias de limite</h3><p>Uma para cada dia difícil, para ler em dois minutos, quando a força não aparece sozinha.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
     <div class="bono"><div class="portada"><img src="img/b6.jpg" alt="Capa do bônus 6" loading="lazy"></div><div class="txt"><span class="tag">#6 · Bônus</span><h3>A linha sem culpa</h3><p>As frases exatas para colocar limites na família, no casamento e no trabalho, e o que dizer se insistirem.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
     <div class="bono"><div class="portada"><img src="img/b7.jpg" alt="Capa do bônus 7" loading="lazy"></div><div class="txt"><span class="tag">#7 · Bônus</span><h3>Calma em 10 minutos</h3><p>O que fazer quando o sangue ferve, antes de entrar em casa. Sete passos e um cartão para levar na bolsa.</p><div class="inc">INCLUÍDO NO PACOTE</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOQUE ADITIVO: datos confirmados del producto -->
+<section class="rb-prova-social" aria-label="Informações do devocional">
+  <div class="wrap ancho">
+    <div class="rb-metricas">
+      <div class="rb-metrica"><span class="rb-numero">1.710</span><span class="rb-legenda">leitoras alcançadas</span></div>
+      <div class="rb-metrica"><span class="rb-numero">40 dias</span><span class="rb-legenda">de leitura e reflexão</span></div>
+      <div class="rb-metrica"><span class="rb-numero">7 dias</span><span class="rb-legenda">de garantia</span></div>
     </div>
   </div>
 </section>

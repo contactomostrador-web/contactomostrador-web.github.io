@@ -160,6 +160,18 @@ section{padding:54px 0}
 .rb-prova-social .rb-numero{display:block;color:var(--oro-claro);font-size:clamp(17px,4vw,23px);font-weight:900;line-height:1.2}
 .rb-prova-social .rb-legenda{display:block;color:rgba(255,255,255,.78);font-size:11px;line-height:1.35;margin-top:5px}
 @media(max-width:360px){.rb-prova-social .rb-legenda{font-size:10px}}
+/* estilos locais apenas para a seção de depoimentos */
+.dep-aviso{font-size:12px;color:var(--gris);text-align:center;margin:-8px auto 16px;max-width:680px}
+.dep-grade{display:grid;grid-template-columns:1fr;gap:12px}
+.dep-card{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px;min-width:0;box-shadow:0 4px 14px rgba(31,58,53,.045)}
+.dep-card>p{font-size:15px;line-height:1.55;margin:10px 0 16px}
+.dep-estrelas{color:#d7a83c;letter-spacing:2px;font-size:15px}
+.dep-perfil{display:flex;align-items:center;gap:11px}
+.dep-perfil img{width:46px;height:46px;object-fit:cover;border-radius:50%;flex:0 0 46px}
+.dep-perfil b,.dep-perfil span,.dep-perfil small{display:block}
+.dep-perfil b{font-size:14px;color:var(--verde-osc)}
+.dep-perfil span,.dep-perfil small{font-size:11px;color:var(--gris);margin-top:2px}
+@media(min-width:720px){.dep-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* testimonios reales: escondido hasta que OFERTA.depoimentos tenga alguno */
 .deps{display:grid;gap:12px}
 .dep{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:20px}
@@ -434,11 +446,19 @@ footer p{margin-bottom:10px}
   </div>
 </section>
 
-<!-- 8b. TESTIMONIOS REALES (escondido: aparece solo si OFERTA.depoimentos tiene alguno) -->
-<section class="lite" id="depoimentos" hidden>
+<!-- 8b. SEÇÃO DE DEPOIMENTOS: prévia ilustrativa até receber avaliações reais -->
+<section class="lite" id="depoimentos">
   <div class="wrap ancho">
-    <div class="cab"><span class="pill">Quem já leu</span><h2>O que dizem <em>as leitoras</em></h2></div>
-    <div class="deps" data-deps></div>
+    <div class="cab"><span class="pill">Quem já leu</span><h2>O que dizem <em>as leitoras</em></h2><p class="sub">Histórias e reflexões sobre fé, relacionamentos e escolhas do dia a dia.</p></div>
+    <p class="dep-aviso">Exemplos ilustrativos de conteúdo e apresentação. Não são depoimentos reais nem avaliações verificadas de compradoras.</p>
+    <div class="deps dep-grade">
+      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“Às vezes, a gente responde no impulso e só depois percebe que poderia ter escolhido outras palavras. Quero aprender a fazer uma pausa, respirar e lembrar dos ensinamentos de Deus antes de reagir. É esse tipo de mudança que desejo cultivar na minha rotina.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto ilustrativa de perfil"><div><b>Mariana Oliveira</b><span>São Paulo, SP</span><small>Perfil ilustrativo</small></div></div></article>
+      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“Tenho dificuldade em dizer não e acabo assumindo responsabilidades que nem sempre são minhas. Gostaria de aprender a estabelecer limites com carinho, sem me sentir culpada por respeitar também minhas próprias necessidades.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto ilustrativa de perfil"><div><b>Camila Ferreira</b><span>Curitiba, PR</span><small>Perfil ilustrativo</small></div></div></article>
+      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“A correria faz com que eu deixe de lado momentos importantes de silêncio e oração. Quero voltar a ter um tempo para cuidar da minha fé, refletir sobre minhas atitudes e encontrar mais serenidade para lidar com os desafios da família.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto ilustrativa de perfil"><div><b>Fernanda Costa</b><span>Rio de Janeiro, RJ</span><small>Perfil ilustrativo</small></div></div></article>
+      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“Nem sempre é fácil conversar quando estamos magoadas. Muitas vezes, o silêncio vira distância e as palavras acabam machucando. Quero encontrar maneiras mais sábias de me expressar, sem deixar de ser sincera e sem perder a gentileza.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto ilustrativa de perfil"><div><b>Juliana Martins</b><span>Belo Horizonte, MG</span><small>Perfil ilustrativo</small></div></div></article>
+      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“Quero aprender a olhar para mim com mais compreensão. Nem todos os dias consigo dar conta de tudo, e isso não deveria significar que falhei. Ter pequenas reflexões para me acompanhar pode ser um jeito de cultivar mais equilíbrio e confiança em Deus.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto ilustrativa de perfil"><div><b>Patrícia Almeida</b><span>Salvador, BA</span><small>Perfil ilustrativo</small></div></div></article>
+      <article class="dep dep-card"><div class="dep-estrelas">★★★★★</div><p>“Na minha casa, até os momentos simples podem ficar mais leves quando existe paciência. Quero levar esses ensinamentos para a convivência com quem amo e lembrar que responder com brandura não é sinal de fraqueza, mas uma escolha que exige cuidado.”</p><div class="dep-perfil"><img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=120&amp;h=120&amp;fit=crop&amp;crop=faces" alt="Foto ilustrativa de cachorro"><div><b>Aline Ribeiro</b><span>Porto Alegre, RS</span><small>Imagem ilustrativa de pet</small></div></div></article>
+    </div>
   </div>
 </section>
 

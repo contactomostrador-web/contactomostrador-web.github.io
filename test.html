@@ -3,38 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>¿Qué te dejó tu familia? · Test de 1 minuto</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<title>¿Espectador o protagonista? · Test de 1 minuto</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--fondo:#faf7f2;--tinta:#2b2622;--gris:#6b625a;--terra:#a8492b;--terra2:#f4e3da;--salvia:#4f6b57;--salvia2:#e7efe8;--oro:#c4943b;--linea:#e4dbcf}
-body{margin:0;background:var(--fondo);font:16px/1.5 Inter,system-ui,sans-serif;color:var(--tinta)}
+:root{--navy:#0d1b2a;--oro:#e0a100;--oro2:#ffd166;--fondo:#f7f5f0;--tinta:#1f2530;--gris:#5f6673;--linea:#e3e0d8;--verde:#2f7d5b;--verde2:#e6f2ec}
+body{margin:0;background:var(--fondo);font:16.5px/1.55 'Source Serif 4',Georgia,serif;color:var(--tinta)}
 .wrap{max-width:520px;margin:0 auto;padding:18px 18px 110px}
-h1,h2{font-family:Fraunces,Georgia,serif;margin:0 0 10px;line-height:1.15}
-h1{font-size:30px}h2{font-size:24px}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;margin:0 0 10px;line-height:1.13;letter-spacing:-.01em}
+h1{font-size:30px;font-weight:900}h2{font-size:23px;font-weight:800}
 .pant{display:none}.pant.on{display:block;animation:in .3s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.portada{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,209,102,.3),rgba(255,209,102,0) 70%),linear-gradient(#13243b,#0a1522);color:#fff;border-radius:20px;padding:28px 22px;text-align:center}
+.portada .k{font:700 11px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2)}
+.portada h1{color:#fff;margin-top:8px}.portada h1 span{color:var(--oro2)}
+.portada p{color:#d7dfea;margin:0}
 .barra{height:6px;background:var(--linea);border-radius:9px;overflow:hidden;margin:6px 0 4px}
-.barra i{display:block;height:100%;background:var(--terra);transition:width .3s}
-.paso{font-size:13px;color:var(--gris);margin-bottom:16px}
-.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--linea);border-radius:14px;padding:15px 16px;margin:0 0 10px;font:500 16px Inter;color:var(--tinta);cursor:pointer}
+.barra i{display:block;height:100%;background:var(--oro);transition:width .3s}
+.paso{font:600 13px Montserrat;color:var(--gris);margin-bottom:16px}
+.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--linea);border-radius:14px;padding:15px 16px;margin:0 0 10px;font:600 15.5px Montserrat;color:var(--tinta);cursor:pointer}
 .op span.e{font-size:24px}
-.op.sel{border-color:var(--terra);background:var(--terra2)}
-.btn{display:block;width:100%;text-align:center;background:var(--terra);color:#fff;border:0;border-radius:14px;padding:17px;font:700 17px Inter;cursor:pointer;text-decoration:none}
+.op.sel{border-color:var(--oro);background:#fff6dd}
+.btn{display:block;width:100%;text-align:center;background:var(--oro2);color:var(--navy);border:0;border-radius:14px;padding:17px;font:800 17px Montserrat;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px rgba(224,161,0,.3)}
 .btn:disabled{opacity:.4}
-.btn.verde{background:var(--salvia)}
-.chico{font-size:13px;color:var(--gris)}
-.img{width:100%;border-radius:18px;display:block}
-.carta{background:#fffdf8;border:1px solid var(--linea);border-radius:14px;padding:22px;font:600 27px/1.25 Caveat;color:#5a3a2a;box-shadow:0 6px 20px rgba(60,40,20,.08);transform:rotate(-1deg);margin:18px 0}
-.tag{display:inline-block;background:var(--terra2);color:var(--terra);border-radius:99px;padding:7px 13px;font:600 14px Inter;margin:0 6px 8px 0}
+.btn.osc{background:var(--navy);color:#fff;box-shadow:none}
+.chico{font-size:13.5px;color:var(--gris)}
+.frase{background:var(--navy);color:#fff;border-radius:16px;padding:24px 22px;font:italic 600 23px/1.35 'Source Serif 4';margin:18px 0;position:relative}
+.frase span{display:block;font:700 12px Montserrat;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--oro2);margin-top:12px}
+.tag{display:inline-block;background:#fff6dd;color:#7a5600;border:1px solid #f1d58c;border-radius:99px;padding:7px 13px;font:700 13.5px Montserrat;margin:0 6px 8px 0}
 .caja{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px;margin:16px 0}
-.precio s{color:var(--gris);font-size:18px}.precio b{font:700 40px Fraunces;color:var(--terra)}
+.precio s{color:var(--gris);font:600 18px Montserrat}.precio b{font:900 40px Montserrat;color:var(--navy)}
 .check{list-style:none;padding:0;margin:10px 0}.check li{padding:6px 0 6px 28px;position:relative}
-.check li:before{content:"✓";position:absolute;left:0;color:var(--salvia);font-weight:700}
-.garantia{background:var(--salvia2);border-radius:14px;padding:14px 16px;font-size:14px;margin:14px 0}
+.check li:before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:800}
+.garantia{background:var(--verde2);border-radius:14px;padding:14px 16px;font-size:14.5px;margin:14px 0}
+.empieza{background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px;margin:16px 0}
+.empieza b{color:var(--oro2);font-family:Montserrat}
+.tapa{width:150px;display:block;margin:4px auto 14px;border-radius:4px;box-shadow:0 14px 30px rgba(13,27,42,.35)}
 details{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;margin:8px 0}
-summary{font-weight:600;cursor:pointer}
-.fijo{position:fixed;left:0;right:0;bottom:0;padding:12px 18px;background:rgba(250,247,242,.96);border-top:1px solid var(--linea);display:none}
+summary{font:700 15px Montserrat;cursor:pointer}
+.fijo{position:fixed;left:0;right:0;bottom:0;padding:12px 18px;background:rgba(255,253,248,.97);border-top:1px solid var(--linea);display:none}
 .fijo.on{display:block}.fijo .btn{max-width:484px;margin:0 auto}
 .aviso{font-size:12px;color:var(--gris);text-align:center;margin-top:22px}
 .fiesta{text-align:center;font-size:44px;margin:8px 0}
@@ -47,85 +54,89 @@ summary{font-weight:600;cursor:pointer}
 
 <!-- INICIO -->
 <section class="pant on" id="p0">
-  <img class="img" src="img/nona-mate.jpg" alt="La Nona con un mate">
-  <h1 style="margin-top:18px">¿Qué te dejó tu familia?</h1>
-  <p>Un test de 1 minuto para reconocer los patrones que aprendiste en casa: con mamá, con papá, con la plata y en la pareja.</p>
-  <p class="chico">6 preguntas · sin registrarte · es opcional: al final te decimos por qué capítulo empezar</p>
+  <div class="portada">
+    <div class="k">Test gratis · 1 minuto</div>
+    <h1>¿Sos <span>espectador</span> o protagonista de tu vida?</h1>
+    <p>6 preguntas para ver en qué áreas estás mirando desde la tribuna y por dónde te conviene empezar a cambiar.</p>
+  </div>
+  <p class="chico" style="text-align:center;margin:14px 0">6 preguntas · sin registrarte · al final te decimos por qué módulo empezar</p>
   <button class="btn" onclick="empezar()">Empezar el test</button>
-  <p style="text-align:center;margin:14px 0 0"><a href="index.html#oferta" style="color:var(--terra);font-weight:600">¿Ya lo querés? Comprá el kit directo a $ 7.990 →</a></p>
-  <p class="aviso">Contenido de autoconocimiento. No es un diagnóstico ni reemplaza la atención psicológica.</p>
+  <p style="text-align:center;margin:14px 0 0"><a href="index.html#oferta" style="color:#9a6b00;font:700 15px Montserrat">¿Ya lo querés? Comprá el libro directo a $ <span class="p2">14.990</span> →</a></p>
+  <p class="aviso">Es un test de reflexión personal, no un diagnóstico.</p>
 </section>
 
-<!-- PREGUNTAS (se arman por script) -->
+<!-- PREGUNTAS -->
 <section class="pant" id="pq">
   <div class="barra"><i id="bar"></i></div>
   <div class="paso" id="paso"></div>
   <h2 id="tq"></h2>
   <p class="chico" id="sq"></p>
   <div id="ops"></div>
-  <button class="btn" id="seguir" style="display:none" onclick="siguiente()">Seguir</button>
+  <button class="btn" id="seguir" style="display:none" onclick="siguiente()">Ver mi resultado</button>
 </section>
 
 <!-- INTERMEDIA -->
 <section class="pant" id="pm">
-  <p class="chico" style="text-align:center">Antes de ver tu resultado, la Nona te dejó algo:</p>
-  <div class="carta">"No es culpa tuya lo que te tocó. Pero sí es tuyo lo que hacés con eso."<br><span style="font-size:22px">— la Nona</span></div>
+  <p class="chico" style="text-align:center">Antes de ver tu resultado, una idea del libro:</p>
+  <div class="frase">«Las ganas no llegan antes de actuar: llegan después.»<span>Módulo 1 · Hábitos</span></div>
+  <p>La mayoría espera sentirse lista para empezar. El protagonista empieza, y las ganas aparecen en el camino. En el libro vas a ver cómo, con las ideas de los mentores que más estudiaron el cambio.</p>
   <button class="btn" onclick="resultado()">Ver mi resultado</button>
 </section>
 
 <!-- RESULTADO -->
 <section class="pant" id="pr">
-  <div class="fiesta">🎉</div>
+  <div class="fiesta">🏟️</div>
   <h2 style="text-align:center">¡Listo! Desbloqueaste el precio de lanzamiento</h2>
   <div class="caja precio" style="text-align:center">
-    <div class="chico">Kit "Lo que heredaste": guía + 3 cuadernos + 30 días con la Nona + 2 imprimibles</div>
+    <img class="tapa" src="img/tapa.jpg" alt="Tapa del libro">
+    <div class="chico">Libro «De espectador a protagonista» + bonus «Para llevarte»</div>
     <div><s>$ <span id="lista"></span></s> &nbsp;<b>$ <span id="precio"></span></b></div>
     <div class="chico">Pago único, sin suscripción y sin dejar tu tarjeta guardada</div>
-    <div class="chico" id="fin" style="margin:8px 0 12px;color:var(--terra);font-weight:600"></div>
-    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi kit</a>
+    <div class="chico" id="fin" style="margin:8px 0 12px;color:#9a6b00;font-weight:700"></div>
+    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi libro</a>
   </div>
-  <h2>Lo que apareció en tus respuestas</h2>
+  <h2>Dónde estás mirando desde la tribuna</h2>
   <div id="tags"></div>
-  <p class="chico">Son patrones frecuentes en muchas familias, no etiquetas sobre vos. En el kit hay un capítulo y ejercicios para cada uno.</p>
+  <div class="empieza" id="empieza"></div>
+  <p class="chico">No son etiquetas sobre vos: son áreas que se pueden trabajar. El libro tiene un módulo para cada una.</p>
   <div class="caja">
     <h2 style="font-size:20px">Qué te llevás</h2>
-    <img class="img" src="img/kit-mockup-crema.jpg" alt="Los 7 materiales del kit" style="margin:6px auto 12px">
     <ul class="check">
-      <li><b>Guía de 34 páginas</b> con 10 capítulos: lo que se hereda, tu árbol (genograma), el apego, los roles en la familia, mamá, papá, la plata, los límites y las fiestas.</li>
-      <li><b>14 ejercicios y 4 autoevaluaciones</b> para hacer con tu cuaderno.</li>
-      <li><b>3 cuadernos de trabajo:</b> Mamá, Papá y El niño que fuiste.</li>
-      <li><b>30 días con la Nona:</b> una consigna de 10 minutos por día.</li>
-      <li><b>2 imprimibles:</b> Cartas que no vas a mandar y Plan de 21 días.</li>
-      <li>Basada en autores reales (Bowlby, Bowen, McGoldrick, Gibson, Pennebaker), con las fuentes al final.</li>
+      <li><b>Libro de <span class="npag">452</span> páginas</b> con 7 módulos: hábitos, foco, cuerpo, relaciones y amor, autoestima, dinero y filosofía.</li>
+      <li><b>Las ideas de más de 20 mentores</b>: Brian Tracy, James Clear, Stephen Covey, Mel Robbins, Viktor Frankl y más, explicadas simple.</li>
+      <li><b>El camino de 90 días:</b> un módulo cada dos semanas, una idea por vez.</li>
+      <li><b>Bonus «Para llevarte»:</b> las ideas centrales en un resumen para releer.</li>
     </ul>
-    <div class="garantia"><b>Garantía de 7 días.</b> Si el kit no es para vos, nos escribís y te devolvemos la plata. Sin vueltas.</div>
-    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi kit por $ <span class="p2"></span></a>
+    <div class="garantia"><b>Garantía de 7 días.</b> Si el libro no es para vos, nos escribís y te devolvemos el 100 %. Sin vueltas.</div>
+    <a class="btn comprar" href="#" onclick="return comprar()">Quiero mi libro por $ <span class="p2"></span></a>
   </div>
   <h2 style="font-size:20px">Preguntas frecuentes</h2>
-  <details><summary>¿Cómo lo recibo?</summary>Apenas pagás te llega por mail el link para descargar el kit: un solo PDF con índice. Lo podés leer en el celular o imprimir.</details>
-  <details><summary>¿Es una terapia?</summary>No. Es material de autoconocimiento con información y ejercicios. No reemplaza la atención psicológica. Al final de la guía hay una página sobre cuándo y dónde pedir ayuda profesional.</details>
-  <details><summary>¿Quién es la Nona?</summary>Es un personaje narrador: una abuela que te acompaña con cariño. Los contenidos se basan en autores y estudios reales, que están citados en la guía.</details>
+  <details><summary>¿Cómo lo recibo?</summary>Apenas pagás te llega por mail el link para descargar el libro en PDF y el bonus. Lo podés leer en el celular o imprimir.</details>
+  <details><summary>¿Es un curso?</summary>No: es un libro para leer de corrido. Cada capítulo te cuenta una idea, por qué te frena y cómo aplicarla.</details>
   <details><summary>¿Hay que pagar todos los meses?</summary>No. Es un pago único, sin suscripción.</details>
   <details><summary>¿Y si no me sirve?</summary>Tenés 7 días de garantía: te devolvemos el 100 %.</details>
-  <p class="aviso">Contenido de autoconocimiento. No es un diagnóstico ni reemplaza la atención psicológica o médica.</p>
+  <p class="aviso">Libro de desarrollo personal. No reemplaza la atención médica, psicológica ni el asesoramiento financiero.</p>
 </section>
 
 </div>
-<div class="fijo" id="fijo"><a class="btn comprar" href="#" onclick="return comprar()">Quiero mi kit por $ <span class="p2"></span></a></div>
+<div class="fijo" id="fijo"><a class="btn comprar" href="#" onclick="return comprar()">Quiero mi libro por $ <span class="p2"></span></a></div>
 
 <script>
-const OFERTA={precio:'7.990',lista:'14.990',fin:new Date('2026-12-31T23:59:59-03:00'),link:'https://mundodigitallibros.impultienda.ar/o/mostrador-pago-unico',whatsapp:'',mensaje:'Hola! Hice el test de "Lo que heredaste" y quiero el kit.'};
+const OFERTA={precio:'14.990',lista:'21.990',fin:new Date('2027-01-15T23:59:59-03:00'),paginas:'452',link:'https://mundodigitallibros.impultienda.ar/o/de-espectador-a-protagonista',whatsapp:'',mensaje:'¡Hola! Hice el test y quiero el libro «De espectador a protagonista».'};
+// área: 1 hábitos, 2 foco, 3 cuerpo, 4 relaciones, 5 autoestima, 6 dinero, 7 filosofía
 const PREG=[
- {t:'¿Con quién te criaste?',o:[['👨‍👩‍👧','Con mamá y papá'],['👩','Sobre todo con mamá'],['👨','Sobre todo con papá'],['👵','Con mis abuelos'],['🏠','Con otras personas']]},
- {t:'Cuando eras chica o chico, ¿te sentías escuchado/a en tu casa?',o:[['😊','Casi siempre'],['😐','A veces'],['😶','Casi nunca']]},
- {t:'¿Te pasa repetir en la pareja cosas que viste en tus papás?',o:[['🔁','Seguido'],['🤔','A veces'],['🙅','No me pasa']]},
- {t:'Con la plata, ¿qué frase se escuchaba en tu casa?',o:[['💸','"La plata no alcanza"'],['😒','"Los ricos son malos"'],['💪','"Hay que sacrificarse"'],['🤐','De plata no se hablaba'],['➖','Ninguna de esas']]},
- {t:'¿Te cuesta poner límites o decir que no?',o:[['😣','Mucho'],['😕','A veces'],['🙂','No tanto']]},
- {t:'¿Qué te gustaría soltar?',s:'Podés elegir varias',m:true,o:[['💔','Culpa con mamá'],['😠','Bronca o distancia con papá'],['💰','Miedo con la plata'],['🔁','Repetir el mismo tipo de pareja'],['🫥','Sentir que nunca alcanza'],['🧭','No sé por dónde empezar']]}
+ {t:'¿Cómo arrancás la mayoría de tus mañanas?',o:[['⏰','Posponiendo la alarma',1],['📱','Mirando el teléfono en la cama',2],['🏃','A las apuradas, sin un minuto para mí',1],['🌅','Con un rato tranquilo para mí',0]]},
+ {t:'Cuando ves en redes a alguien viviendo la vida que querés, ¿qué te pasa?',o:[['😔','Me bajoneo',5],['😤','Siento envidia o bronca',2],['🤷','Nada en especial',0],['🔥','Me dan ganas de moverme',0]]},
+ {t:'¿Cuántas veces empezaste algo (gimnasio, idioma, ahorro) y lo dejaste?',o:[['🔁','Muchas',1],['🤔','Algunas',1],['🙂','Casi nunca',0]]},
+ {t:'¿Cómo llega tu energía a la tarde?',o:[['🪫','Por el piso',3],['😐','Regular',3],['⚡','Bien',0]]},
+ {t:'¿Cómo te llevás con la plata?',o:[['💸','No sé en qué se me va',6],['😰','Me genera ansiedad',6],['🧮','Más o menos ordenada',0],['💪','La tengo bajo control',0]]},
+ {t:'¿Qué te gustaría cambiar en los próximos 90 días?',s:'Podés elegir varias',m:true,o:[['⏳','Dejar de postergar',1],['📱','Soltar un poco el teléfono',2],['⚡','Tener más energía',3],['❤️','Mis relaciones o mi vida amorosa',4],['🙌','Confiar más en mí',5],['💰','Ordenar mi plata',6],['🧭','Encontrarle un sentido a lo que hago',7]]}
 ];
+const AREA={1:['Hábitos','Postergás lo importante','Módulo 1 · Hábitos: el motor'],2:['Foco','La tribuna digital te roba horas','Módulo 2 · Foco: salí de la tribuna digital'],3:['Cuerpo','Te falta energía','Módulo 3 · Cuerpo: la energía'],4:['Relaciones','Tu gente y tu vida amorosa','Módulo 4 · Relaciones, círculos y amor'],5:['Autoestima','Te comparás y te frenás','Módulo 5 · Autoestima: el permiso'],6:['Dinero','La plata se te escapa','Módulo 6 · Dinero: la libertad'],7:['Filosofía','Buscás un para qué','Módulo 7 · Filosofía: el sentido']};
 let i=0,R=[];
 const $=id=>document.getElementById(id);
-function ev(n){try{if(window.fbq){['Lead','InitiateCheckout','Contact'].includes(n)?fbq('track',n):fbq('trackCustom',n)}}catch(_){}}
+document.querySelectorAll('.p2').forEach(e=>e.textContent=OFERTA.precio);document.querySelectorAll('.npag').forEach(e=>e.textContent=OFERTA.paginas);
+function ev(n,d){try{if(window.fbq){['Lead','InitiateCheckout','Contact'].includes(n)?fbq('track',n,d||{}):fbq('trackCustom',n,d||{})}}catch(_){}}
 function ver(id){document.querySelectorAll('.pant').forEach(p=>p.classList.remove('on'));$(id).classList.add('on');scrollTo(0,0)}
 function empezar(){ev('StartDiagnostico');$('fijo').classList.remove('on');i=0;R=[];pintar();ver('pq')}
 function pintar(){const q=PREG[i];$('bar').style.width=((i)/PREG.length*100+8)+'%';$('paso').textContent='Pregunta '+(i+1)+' de '+PREG.length;$('tq').textContent=q.t;$('sq').textContent=q.s||'';
@@ -135,18 +146,14 @@ function pintar(){const q=PREG[i];$('bar').style.width=((i)/PREG.length*100+8)+'
  $('seguir').style.display=q.m?'block':'none';$('seguir').disabled=true}
 function siguiente(){i++;if(i<PREG.length)pintar();else{ev('Lead');ver('pm')}}
 function resultado(){
- const T=[];
- if(R[1]>0)T.push('Aprendiste a no molestar');
- if(R[2]<2)T.push('Parejas que se repiten');
- if(R[3]===0)T.push('La plata que nunca alcanza');
- if(R[3]===1)T.push('Culpa cuando entra plata');
- if(R[3]===2)T.push('El sacrificio como norma');
- if(R[3]===3)T.push('De plata no se habla');
- if(R[4]<2)T.push('Te hacés cargo de todos');
- const M=['Un vínculo con mamá para revisar','Un vínculo con papá para revisar','Miedos heredados con la plata','Parejas que se repiten','La exigencia de siempre dar más','Ganas de empezar a mirar tu historia'];
- (R[5]||[]).forEach(k=>{if(!T.includes(M[k]))T.push(M[k])});
- $('tags').innerHTML=T.slice(0,6).map(t=>'<span class="tag">'+t+'</span>').join('');
- $('precio').textContent=OFERTA.precio;$('lista').textContent=OFERTA.lista;document.querySelectorAll('.p2').forEach(e=>e.textContent=OFERTA.precio);
+ const peso={};
+ PREG.forEach((q,k)=>{const r=R[k];(Array.isArray(r)?r:[r]).forEach(x=>{if(x==null)return;const a=q.o[x][2];if(a)peso[a]=(peso[a]||0)+(q.m?2:1)})});
+ let orden=Object.keys(peso).sort((a,b)=>peso[b]-peso[a]||a-b).map(Number);
+ if(!orden.length)orden=[1];
+ $('tags').innerHTML=orden.slice(0,5).map(a=>'<span class="tag">'+AREA[a][0]+' · '+AREA[a][1]+'</span>').join('');
+ const p=orden[0];
+ $('empieza').innerHTML='Tu punto de partida: <b>'+AREA[p][2]+'</b>.<br><span style="color:#c9d3e3;font-size:15px">Igual te recomendamos leer el libro en orden: los hábitos son el motor de todo lo demás.</span>';
+ $('precio').textContent=OFERTA.precio;$('lista').textContent=OFERTA.lista;
  ver('pr');$('fijo').classList.add('on');reloj()}
 function reloj(){const r=OFERTA.fin-Date.now();if(r<=0){$('precio').textContent=OFERTA.lista;$('lista').parentNode.style.display='none';document.querySelectorAll('.p2').forEach(e=>e.textContent=OFERTA.lista);$('fin').textContent='';return}
  const z=n=>String(n).padStart(2,'0');$('fin').textContent='El precio de lanzamiento termina en '+Math.floor(r/864e5)+'d '+z(Math.floor(r/36e5)%24)+':'+z(Math.floor(r/6e4)%60)+':'+z(Math.floor(r/1e3)%60);setTimeout(reloj,1000)}

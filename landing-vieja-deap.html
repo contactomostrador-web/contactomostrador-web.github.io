@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De espectador a protagonista · Cambiá tu vida en 90 días</title>
+<meta name="description" content="Dejá de mirar tu vida desde la tribuna. Un libro con las mejores ideas de los grandes mentores del éxito sobre hábitos, foco, cuerpo, relaciones, autoestima, dinero y filosofía.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="De espectador a protagonista · Cambiá tu vida en 90 días">
+<meta property="og:description" content="Dejá de mirar tu vida desde la tribuna. 452 páginas con las mejores ideas de los grandes mentores del éxito.">
+<meta property="og:image" content="https://contactomostrador-web.github.io/img/tapa.jpg">
+<meta property="og:url" content="https://contactomostrador-web.github.io/">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500;1,8..60,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#0d1b2a;--navy2:#13243b;--oro:#e0a100;--oro2:#ffd166;--crema:#fffaf0;--fondo:#f7f5f0;--tinta:#1f2530;--gris:#5f6673;--linea:#e3e0d8;--verde:#2f7d5b;--verde2:#e6f2ec}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);font:17px/1.6 'Source Serif 4',Georgia,serif;color:var(--tinta)}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:clamp(27px,3.8vw,40px);font-weight:800}h3{font-size:19px;font-weight:700}
+.cont{max-width:1100px;margin:0 auto;padding:0 22px}
+section{padding:76px 0}
+.kick{font:700 12px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
+.centro{text-align:center}.centro h2{max-width:780px;margin-left:auto;margin-right:auto}
+.btn{display:inline-block;background:var(--oro2);color:var(--navy);border-radius:14px;padding:18px 30px;font:800 18px Montserrat;text-decoration:none;box-shadow:0 10px 26px rgba(224,161,0,.35);transition:transform .15s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn small{display:block;font:600 12px Montserrat;opacity:.8;margin-top:3px}
+.btn.osc{background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(13,27,42,.25)}
+.link-test{display:inline-block;margin-top:14px;color:inherit;font:600 15px Montserrat;text-underline-offset:4px}
+.chico{font-size:14.5px;color:var(--gris)}
+.nw{white-space:nowrap}
+.promo{background:var(--oro2);color:var(--navy);text-align:center;font:700 13.5px Montserrat;padding:9px 12px}
+.promo b{font-variant-numeric:tabular-nums;background:rgba(13,27,42,.12);border-radius:6px;padding:2px 7px;margin-left:4px}
+.top{position:sticky;top:0;z-index:5;background:rgba(13,27,42,.96);backdrop-filter:blur(6px);color:#fff}
+.top .cont{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font:800 15px Montserrat;letter-spacing:.06em;text-transform:uppercase}.logo span{color:var(--oro2)}
+.top nav a{color:#dfe6f0;text-decoration:none;font:600 14px Montserrat;margin-left:22px}
+.top nav .btn{padding:10px 16px;font-size:14px;box-shadow:none;color:var(--navy)}
+/* hero */
+.hero{background:radial-gradient(ellipse 60% 70% at 72% 10%,rgba(255,209,102,.22),rgba(255,209,102,0) 70%),linear-gradient(#13243b,#0a1522);color:#fff;overflow:hidden;position:relative;padding:0}
+.hero .cont{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.hero .txt{padding:64px 0}
+.hero h1{font-size:clamp(34px,4.9vw,56px);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--oro2)}
+.hero p.sub{font-size:19.5px;color:#d7dfea;max-width:560px}
+.precio{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:8px 0 18px}
+.precio s{color:#9aa8bb;font:600 20px Montserrat;white-space:nowrap}
+.precio b{font:900 44px Montserrat;color:#fff;white-space:nowrap}
+.precio .badge{font:800 12.5px Montserrat;background:var(--oro2);color:var(--navy);border-radius:99px;padding:5px 11px}
+.hero .seguro{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font:600 14px Montserrat;color:#c9d3e3}
+.hero .seguro span:before{content:"✓ ";color:var(--oro2);font-weight:800}
+.escena{position:relative;height:540px}
+.libro3d{position:absolute;left:4%;top:56px;width:270px;transform:perspective(1400px) rotateY(-24deg) rotateX(4deg);transform-style:preserve-3d;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.libro3d img{width:100%;display:block;border-radius:3px 6px 6px 3px}
+.libro3d:before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(90deg,rgba(255,255,255,.25),rgba(0,0,0,.25) 40%,rgba(255,255,255,.08));border-radius:3px 0 0 3px;z-index:2}
+.cel{position:absolute;right:2%;top:110px;width:222px;height:450px;background:#0b0f16;border-radius:38px;padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px #2b3445;transform:rotate(5deg)}
+.cel .pant{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#fff;position:relative}
+.cel .pant img{width:100%;display:block}
+.cel .isla{position:absolute;top:18px;left:50%;width:70px;height:20px;margin-left:-35px;background:#0b0f16;border-radius:20px;z-index:3}
+.sello{position:absolute;left:52%;bottom:26px;width:116px;height:116px;border-radius:50%;background:var(--oro2);color:var(--navy);display:grid;place-items:center;text-align:center;font:800 12px/1.2 Montserrat;transform:rotate(-10deg);box-shadow:0 10px 24px rgba(0,0,0,.35);border:3px dashed rgba(13,27,42,.35);z-index:4}
+.sello b{display:block;font:900 30px Montserrat}
+.franja{background:#fff;border-bottom:1px solid var(--linea);padding:18px 0}
+.franja .cont{display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px 24px;font:700 14px Montserrat;color:var(--gris)}
+.franja span{white-space:nowrap}
+/* te suena */
+.suena{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.suena div{background:#fffdf8;border:1px solid var(--linea);border-radius:16px;padding:22px;font:700 25px/1.2 Caveat;color:#2d3a52;box-shadow:0 4px 14px rgba(20,30,50,.06);text-align:left}
+.suena div:nth-child(odd){transform:rotate(-1.2deg)}.suena div:nth-child(even){transform:rotate(1deg)}
+.puente{font:italic 600 23px/1.4 'Source Serif 4';color:var(--navy);margin:34px auto 0;max-width:720px}
+.puente b{color:#b07d00}
+/* probalo */
+.probar{max-width:760px;margin:26px auto 0;background:#fff;border:1px solid var(--linea);border-radius:20px;padding:26px;text-align:left}
+.frase{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--fondo);border:2px solid var(--linea);border-radius:12px;padding:13px 16px;margin:0 0 10px;font:600 15.5px Montserrat;color:var(--tinta);cursor:pointer}
+.frase.sel{border-color:var(--oro);background:#fff6dd}
+.frase i{font-style:normal;width:22px;height:22px;border:2px solid #c3c8d1;border-radius:6px;display:grid;place-items:center;flex:none;font-size:14px;color:#fff}
+.frase.sel i{background:var(--oro);border-color:var(--oro)}
+.resp{display:none;margin-top:14px;background:var(--verde2);border-radius:14px;padding:16px 18px}
+.resp.on{display:block;animation:sube .4s ease}
+/* tribuna vs cancha */
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;text-align:left}
+.ad>div{border-radius:18px;padding:24px 26px}
+.ad .antes{background:#e9ecf1}.ad .despues{background:var(--navy);color:#fff}
+.ad h3{font-size:19px}.ad .despues h3{color:var(--oro2)}
+.ad ul{list-style:none;padding:0;margin:0}
+.ad li{padding:7px 0 7px 28px;position:relative;font-size:16.5px}
+.ad .antes li:before{content:"✕";position:absolute;left:0;color:#8a93a3;font-weight:800}
+.ad .despues li:before{content:"✓";position:absolute;left:0;color:var(--oro2);font-weight:800}
+/* módulos */
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;text-align:left}
+.mod{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px 20px}
+.mod b{font:900 30px Montserrat;color:var(--oro);display:block;line-height:1}
+.mod h3{font-size:17px;margin:8px 0 6px}.mod p{font-size:14.5px;color:var(--gris);margin:0}
+.mod ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--gris)}.mod li{margin:3px 0}
+.mod.osc{background:var(--navy);color:#fff;border-color:var(--navy)}.mod.osc p{color:#c9d3e3}
+.paginas{display:flex;gap:18px;overflow-x:auto;padding:30px 4px 12px;scroll-snap-type:x mandatory}
+.paginas img{height:400px;border-radius:6px;box-shadow:0 10px 30px rgba(13,27,42,.2);scroll-snap-align:center;cursor:zoom-in;background:#fff}
+/* incluye */
+.incluye{background:#fff}
+.incluye .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;margin-top:20px}
+.lista{list-style:none;padding:0;margin:0}
+.lista li{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--linea)}
+.lista li span{font-size:24px}.lista b{display:block;font:800 16.5px Montserrat}
+.lista p{margin:2px 0 0;font-size:15.5px;color:var(--gris)}
+.mock{position:relative;height:440px}
+.mock .libro3d{left:12%;top:10px;width:250px}
+.mock .bono{position:absolute;right:6%;bottom:10px;width:170px;transform:rotate(7deg);border-radius:6px;box-shadow:0 18px 40px rgba(13,27,42,.35);border:4px solid #fff}
+/* mentores */
+.base{background:var(--navy);color:#fff}
+.autores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;text-align:left}
+.autores div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:14.5px;color:#c9d3e3}
+.autores b{display:block;font:800 15px Montserrat;color:#fff;margin-bottom:2px}
+.honesto{background:rgba(255,255,255,.06);border-left:4px solid var(--oro2);border-radius:12px;padding:16px 20px;margin-top:22px;font-size:15.5px;text-align:left;color:#dfe6f0}
+.testbox{background:#fff6dd;border-radius:22px;padding:34px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center}
+.testbox .ico{font-size:52px}
+.testbox h3{font-size:24px;margin-bottom:4px}.testbox p{margin:0;color:#3d4452}
+.testbox .btn{font-size:16px;padding:15px 22px}
+.paraq{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.paraq>div{background:#fff;border-radius:16px;padding:22px 24px;border:1px solid var(--linea)}
+.paraq ul{margin:8px 0 0;padding-left:20px}.paraq li{margin:7px 0}
+.garbanda{background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.garbanda .cont{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;max-width:860px}
+.gsello{width:150px;height:150px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;text-align:center;font:800 13px/1.2 Montserrat;border:6px double #fff;box-shadow:0 0 0 4px var(--verde)}
+.gsello b{display:block;font:900 46px Montserrat}
+/* oferta */
+.oferta{background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(255,209,102,.2),rgba(255,209,102,0) 70%),var(--navy);color:#fff}
+.ocaja{max-width:640px;margin:0 auto;background:#fffdf8;color:var(--tinta);border-radius:24px;padding:34px;box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative}
+.ocaja .cinta{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--oro2);color:var(--navy);font:800 13px Montserrat;padding:6px 16px;border-radius:99px;white-space:nowrap}
+.ocaja .precio s{color:var(--gris);font-size:24px}.ocaja .precio b{color:var(--navy);font-size:58px}
+.ocaja .mock{height:300px}.ocaja .mock .libro3d{width:180px;left:20%}.ocaja .mock .bono{width:120px;right:16%}
+.reloj{display:flex;gap:8px;margin:8px 0 18px}
+.reloj div{background:#fff;border-radius:10px;min-width:60px;text-align:center;padding:8px 6px;font:800 24px Montserrat;font-variant-numeric:tabular-nums;border:1px solid var(--linea)}
+.reloj small{display:block;font:700 10px Montserrat;color:var(--gris);text-transform:uppercase;letter-spacing:.08em}
+.check{list-style:none;padding:0;margin:16px 0}.check li{padding:7px 0 7px 30px;position:relative;font-size:16.5px}
+.check li:before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:800}
+.garantia{display:flex;gap:14px;align-items:center;background:var(--verde2);border-radius:14px;padding:14px 18px;font-size:15.5px;margin:18px 0}
+.garantia span{font-size:34px}
+.pagos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pagos span{font:700 12px Montserrat;border:1px solid var(--linea);border-radius:8px;padding:5px 9px;color:var(--gris);background:#fff}
+details{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px 20px;margin:10px 0}
+summary{font:700 16px Montserrat;cursor:pointer}
+details p{margin:10px 0 0;color:#3d4452}
+.cierre{background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,209,102,.25),rgba(255,209,102,0) 70%),linear-gradient(#13243b,#0a1522);color:#fff;text-align:center}
+.cierre h2{font-size:clamp(30px,4.4vw,48px);font-weight:900}
+footer{padding:28px 0 110px;font-size:13px;color:var(--gris);text-align:center}
+.fijo{display:none}
+.lb{position:fixed;inset:0;background:rgba(8,14,24,.9);display:none;place-items:center;z-index:50;padding:20px}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:92vh;border-radius:6px}
+.lb button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:36px;cursor:pointer}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rev.vis{opacity:1;transform:none}
+@keyframes sube{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.fijo .mini{display:block;text-align:center;font:700 12px Montserrat;color:#9a6b00;margin-bottom:6px}
+@media(max-width:860px){
+ body{font-size:16.5px}section{padding:54px 0}
+ .top nav a:not(.btn){display:none}
+ .top nav .sinmov{display:none}
+ .top nav .btn{white-space:nowrap}
+ .logo{font-size:12.5px}
+ .hero .cont,.incluye .grid{grid-template-columns:1fr}
+ .hero .txt{padding:36px 0 0}
+ .escena{height:430px;margin-top:6px}
+ .libro3d{width:200px;left:2%;top:30px}
+ .cel{width:172px;height:350px;top:66px;right:2%;border-radius:30px;padding:9px}.cel .pant{border-radius:22px}
+ .sello{left:auto;right:44%;bottom:6px;width:94px;height:94px;font-size:10.5px}.sello b{font-size:24px}
+ .suena,.mods,.autores{grid-template-columns:1fr 1fr}
+ .ad,.paraq{grid-template-columns:1fr}
+ .testbox{grid-template-columns:1fr;text-align:center;padding:26px}
+ .paginas img{height:330px}
+ .ocaja{padding:28px 20px}
+ .mock{height:360px}.mock .libro3d{width:200px;left:4%}.mock .bono{width:140px}
+ .fijo{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(255,253,248,.97);border-top:1px solid var(--linea);z-index:9}
+ .fijo .btn{display:block;text-align:center;padding:14px;font-size:17px}
+}
+@media(max-width:560px){.garbanda .cont{grid-template-columns:1fr;text-align:center}.gsello{margin:0 auto}.suena,.autores,.mods{grid-template-columns:1fr}.suena div{font-size:23px}.reloj div{min-width:52px;font-size:21px}.precio b{font-size:40px}.ocaja .precio b{font-size:48px}.ocaja .mock .libro3d{left:6%}.ocaja .mock .bono{right:4%}}
+</style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1160516376840467');fbq('track','PageView');</script>
+</head>
+<body>
+
+<div class="promo lanz">🔥 Precio de lanzamiento: <span class="nw">$ <span class="pl">14.990</span></span> en vez de <s class="nw">$ <span class="plista">21.990</span></s> · termina en <b class="tcorto">--</b></div>
+<header class="top"><div class="cont">
+  <div class="logo">De espectador <span>a protagonista</span></div>
+  <nav><a href="#adentro">Qué trae</a><a href="#mentores">Mentores</a><a href="#preguntas">Preguntas</a><a class="btn comprar" href="#oferta">Comprar<span class="sinmov"> · $ <span class="pl">14.990</span></span></a></nav>
+</div></header>
+
+<section class="hero"><div class="cont">
+  <div class="txt">
+    <div class="kick" style="color:var(--oro2)">Libro digital · 7 áreas de tu vida</div>
+    <h1>Dejá de mirar tu vida desde la tribuna. <em>Cambiala en 90 días.</em></h1>
+    <p class="sub">Hábitos, foco, cuerpo, relaciones, autoestima, dinero y sentido: las mejores ideas de los grandes mentores del éxito, en un solo libro de <span class="npag">452</span> páginas para leer de corrido y empezar a aplicar hoy.</p>
+    <div class="precio"><s class="tach">$ <span class="plista">21.990</span></s><b>$ <span class="pl">14.990</span></b><span class="badge lanz">Ahorrás $ 7.000 por lanzamiento</span></div>
+    <a class="btn comprar" href="#">Quiero mi libro ahora<small>Acceso inmediato · pago único</small></a><br>
+    <a class="link-test" href="test.html">¿Sos espectador o protagonista? Hacé el test gratis de 1 minuto →</a>
+    <div class="seguro"><span>Garantía de 7 días</span><span>Sin suscripción</span><span>Llega a tu mail al instante</span></div>
+  </div>
+  <div class="escena">
+    <div class="libro3d"><img src="img/tapa.jpg" alt="Tapa del libro De espectador a protagonista"></div>
+    <div class="cel"><div class="isla"></div><div class="pant"><img src="img/pagina-cel.jpg" alt="Una página del libro en el celular"></div></div>
+    <div class="sello"><div><b>7</b>días de<br>garantía</div></div>
+  </div>
+</div></section>
+
+<div class="franja"><div class="cont"><span>📘 <span class="npag">452</span> páginas</span><span>🧭 7 módulos</span><span>📖 <span class="ncap">40</span> capítulos</span><span>🎓 +20 mentores</span><span>📱 Para el celular o para imprimir</span></div></div>
+
+<section><div class="cont centro">
+  <div class="kick">¿Te suena?</div>
+  <h2>La vida que querés existe. La estás viendo… en el teléfono de otro</h2>
+  <div class="rev suena">
+    <div>"Abro Instagram y todos están viviendo la vida que yo quería."</div>
+    <div>"Estoy ocupado todo el día y no avanzo en nada mío."</div>
+    <div>"Arranco con todo el lunes y el jueves ya abandoné."</div>
+    <div>"Siento que estoy desperdiciando mis mejores años."</div>
+  </div>
+  <p class="puente">No te falta talento. Te faltan <b>hábitos, foco y un plan</b>. Y eso, a diferencia de la suerte, se aprende.</p>
+</div></section>
+
+<section style="padding-top:10px"><div class="cont centro">
+  <div class="kick">Probalo ahora · 30 segundos</div>
+  <h2>¿Cuáles de estas te pasaron esta semana?</h2>
+  <div class="probar rev" id="probar">
+    <button class="frase"><i>✓</i>Pospuse la alarma más de una vez.</button>
+    <button class="frase"><i>✓</i>Agarré el teléfono apenas me desperté.</button>
+    <button class="frase"><i>✓</i>Dejé para mañana algo importante.</button>
+    <button class="frase"><i>✓</i>Me comparé con alguien en las redes y me sentí peor.</button>
+    <button class="frase"><i>✓</i>Dije que sí a algo que no quería hacer.</button>
+    <button class="frase"><i>✓</i>Terminé el día cansado y sin haber hecho lo mío.</button>
+    <div class="resp" id="resp"><b id="rtit"></b><p id="rtxt" style="margin:6px 0 12px"></p><a class="btn comprar" href="#" style="font-size:16px;padding:14px 22px">Quiero mi libro · $ <span class="pl">14.990</span></a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="cont centro">
+  <div class="kick">De la tribuna a la cancha</div>
+  <h2>Lo que cambia cuando dejás de mirar y empezás a jugar</h2>
+  <div class="rev ad">
+    <div class="antes"><h3>Desde la tribuna</h3><ul><li>Esperás el lunes, el mes que viene, el momento ideal</li><li>Mirás la vida de otros y sentís que la tuya no avanza</li><li>Empezás con todo y abandonás a la semana</li><li>Llegás a la noche sin energía y con culpa</li><li>No sabés en qué se te va la plata ni el tiempo</li></ul></div>
+    <div class="despues"><h3>En la cancha</h3><ul><li>Sabés cuál es tu tarea más importante y la hacés primero</li><li>Usás el teléfono a tu favor, no al revés</li><li>Tenés hábitos chicos que se sostienen en los días malos</li><li>Dormís, te movés y comés para tener energía</li><li>Elegís tu gente, ordenás tu plata y sabés para qué hacés lo que hacés</li></ul></div>
+  </div>
+  <p style="margin-top:30px"><a class="btn comprar" href="#">Quiero bajar a la cancha · $ <span class="pl">14.990</span></a></p>
+</div></section>
+
+<section id="adentro" style="padding-top:20px"><div class="cont">
+  <div class="kick">Qué hay adentro</div>
+  <h2>7 módulos, una vida entera</h2>
+  <p class="chico" style="max-width:720px">Cada capítulo arranca con una escena en la que te vas a reconocer, te cuenta la historia y la idea de un gran mentor, por qué te frena y cómo se ve alguien que la aplica. Y cierra con un recuadro «Para llevarte».</p>
+  <div class="rev mods">
+    <div class="mod"><b>01</b><h3>Hábitos: el motor</h3><p>Dejar de postergar y construir cambios que duren.</p><ul><li>Comerte el sapo primero</li><li>El 1 % que nadie ve</li><li>La regla de los 5 segundos</li><li>Lo urgente y lo importante</li></ul></div>
+    <div class="mod"><b>02</b><h3>Foco: salí de la tribuna digital</h3><p>Recuperar tu atención y dejar de vivir la vida de otros.</p><ul><li>La tribuna en tu bolsillo</li><li>Generación dopamina</li><li>Minimalismo digital</li><li>Trabajo profundo</li></ul></div>
+    <div class="mod"><b>03</b><h3>Cuerpo: la energía</h3><p>Dormir, moverte y nutrición básica, sin dietas.</p><ul><li>Dormir como protagonista</li><li>20 minutos sin gimnasio</li><li>El plato protagonista</li></ul></div>
+    <div class="mod"><b>04</b><h3>Relaciones, círculos y amor</h3><p>Con quién te rodeás y cómo elegís el amor.</p><ul><li>El promedio de tus 5</li><li>Límites sin culpa</li><li>Apego y lenguajes del amor</li></ul></div>
+    <div class="mod"><b>05</b><h3>Autoestima: el permiso</h3><p>La confianza para ir por lo que querés.</p><ul><li>Los 6 pilares</li><li>Mentalidad de crecimiento</li><li>Dejar de compararte</li></ul></div>
+    <div class="mod"><b>06</b><h3>Dinero: la libertad</h3><p>Ordenar tu economía para que trabaje a tu favor.</p><ul><li>Pagarte primero</li><li>Activos y pasivos</li><li>Tu presupuesto 50/30/20</li></ul></div>
+    <div class="mod"><b>07</b><h3>Filosofía: el sentido</h3><p>Lo que depende de vos y para qué hacés todo.</p><ul><li>El estoicismo</li><li>Memento mori</li><li>El sentido como motor</li></ul></div>
+    <div class="mod osc"><b style="color:var(--oro2)">90</b><h3>Tus próximos 90 días</h3><p>El cierre: cómo se ven tres meses de alguien que decide bajar a la cancha, y por dónde empezar hoy.</p></div>
+  </div>
+  <div class="paginas" id="paginas"></div>
+  <p class="chico centro">Páginas reales del libro · deslizá para ver más</p>
+</div></section>
+
+<section class="incluye" id="incluye"><div class="cont">
+  <div class="kick">Todo lo que recibís</div>
+  <h2>El libro completo + el resumen para releer</h2>
+  <div class="grid">
+    <div class="mock"><div class="libro3d"><img src="img/tapa.jpg" alt="Tapa del libro"></div><img class="bono" src="img/bono-tapa.jpg" alt="Tapa del resumen Para llevarte"></div>
+    <div>
+    <ul class="lista">
+      <li><span>📘</span><div><b>Libro «De espectador a protagonista»</b><p><span class="npag">452</span> páginas, 7 módulos y <span class="ncap">40</span> capítulos. Para leer de corrido, en el celular o impreso.</p></div></li>
+      <li><span>🎓</span><div><b>Las ideas de más de 20 mentores</b><p>Brian Tracy, James Clear, Stephen Covey, Mel Robbins, Viktor Frankl y muchos más, explicados simple y conectados entre sí.</p></div></li>
+      <li><span>🗒️</span><div><b>Bonus: «Para llevarte»</b><p>Las <span class="ncap">40</span> ideas centrales del libro en un resumen corto, para releer cuando necesites un empujón.</p></div></li>
+      <li><span>🧭</span><div><b>El camino de 90 días</b><p>El orden para leerlo y aplicar una idea por vez, sin abandonar a la semana.</p></div></li>
+      <li><span>📚</span><div><b>Para seguir leyendo</b><p>La lista de todos los libros originales en los que se basa cada capítulo.</p></div></li>
+    </ul>
+    <p class="chico" style="margin:14px 0 0">Es un PDF con índice y marcadores: tocás un capítulo y vas directo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0;background:#fff"><div class="cont">
+  <div class="testbox">
+    <div class="ico">🏟️</div>
+    <div><h3>¿Espectador o protagonista?</h3><p>Hacé el test gratis de 1 minuto: 6 preguntas para ver en qué áreas de tu vida estás mirando desde la tribuna y por qué módulo te conviene empezar.</p></div>
+    <a class="btn osc" href="test.html">Hacer el test gratis</a>
+  </div>
+</div></section>
+
+<section class="base" id="mentores"><div class="cont centro">
+  <div class="kick" style="color:var(--oro2)">En qué se basa</div>
+  <h2>Lo mejor de los grandes mentores, en un solo lugar</h2>
+  <p style="color:#c9d3e3;max-width:720px;margin:0 auto">Para encontrar estas ideas tendrías que leer más de 30 libros. Acá están explicadas con palabras simples, ordenadas y conectadas entre sí.</p>
+  <div class="rev autores">
+    <div><b>Brian Tracy</b>Elegir la tarea más importante y hacerla primero.</div>
+    <div><b>James Clear</b>Hábitos chicos que se acumulan: el 1 % diario.</div>
+    <div><b>Stephen Covey</b>Lo urgente, lo importante y las piedras grandes.</div>
+    <div><b>Mel Robbins</b>Cinco segundos para pasar de la idea a la acción.</div>
+    <div><b>Cal Newport</b>Minimalismo digital y trabajo profundo.</div>
+    <div><b>Anna Lembke</b>Dopamina: el equilibrio entre placer y dolor.</div>
+    <div><b>Michael Pollan</b>Nutrición de sentido común, sin dietas.</div>
+    <div><b>Dale Carnegie</b>Cómo ganar amigos e influir en las personas.</div>
+    <div><b>Erich Fromm</b>El amor como un arte que se aprende.</div>
+    <div><b>John Gottman</b>Lo que rompe una pareja y lo que la sostiene.</div>
+    <div><b>Nathaniel Branden y Carol Dweck</b>Autoestima y mentalidad de crecimiento.</div>
+    <div><b>George Clason y Napoleon Hill</b>Pagarte primero y la meta escrita.</div>
+    <div><b>Epicteto, Séneca y Marco Aurelio</b>El estoicismo: lo que depende de vos.</div>
+    <div><b>Viktor Frankl</b>El sentido como motor de la vida.</div>
+    <div><b>Jim Rohn</b>Trabajá más en vos que en tu trabajo.</div>
+    <div><b>Y muchos más</b>Kiyosaki, Chapman, Neff, Housel, Walker…</div>
+  </div>
+  <div class="honesto"><b>Con honestidad:</b> las ideas de estos autores están resumidas y explicadas con nuestras palabras, con su nombre y su obra. Ellos no participaron en este libro ni lo respaldan: al final te dejamos la lista de sus libros para que vayas a la fuente. Es un libro de desarrollo personal: no reemplaza a un médico, un psicólogo ni un asesor financiero.</div>
+</div></section>
+
+<section><div class="cont">
+  <div class="kick">¿Es para vos?</div>
+  <h2>Para quién es (y para quién no)</h2>
+  <div class="rev paraq">
+    <div><h3>✅ Es para vos si…</h3><ul><li>Sentís que la vida te pasa por al lado mientras mirás la de otros.</li><li>Empezás muchas cosas y te cuesta sostenerlas.</li><li>Querés ordenar varias áreas a la vez: hábitos, energía, relaciones y plata.</li><li>Te gustan las ideas claras, con autores reales detrás.</li></ul></div>
+    <div><h3>❌ No es para vos si…</h3><ul><li>Buscás una fórmula mágica para hacerte rico o cambiar en 7 días.</li><li>Querés un cuaderno para completar: es un libro para leer.</li><li>Estás atravesando una crisis: primero pedí ayuda profesional.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="garbanda"><div class="cont">
+  <div class="gsello"><div><b>7</b>DÍAS DE<br>GARANTÍA</div></div>
+  <div><h2 style="font-size:30px">Leelo sin riesgo</h2><p style="margin:0">Abrilo y leé los primeros capítulos. Si en 7 días sentís que no es para vos, nos escribís y te devolvemos el 100 % de tu plata. Sin preguntas y sin vueltas.</p></div>
+</div></section>
+
+<section class="oferta" id="oferta"><div class="cont">
+  <div class="ocaja">
+    <div class="cinta lanz">🔥 Precio de lanzamiento</div>
+    <h2 style="text-align:center;margin-top:8px">De espectador a protagonista</h2>
+    <p class="chico" style="text-align:center;margin:-4px 0 6px">Cambiá tu vida en 90 días</p>
+    <div class="mock"><div class="libro3d"><img src="img/tapa.jpg" alt="Tapa del libro"></div><img class="bono" src="img/bono-tapa.jpg" alt="Resumen Para llevarte"></div>
+    <div class="precio" style="justify-content:center"><s class="tach">$ <span class="plista">21.990</span></s><b>$ <span class="pl">14.990</span></b></div>
+    <div class="lanz" style="text-align:center"><p class="chico" style="margin:0">El precio de lanzamiento termina el <span class="ffin">15 de enero</span>. Después, el libro cuesta $ <span class="plista">21.990</span>.</p>
+    <div class="reloj" style="justify-content:center"><div><span class="td">--</span><small>días</small></div><div><span class="th">--</span><small>horas</small></div><div><span class="tm">--</span><small>min</small></div><div><span class="ts">--</span><small>seg</small></div></div></div>
+    <ul class="check">
+      <li>Libro completo: <span class="npag">452</span> páginas, 7 módulos y <span class="ncap">40</span> capítulos</li>
+      <li>Las ideas de más de 20 grandes mentores, explicadas simple</li>
+      <li>Bonus: «Para llevarte», el resumen de las <span class="ncap">40</span> ideas</li>
+      <li>El camino de 90 días para aplicarlo de a una idea por vez</li>
+      <li>La lista de libros originales para seguir leyendo</li>
+    </ul>
+    <a class="btn comprar" href="#" style="display:block;text-align:center">Quiero mi libro por $ <span class="pl">14.990</span><small>Acceso inmediato por mail</small></a>
+    <div class="garantia"><span>🛡️</span><div><b>Garantía de 7 días.</b> Si el libro no es para vos, nos escribís y te devolvemos el 100 %. Sin preguntas.</div></div>
+    <p class="chico" style="text-align:center;margin:0">Pago único, sin suscripción y sin dejar tu tarjeta guardada. Es un libro digital en PDF: no se envía nada impreso.</p>
+    <div class="pagos"><span>Mercado Pago</span><span>Tarjeta de crédito</span><span>Tarjeta de débito</span><span>🔒 Pago seguro</span></div>
+  </div>
+</div></section>
+
+<section id="preguntas"><div class="cont" style="max-width:780px">
+  <div class="kick">Preguntas frecuentes</div>
+  <h2>Lo que nos preguntan</h2>
+  <details><summary>¿Cómo lo recibo?</summary><p>Apenas se aprueba el pago te llega un mail con el link para descargar el libro en PDF y el bonus. Si no lo ves, revisá Promociones o Spam.</p></details>
+  <details><summary>¿Es un libro o un curso?</summary><p>Es un libro para leer de corrido, como cualquier buen libro. No tiene videos ni ejercicios para completar: cada capítulo te cuenta una idea, por qué te frena y cómo aplicarla en tu vida.</p></details>
+  <details><summary>¿Por qué «en 90 días»?</summary><p>Porque te proponemos leer un módulo cada dos semanas y aplicar una sola idea de cada uno. Siete módulos, unos 90 días. No te prometemos ser otra persona en tres meses: te proponemos dejar de mirar tu vida desde la tribuna. El cambio depende de lo que hagas con lo que leés.</p></details>
+  <details><summary>¿Lo puedo leer en el celular?</summary><p>Sí. Es un PDF en tamaño de libro (A5), cómodo para el celular, la tablet o la compu. También lo podés imprimir.</p></details>
+  <details><summary>¿Los autores participaron del libro?</summary><p>No. Sus ideas están resumidas y explicadas con nuestras palabras, citando a cada autor y su obra. Al final del libro está la lista de sus libros por si querés ir a la fuente.</p></details>
+  <details><summary>¿Reemplaza a un médico, psicólogo o asesor?</summary><p>No. Es un libro de desarrollo personal con información general. Si estás pasando un momento difícil o tenés una condición de salud, consultá a un profesional.</p></details>
+  <details><summary>¿Hay que pagar todos los meses?</summary><p>No. Es un pago único, sin suscripción.</p></details>
+  <details><summary>¿Y si no me sirve?</summary><p>Tenés 7 días de garantía: nos escribís y te devolvemos el 100 %.</p></details>
+</div></section>
+
+<section class="cierre"><div class="cont">
+  <h2>El partido ya empezó.<br><span style="color:var(--oro2)">Todavía estás a tiempo de bajar a la cancha.</span></h2>
+  <p style="opacity:.92;margin-bottom:22px">Empezá hoy por $ <span class="pl">14.990</span>, con 7 días de garantía.</p>
+  <a class="btn comprar" href="#">Quiero mi libro ahora</a><br>
+  <a class="link-test" href="test.html">o hacé primero el test gratis →</a>
+</div></section>
+
+<footer><div class="cont">De espectador a protagonista · Libro digital de desarrollo personal. No reemplaza la atención médica, psicológica ni el asesoramiento financiero. Los autores citados no participaron en este libro.</div></footer>
+<div class="fijo"><span class="mini lanz">🔥 Precio de lanzamiento · termina en <span class="tcorto">--</span></span><a class="btn comprar" href="#">Quiero mi libro · $ <span class="pl">14.990</span></a></div>
+<div class="lb" id="lb"><button aria-label="Cerrar">×</button><img alt=""></div>
+
+<script>
+// CONFIGURACIÓN: link del checkout de Impultienda (cuando exista). Sin link, el botón abre WhatsApp.
+const OFERTA={
+  link:'https://mundodigitallibros.impultienda.ar/o/de-espectador-a-protagonista',
+  whatsapp:'',
+  mensaje:'¡Hola! Quiero el libro «De espectador a protagonista».',
+  lanzamiento:'14.990', lista:'21.990',
+  fin:new Date('2027-01-15T23:59:59-03:00'), // fin del precio de lanzamiento: después la tienda tiene que cobrar el precio de lista
+  paginas:'452', capitulos:'40',
+  muestras:['pagina-indice.jpg','pagina-modulo.jpg','pagina-capitulo.jpg','pagina-texto.jpg','pagina-llevar.jpg','bono-tapa.jpg']
+};
+const q=(s,v)=>document.querySelectorAll(s).forEach(e=>e.textContent=v);
+q('.npag',OFERTA.paginas);q('.ncap',OFERTA.capitulos);q(".plista",OFERTA.lista);
+document.getElementById('paginas').innerHTML=OFERTA.muestras.map(f=>'<img src="img/'+f+'" alt="Página del libro">').join('');
+function ev(n,d){try{if(window.fbq){['ViewContent','InitiateCheckout','Contact','Lead'].includes(n)?fbq('track',n,d||{}):fbq('trackCustom',n,d||{})}}catch(_){}}
+ev('ViewContent');
+document.querySelectorAll('.comprar').forEach((b,k)=>b.addEventListener('click',e=>{
+  e.preventDefault();ev('InitiateCheckout',{boton:k});
+  if(OFERTA.link){location.href=OFERTA.link+(OFERTA.link.includes('?')?location.search.replace('?','&'):location.search)}else{ev('Contact');open('https://wa.me/'+OFERTA.whatsapp+'?text='+encodeURIComponent(OFERTA.mensaje),'_blank')}
+}));
+document.querySelectorAll('a[href="test.html"]').forEach(b=>b.addEventListener('click',()=>ev('ClickTest')));
+function tic(){const r=OFERTA.fin-Date.now();
+ if(r<=0){q('.pl',OFERTA.lista);document.querySelectorAll('.lanz,.tach').forEach(e=>e.style.display='none');return}
+ const d=Math.floor(r/864e5),h=Math.floor(r/36e5)%24,m=Math.floor(r/6e4)%60,s=Math.floor(r/1e3)%60,z=n=>String(n).padStart(2,'0');
+ q('.td',d);q('.th',z(h));q('.tm',z(m));q('.ts',z(s));q('.tcorto',d+'d '+z(h)+':'+z(m)+':'+z(s));q('.pl',OFERTA.lanzamiento);setTimeout(tic,1000)}
+tic();
+q('.ffin',OFERTA.fin.toLocaleDateString('es-AR',{day:'numeric',month:'long',timeZone:'America/Argentina/Buenos_Aires'}));
+// probalo
+const fr=[...document.querySelectorAll('.frase')];
+fr.forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('sel');const n=fr.filter(x=>x.classList.contains('sel')).length;const r=document.getElementById('resp');
+ if(!n){r.classList.remove('on');return}
+ r.classList.add('on');ev('ProbarFrases',{n});
+ document.getElementById('rtit').textContent=n===1?'Marcaste 1.':'Marcaste '+n+'.';
+ document.getElementById('rtxt').textContent=n>=3?'No es falta de voluntad: es un patrón que se repite, y se puede cambiar. En el libro vas a ver por qué pasa (la alarma, el teléfono, la comparación, el «sí» que no querías) y qué hacer distinto, con las ideas de los mentores que más estudiaron cómo cambiar.':'Cada pequeña cosa que se repite arma tu día, y tus días arman tu vida. En el libro vas a ver cómo dar vuelta esos momentos, de a uno por vez.'}));
+// zoom de páginas
+const lb=document.getElementById('lb');
+document.getElementById('paginas').addEventListener('click',e=>{if(e.target.tagName==='IMG'){lb.querySelector('img').src=e.target.src;lb.classList.add('on')}});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+// aparecer al bajar
+if(!('IntersectionObserver' in window))document.querySelectorAll('.rev').forEach(x=>x.classList.add('vis'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(x=>io.observe(x));}
+</script>
+</body>
+</html>

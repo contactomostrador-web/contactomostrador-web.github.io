@@ -614,7 +614,8 @@ function pintar() {
   ver('[data-promo]', ahora); ver('[data-sin-promo]', !ahora); ver('[data-promo-fin]', !ahora && fin > 0);
   document.querySelector('.topbar').classList.toggle('promo', ahora);
   const l = ahora ? P.link : OFERTA.link;
-  $$('a.cta').forEach(a => a.href = l ? armar(l) : '#oferta');
+  // con descuento, el checkout recibe la hora exacta en que vence (fin) para mostrar el mismo reloj
+  $$('a.cta').forEach(a => a.href = l ? armar(l) + (ahora ? '&fin=' + fin : '') : '#oferta');
   return ahora;
 }
 pintar();
